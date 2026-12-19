@@ -8,26 +8,16 @@
   :root {
     --bg: #f3f6fa;
     --surface: #ffffff;
-    --surface-subtle: #f8fafc;
+    --subtle: #f8fafc;
     --border: #dde4ee;
-    --border-strong: #cbd5e1;
     --text: #0f172a;
-    --text-sec: #475569;
-    --text-muted: #64748b;
+    --sec: #475569;
+    --muted: #64748b;
     --accent: #2563eb;
-    --accent-soft: #eff6ff;
-    --accent-border: #bfdbfe;
-    --teal: #0f766e;
-    --red: #dc2626;
-    --green: #16a34a;
-    --blue: #2563eb;
-    --indigo: #4f46e5;
-    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
-    --radius-lg: 12px;
-    --radius-md: 9px;
-    --radius-sm: 6px;
+    --soft: #eff6ff;
+    --accent-bd: #bfdbfe;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
   }
-
   * { box-sizing: border-box; }
   html, body {
     margin: 0;
@@ -36,11 +26,9 @@
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
     font-size: 13px;
-    line-height: 1.42;
-    -webkit-font-smoothing: antialiased;
+    line-height: 1.4;
   }
-
-  .app-shell {
+  .app {
     max-width: 1600px;
     margin: 0 auto;
     padding: 10px 14px 16px;
@@ -48,116 +36,62 @@
     flex-direction: column;
     gap: 10px;
   }
-
-  /* Header */
-  .app-header {
+  .header, .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+  }
+  .header {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 8px 16px;
-    padding: 9px 15px;
-    background: var(--surface);
+    padding: 9px 14px;
+  }
+  .header h1 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
+  .header p { margin: 1px 0 0; font-size: 11.5px; color: var(--muted); }
+  .presets { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .presets span { font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-right: 2px; }
+  .chip {
     border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-sm);
-  }
-  .title-block h1 {
-    margin: 0;
-    font-size: 16.5px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--text);
-  }
-  .title-block p {
-    margin: 1px 0 0;
-    font-size: 11.5px;
-    color: var(--text-muted);
-  }
-  .preset-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-  }
-  .preset-label {
+    background: var(--subtle);
+    color: var(--sec);
+    padding: 4px 9px;
+    border-radius: 999px;
     font-size: 11px;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--text-muted);
-    margin-right: 2px;
-  }
-  .btn-chip {
-    appearance: none;
-    border: 1px solid var(--border);
-    background: var(--surface-subtle);
-    color: var(--text-sec);
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 11.5px;
-    font-weight: 600;
     cursor: pointer;
-    transition: all 0.14s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
   }
-  .btn-chip:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: var(--accent-soft);
-  }
-  .btn-chip.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); background: var(--soft); }
+  .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-  /* Two-Panel Side-by-Side Workspace */
-  .two-panel-layout {
+  .layout {
     display: grid;
     grid-template-columns: 350px minmax(0, 1fr);
     gap: 12px;
     align-items: start;
   }
-
-  /* Left Interactive Controls Panel */
-  .controls-panel {
+  .controls {
     position: sticky;
     top: 10px;
     max-height: calc(100vh - 20px);
     overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-  }
-
-  /* Right Plots Panel */
-  .plots-panel {
-    display: grid;
-    grid-template-columns: minmax(420px, 1.05fr) minmax(420px, 1fr);
-    gap: 11px;
-    align-items: stretch;
-  }
-  .right-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-  }
-
-  /* Group Containers */
-  .group-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-sm);
     padding: 10px 12px;
     display: flex;
     flex-direction: column;
     gap: 8px;
   }
-  .group-header {
+  .plots {
+    display: grid;
+    grid-template-columns: minmax(420px, 1.05fr) minmax(420px, 1fr);
+    gap: 11px;
+    align-items: stretch;
+  }
+  .stack { display: flex; flex-direction: column; gap: 11px; }
+  .card { padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+  .card-hd {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -166,94 +100,67 @@
     padding-bottom: 6px;
     border-bottom: 1px solid #edf1f7;
   }
-  .group-title {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--text);
-    letter-spacing: -0.01em;
-  }
-  .group-badge {
+  .card-title { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; }
+  .badge {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: 19px;
     height: 19px;
     border-radius: 6px;
-    background: var(--accent-soft);
+    background: var(--soft);
     color: var(--accent);
     font-size: 10.5px;
     font-weight: 700;
-    border: 1px solid var(--accent-border);
+    border: 1px solid var(--accent-bd);
     flex-shrink: 0;
   }
-  .group-sub {
-    font-size: 11px;
-    color: var(--text-muted);
-    font-weight: 500;
+  .sub { font-size: 11px; color: var(--muted); font-weight: 500; }
+  .mode-pill {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--soft);
+    color: #1d4ed8;
+    border: 1px solid var(--accent-bd);
   }
+  .mode-pill.bt709 { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
 
-  /* Control Sub-boxes inside Left Panel */
-  .control-box {
-    background: var(--surface-subtle);
+  .cbox {
+    background: var(--subtle);
     border: 1px solid #e5ebf3;
-    border-radius: var(--radius-md);
+    border-radius: 9px;
     padding: 8px 10px;
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 6px;
   }
-  .control-box-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 5px;
-  }
-  .control-box-title {
-    font-size: 10.5px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--text-sec);
-  }
-  .mono-pill {
+  .cbox-hd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px; }
+  .cbox-t { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--sec); }
+  .pill {
     font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     font-variant-numeric: tabular-nums;
     font-size: 11px;
     font-weight: 600;
     padding: 2px 6px;
     border-radius: 5px;
-    background: #ffffff;
+    background: #fff;
     border: 1px solid var(--border);
-    color: var(--text);
     display: inline-flex;
     align-items: center;
     gap: 5px;
   }
-  .swatch-dot {
+  .dot {
     width: 9px;
     height: 9px;
     border-radius: 50%;
     border: 1px solid rgba(15, 23, 42, 0.25);
     display: inline-block;
   }
-
-  /* Segmented Control */
-  .seg-row {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-  }
-  .seg-label {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--text-muted);
-    min-width: 64px;
-  }
-  .segmented {
+  .seg-row { display: flex; align-items: center; gap: 7px; }
+  .seg-lbl { font-size: 11px; font-weight: 600; color: var(--muted); min-width: 68px; }
+  .seg {
     display: inline-flex;
     background: #e9eef5;
     padding: 2px;
@@ -261,32 +168,25 @@
     border: 1px solid #dce4ef;
     flex: 1;
   }
-  .segmented button {
+  .seg button {
     flex: 1;
-    appearance: none;
     border: none;
     background: transparent;
-    color: var(--text-sec);
+    color: var(--sec);
     font-size: 11px;
     font-weight: 600;
-    padding: 4px 7px;
+    padding: 4px 6px;
     border-radius: 5px;
     cursor: pointer;
-    transition: all 0.14s ease;
     white-space: nowrap;
   }
-  .segmented button.active {
-    background: #ffffff;
+  .seg button.active {
+    background: #fff;
     color: var(--accent);
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
   }
 
-  /* Sliders */
-  .slider-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
+  .swrap { display: flex; flex-direction: column; gap: 4px; }
   input[type="range"] {
     -webkit-appearance: none;
     appearance: none;
@@ -303,68 +203,33 @@
     width: 15px;
     height: 15px;
     border-radius: 50%;
-    background: #ffffff;
+    background: #fff;
     border: 2.5px solid var(--accent);
     box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22);
     cursor: pointer;
-    transition: transform 0.1s ease;
-  }
-  input[type="range"]::-webkit-slider-thumb:hover {
-    transform: scale(1.12);
   }
   input[type="range"]::-moz-range-thumb {
     width: 15px;
     height: 15px;
     border-radius: 50%;
-    background: #ffffff;
+    background: #fff;
     border: 2.5px solid var(--accent);
     box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22);
     cursor: pointer;
   }
-  .spectrum-bar {
+  .sbar {
     height: 7px;
     border-radius: 999px;
     border: 1px solid rgba(15, 23, 42, 0.12);
-    background: linear-gradient(90deg,
-      #5b0096 0%,
-      #4b00cc 7%,
-      #0037ff 15%,
-      #00b7ff 24%,
-      #00e064 34%,
-      #88f200 42%,
-      #ffe100 48%,
-      #ff7b00 54%,
-      #ff1500 63%,
-      #c40000 84%,
-      #9a0036 93%,
-      #780082 97%,
-      #5b0096 100%
-    );
+    background: linear-gradient(90deg,#5b0096 0%,#4b00cc 7%,#0037ff 15%,#00b7ff 24%,#00e064 34%,#88f200 42%,#ffe100 48%,#ff7b00 54%,#ff1500 63%,#c40000 84%,#9a0036 93%,#780082 97%,#5b0096 100%);
   }
-  .slider-ticks {
-    display: flex;
-    justify-content: space-between;
-    font-size: 10px;
-    color: var(--text-muted);
-    font-variant-numeric: tabular-nums;
-  }
-  .mini-btn-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 4px;
-  }
-  .mini-btns {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 3px;
-  }
-  .btn-mini {
-    appearance: none;
+  .ticks { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .mini-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px; }
+  .mini-btns { display: flex; flex-wrap: wrap; gap: 3px; }
+  .mbtn {
     border: 1px solid var(--border);
-    background: #ffffff;
-    color: var(--text-sec);
+    background: #fff;
+    color: var(--sec);
     font-size: 10.5px;
     font-weight: 600;
     padding: 3px 6px;
@@ -372,81 +237,48 @@
     cursor: pointer;
     font-variant-numeric: tabular-nums;
   }
-  .btn-mini:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: var(--accent-soft);
-  }
-  .btn-mini.playing {
-    background: #dc2626;
-    border-color: #dc2626;
-    color: #ffffff;
-  }
-
-  /* Layer toggles */
-  .layer-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-  }
-  .toggle-pill {
-    appearance: none;
+  .mbtn:hover { border-color: var(--accent); color: var(--accent); background: var(--soft); }
+  .mbtn.playing { background: #dc2626; border-color: #dc2626; color: #fff; }
+  .lpills { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tpill {
     border: 1px solid var(--border);
-    background: #ffffff;
-    color: var(--text-muted);
-    font-size: 11px;
+    background: #fff;
+    color: var(--muted);
+    font-size: 10.5px;
     font-weight: 600;
     padding: 3px 8px;
     border-radius: 999px;
     cursor: pointer;
-    transition: all 0.12s ease;
   }
-  .toggle-pill.on {
-    background: var(--accent-soft);
-    border-color: var(--accent-border);
-    color: var(--accent);
+  .tpill.on { background: var(--soft); border-color: var(--accent-bd); color: var(--accent); }
+  .op-row { display: flex; flex-direction: column; gap: 4px; padding-top: 2px; }
+  .op-row.muted { opacity: 0.5; }
+  .wrap-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #fdf2f8;
+    color: #be185d;
+    border: 1px solid #fbcfe8;
+    display: none;
   }
+  .wrap-tag.vis { display: inline-block; }
 
-  .opacity-row {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding-top: 2px;
-  }
-  .opacity-row.muted {
-    opacity: 0.55;
-  }
-
-  /* Canvas wrappers */
-  .canvas-frame {
+  .cframe {
     position: relative;
     width: 100%;
-    background: #ffffff;
+    background: #fff;
     border: 1px solid #e6ecf4;
-    border-radius: var(--radius-md);
+    border-radius: 9px;
     overflow: hidden;
   }
-  .cie-card {
-    display: flex;
-    flex-direction: column;
-  }
-  .cie-frame {
-    flex: 1;
-    min-height: 490px;
-  }
-  .spec-frame {
-    height: 220px;
-  }
-  .cc-plot-frame {
-    height: 176px;
-  }
-  canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-
-  .canvas-hint {
+  .cie-card { display: flex; flex-direction: column; }
+  .cie-frame { flex: 1; min-height: 490px; }
+  .spec-frame { height: 220px; }
+  .cc-plot-frame { height: 176px; }
+  canvas { display: block; width: 100%; height: 100%; }
+  .chint {
     position: absolute;
     bottom: 7px;
     right: 9px;
@@ -455,11 +287,10 @@
     border-radius: 6px;
     padding: 2px 7px;
     font-size: 10px;
-    color: var(--text-muted);
+    color: var(--muted);
     pointer-events: none;
   }
-
-  .hover-tooltip {
+  .tip {
     position: absolute;
     pointer-events: none;
     background: rgba(15, 23, 42, 0.93);
@@ -474,74 +305,30 @@
     z-index: 10;
   }
 
-  /* Legend & Telemetry strips */
-  .legend-strip {
+  .legend {
     display: flex;
     flex-wrap: wrap;
-    gap: 5px 11px;
+    gap: 5px 10px;
     padding: 5px 9px;
-    background: var(--surface-subtle);
+    background: var(--subtle);
     border: 1px solid #e7edf5;
     border-radius: 8px;
     font-size: 10.5px;
-    color: var(--text-sec);
+    color: var(--sec);
   }
-  .legend-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .leg-line {
-    width: 14px;
-    height: 3px;
-    border-radius: 2px;
-    display: inline-block;
-  }
-  .leg-dash {
-    width: 14px;
-    height: 0;
-    border-top: 2px dashed;
-    display: inline-block;
-  }
-  .leg-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    display: inline-block;
-    border: 1.5px solid #0f172a;
-  }
+  .litem { display: inline-flex; align-items: center; gap: 4px; }
+  .lline { width: 13px; height: 3px; border-radius: 2px; display: inline-block; }
+  .ldash { width: 13px; height: 0; border-top: 2px dashed; display: inline-block; }
+  .ldot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; border: 1.5px solid #0f172a; }
 
-  .telemetry-strip {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
-  }
-  .metric-box {
-    background: var(--surface-subtle);
-    border: 1px solid #e6ecf4;
-    border-radius: 7px;
-    padding: 5px 8px;
-  }
-  .metric-lbl {
-    font-size: 9.5px;
-    font-weight: 600;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-  }
-  .metric-val {
-    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    font-variant-numeric: tabular-nums;
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--text);
-    margin-top: 1px;
-  }
+  .tel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .mbox { background: var(--subtle); border: 1px solid #e6ecf4; border-radius: 7px; padding: 5px 8px; }
+  .mlbl { font-size: 9.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; }
+  .mval { font-family: ui-monospace, monospace; font-variant-numeric: tabular-nums; font-size: 11.5px; font-weight: 700; margin-top: 1px; }
 
-  /* Group 4: CC24 Panel */
   .cc24-layout {
     display: grid;
-    grid-template-columns: minmax(215px, 0.96fr) minmax(225px, 1.08fr);
+    grid-template-columns: minmax(210px, 0.96fr) minmax(220px, 1.08fr);
     gap: 10px;
     align-items: start;
   }
@@ -552,42 +339,32 @@
     padding: 7px;
     background: #eef2f7;
     border: 1px solid #d7e0eb;
-    border-radius: var(--radius-md);
+    border-radius: 9px;
   }
-  .cc-swatch {
+  .swatch {
     position: relative;
     aspect-ratio: 1 / 0.94;
     border-radius: 4px;
     border: 1px solid rgba(15, 23, 42, 0.24);
     cursor: pointer;
-    transition: transform 0.1s ease, box-shadow 0.12s ease;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     padding: 2px 3px;
     overflow: hidden;
   }
-  .cc-swatch:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 3px 8px rgba(15, 23, 42, 0.18);
-    z-index: 2;
-  }
-  .cc-swatch.selected {
-    outline: 2.5px solid var(--accent);
-    outline-offset: 1px;
-    z-index: 3;
-  }
-  .cc-num {
+  .swatch:hover { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(15, 23, 42, 0.18); z-index: 2; }
+  .swatch.selected { outline: 2.5px solid var(--accent); outline-offset: 1px; z-index: 3; }
+  .snum {
     font-size: 8.5px;
     font-weight: 700;
     line-height: 1;
     padding: 1px 2.5px;
     border-radius: 3px;
     align-self: flex-start;
-    background: rgba(255, 255, 255, 0.75);
-    color: #0f172a;
+    background: rgba(255, 255, 255, 0.78);
   }
-  .cc-oog {
+  .soog {
     position: absolute;
     top: 2px;
     right: 2px;
@@ -598,28 +375,25 @@
     border-radius: 50%;
     background: rgba(15, 23, 42, 0.78);
     color: #fbbf24;
-    display: flex;
+    display: none;
     align-items: center;
     justify-content: center;
-    line-height: 1;
   }
-  .cc-xy-mini {
+  .sxy {
     font-family: ui-monospace, monospace;
     font-size: 7.5px;
     font-weight: 600;
     line-height: 1.05;
     padding: 1px;
     border-radius: 2.5px;
-    background: rgba(255, 255, 255, 0.78);
-    color: #0f172a;
-    align-self: stretch;
+    background: rgba(255, 255, 255, 0.8);
     text-align: center;
     white-space: nowrap;
     overflow: hidden;
   }
 
-  .inspector-card {
-    background: var(--surface-subtle);
+  .insp {
+    background: var(--subtle);
     border: 1px solid #e6ecf4;
     border-radius: 8px;
     padding: 7px 9px;
@@ -628,367 +402,224 @@
     gap: 5px;
     margin-top: 7px;
   }
-  .inspector-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-  }
-  .inspector-name {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-weight: 700;
-    font-size: 12px;
-  }
-  .inspector-swatch {
-    width: 16px;
-    height: 16px;
-    border-radius: 4px;
-    border: 1px solid rgba(15, 23, 42, 0.25);
-  }
-  .inspector-metrics {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 5px;
-    font-family: ui-monospace, monospace;
-    font-size: 10.5px;
-    color: var(--text-sec);
-  }
-  .inspector-metrics div strong {
-    display: block;
-    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 9.5px;
-    color: var(--text-muted);
-    font-weight: 600;
-  }
+  .insp-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .insp-name { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 12px; }
+  .insp-sw { width: 16px; height: 16px; border-radius: 4px; border: 1px solid rgba(15, 23, 42, 0.25); }
+  .insp-m { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; font-family: ui-monospace, monospace; font-size: 10.5px; color: var(--sec); }
+  .insp-m div strong { display: block; font-family: sans-serif; font-size: 9.5px; color: var(--muted); font-weight: 600; }
 
-  /* Data Table View */
-  .table-wrap {
-    max-height: 278px;
-    overflow: auto;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-  }
-  table.cc-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 11px;
-    font-variant-numeric: tabular-nums;
-  }
-  table.cc-table th {
+  .twrap { max-height: 278px; overflow: auto; border: 1px solid var(--border); border-radius: 9px; }
+  table.cct { width: 100%; border-collapse: collapse; font-size: 11px; font-variant-numeric: tabular-nums; }
+  table.cct th {
     position: sticky;
     top: 0;
     background: #f1f5f9;
-    color: var(--text-sec);
+    color: var(--sec);
     font-weight: 700;
     text-align: left;
     padding: 5px 7px;
     border-bottom: 1px solid var(--border);
   }
-  table.cc-table td {
-    padding: 4px 7px;
-    border-bottom: 1px solid #eef2f7;
-    font-family: ui-monospace, monospace;
-  }
-  table.cc-table td.name-col {
-    font-family: inherit;
-    font-weight: 600;
-  }
-  table.cc-table tr {
-    cursor: pointer;
-  }
-  table.cc-table tr:hover {
-    background: #f8fafc;
-  }
-  table.cc-table tr.selected-row {
-    background: var(--accent-soft);
-  }
-
-  .wrap-tag {
-    font-size: 10px;
-    font-weight: 700;
-    padding: 1px 6px;
-    border-radius: 999px;
-    background: #fdf2f8;
-    color: #be185d;
-    border: 1px solid #fbcfe8;
-    display: none;
-  }
-  .wrap-tag.visible {
-    display: inline-block;
-  }
+  table.cct td { padding: 4px 7px; border-bottom: 1px solid #eef2f7; font-family: ui-monospace, monospace; }
+  table.cct td.nc { font-family: inherit; font-weight: 600; }
+  table.cct tr { cursor: pointer; }
+  table.cct tr:hover { background: #f8fafc; }
+  table.cct tr.srow { background: var(--soft); }
 
   @media (max-width: 1240px) {
-    .two-panel-layout {
-      grid-template-columns: 325px minmax(0, 1fr);
-    }
-    .plots-panel {
-      grid-template-columns: 1fr;
-    }
-    .cie-frame {
-      min-height: 440px;
-    }
+    .layout { grid-template-columns: 325px minmax(0, 1fr); }
+    .plots { grid-template-columns: 1fr; }
+    .cie-frame { min-height: 440px; }
   }
   @media (max-width: 860px) {
-    .two-panel-layout {
-      grid-template-columns: 1fr;
-    }
-    .controls-panel {
-      position: static;
-      max-height: none;
-    }
-    .cc24-layout {
-      grid-template-columns: 1fr;
-    }
-    .telemetry-strip {
-      grid-template-columns: repeat(2, 1fr);
-    }
+    .layout { grid-template-columns: 1fr; }
+    .controls { position: static; max-height: none; }
+    .cc24-layout { grid-template-columns: 1fr; }
+    .tel { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
 </head>
 <body>
-<div class="app-shell">
-
-  <!-- Header -->
-  <header class="app-header">
-    <div class="title-block">
+<div class="app">
+  <header class="header">
+    <div>
       <h1>Visual Sensory State-Space Manifold Explorer</h1>
-      <p>CIE 1931 xy projective geometry · Wraparound bandpass filtration (360–830 nm at 5 nm) · CC24 spectral integration</p>
+      <p>CIE 1931 xy projective geometry · Wraparound bandpass filtration (360–830 nm at 5 nm) · Emulated BT.709 spectra &amp; CC24</p>
     </div>
-    <div class="preset-bar">
-      <span class="preset-label">Presets:</span>
-      <button class="btn-chip" data-preset="unfiltered">Full Spectrum</button>
-      <button class="btn-chip active" data-preset="green">Emerald 520 nm</button>
-      <button class="btn-chip" data-preset="amber">Amber 590 nm</button>
-      <button class="btn-chip" data-preset="cyan">Cyan 485 nm</button>
-      <button class="btn-chip" data-preset="purple">Purple Wrap</button>
+    <div class="presets">
+      <span>Presets:</span>
+      <button class="chip" data-preset="unfiltered">Full Spectrum</button>
+      <button class="chip active" data-preset="green">Emerald 520 nm</button>
+      <button class="chip" data-preset="amber">Amber 590 nm</button>
+      <button class="chip" data-preset="cyan">Cyan 485 nm</button>
+      <button class="chip" data-preset="purple">Purple Wrap</button>
     </div>
   </header>
 
-  <!-- Two-Panel Side-by-Side Split: Left Interactive Controls | Right Plots -->
-  <div class="two-panel-layout">
-
-    <!-- LEFT PANEL: Interactive Controls -->
-    <aside class="controls-panel group-card" aria-label="Interactive Controls Panel">
-      <div class="group-header">
-        <div class="group-title">
-          <span class="group-badge">1</span>
-          <span>Filter &amp; Display Controls</span>
-        </div>
-        <span class="group-sub">830 nm ↻ 360 nm</span>
+  <div class="layout">
+    <aside class="controls card" aria-label="Interactive Controls">
+      <div class="card-hd">
+        <div class="card-title"><span class="badge">1</span><span>Filter &amp; Space Controls</span></div>
+        <span class="mode-pill" id="spacePill">Spectral Locus</span>
       </div>
 
-      <!-- Profile & Illuminant -->
-      <div class="control-box">
-        <div class="control-box-header">
-          <span class="control-box-title">Profile &amp; Illuminant</span>
-          <span class="mono-pill" id="shapeBadge">Gaussian</span>
+      <div class="cbox">
+        <div class="cbox-hd">
+          <span class="cbox-t">Working Space &amp; Profile</span>
+          <span class="pill" id="shapeBadge">Gaussian</span>
         </div>
         <div class="seg-row">
-          <span class="seg-label">Filter Shape</span>
-          <div class="segmented" role="group" aria-label="Filter Shape">
+          <span class="seg-lbl">Wrap Space</span>
+          <div class="seg">
+            <button id="btnSpaceLocus" class="active" data-space="locus">Spectral Locus</button>
+            <button id="btnSpaceBT709" data-space="bt709">BT.709 / sRGB</button>
+          </div>
+        </div>
+        <div class="seg-row">
+          <span class="seg-lbl">Filter Shape</span>
+          <div class="seg">
             <button id="btnGauss" class="active" data-shape="gauss">Gaussian</button>
             <button id="btnSquare" data-shape="square">Square Pulse</button>
           </div>
         </div>
         <div class="seg-row">
-          <span class="seg-label">Illuminant</span>
-          <div class="segmented" role="group" aria-label="Illuminant">
+          <span class="seg-lbl">Illuminant</span>
+          <div class="seg">
             <button id="btnD65" class="active" data-illum="d65">CIE D65</button>
             <button id="btnEqualE" data-illum="equalE">Equal-Energy E</button>
           </div>
         </div>
-        <div class="mini-btn-row" style="margin-top:1px;">
-          <span class="seg-label" style="min-width:auto;">Animate:</span>
+        <div class="mini-row">
+          <span class="seg-lbl" style="min-width:auto;">Animate:</span>
           <div class="mini-btns">
-            <button class="btn-mini" id="btnPlayLambda">▶ Sweep λ₀</button>
-            <button class="btn-mini" id="btnPlayWidth">▶ Sweep Width</button>
+            <button class="mbtn" id="btnPlayLambda">▶ Sweep λ₀</button>
+            <button class="mbtn" id="btnPlayWidth">▶ Sweep Width</button>
           </div>
         </div>
       </div>
 
-      <!-- Central Wavelength -->
-      <div class="control-box">
-        <div class="control-box-header">
-          <span class="control-box-title">Central Wavelength (λ₀)</span>
-          <div style="display:flex;align-items:center;gap:5px;">
-            <span class="wrap-tag" id="wrapTag">↻ Wrap Purple</span>
-            <span class="mono-pill">
-              <span class="swatch-dot" id="lambdaSwatch"></span>
-              <span id="lambdaReadout">520.0 nm</span>
-            </span>
-          </div>
-        </div>
-        <div class="slider-wrap">
-          <input type="range" id="sliderLambda" min="360" max="835" step="0.02" value="520" />
-          <div class="spectrum-bar" title="360 nm Violet → Green → Red → 830 nm Wrap Purple → 360 nm"></div>
-          <div class="slider-ticks">
-            <span>360</span>
-            <span>480</span>
-            <span>600</span>
-            <span>720</span>
-            <span>835 (↻360)</span>
-          </div>
-        </div>
-        <div class="mini-btn-row">
-          <div class="mini-btns">
-            <button class="btn-mini" data-dl="-5">−5</button>
-            <button class="btn-mini" data-dl="-0.5">−0.5</button>
-            <button class="btn-mini" data-dl="-0.05">−.05</button>
-            <button class="btn-mini" data-dl="0.05">+.05</button>
-            <button class="btn-mini" data-dl="0.5">+0.5</button>
-            <button class="btn-mini" data-dl="5">+5</button>
-          </div>
-          <button class="btn-mini" id="btnJumpPurple" title="Jump to Line of Purples wrap transition">Purple Wrap</button>
-        </div>
-      </div>
-
-      <!-- Filter Width & Density -->
-      <div class="control-box">
-        <div class="control-box-header">
-          <span class="control-box-title">Filter Width &amp; Density</span>
+      <div class="cbox">
+        <div class="cbox-hd">
+          <span class="cbox-t">Central Wavelength (λ₀)</span>
           <div style="display:flex;align-items:center;gap:4px;">
-            <span class="mono-pill" id="widthReadout">FWHM 48.0 nm</span>
-            <span class="mono-pill" id="densityReadout">89.2%</span>
+            <span class="wrap-tag" id="wrapTag">↻ Wrap Purple</span>
+            <span class="pill"><span class="dot" id="lambdaSwatch"></span><span id="lambdaReadout">520.0 nm</span></span>
           </div>
         </div>
-        <div class="slider-wrap">
-          <input type="range" id="sliderWidth" min="0" max="1000" step="1" value="440" />
-          <div class="slider-ticks">
-            <span>Min (3 nm)</span>
-            <span>Narrow</span>
-            <span>Med</span>
-            <span>Broad</span>
-            <span>Max (Full)</span>
-          </div>
+        <div class="swrap">
+          <input type="range" id="sliderLambda" min="360" max="835" step="0.02" value="520" />
+          <div class="sbar"></div>
+          <div class="ticks"><span>360</span><span>480</span><span>600</span><span>720</span><span>835 (↻360)</span></div>
         </div>
-        <div class="mini-btn-row">
-          <div class="mini-btns" style="width:100%;justify-content:space-between;">
-            <button class="btn-mini" data-u="0">3 nm</button>
-            <button class="btn-mini" data-u="300">20 nm</button>
-            <button class="btn-mini" data-u="480">65 nm</button>
-            <button class="btn-mini" data-u="660">180 nm</button>
-            <button class="btn-mini" data-u="1000">Max (Full)</button>
+        <div class="mini-row">
+          <div class="mini-btns">
+            <button class="mbtn" data-dl="-5">−5</button>
+            <button class="mbtn" data-dl="-0.5">−0.5</button>
+            <button class="mbtn" data-dl="-0.05">−.05</button>
+            <button class="mbtn" data-dl="0.05">+.05</button>
+            <button class="mbtn" data-dl="0.5">+0.5</button>
+            <button class="mbtn" data-dl="5">+5</button>
           </div>
+          <button class="mbtn" id="btnJumpPurple">Purple Wrap</button>
         </div>
       </div>
 
-      <!-- Manifold Layers & CC24 Flights Opacity -->
-      <div class="control-box">
-        <div class="control-box-header">
-          <span class="control-box-title">Manifold Layers &amp; CC24 Flights</span>
+      <div class="cbox">
+        <div class="cbox-hd">
+          <span class="cbox-t">Filter Width &amp; Density</span>
+          <div style="display:flex;align-items:center;gap:4px;">
+            <span class="pill" id="widthReadout">FWHM 48.0 nm</span>
+            <span class="pill" id="densityReadout">89.2%</span>
+          </div>
         </div>
-        <div class="layer-pills">
-          <button class="toggle-pill on" id="togMesh">Manifold Mesh</button>
-          <button class="toggle-pill on" id="togIsoLoop">Iso-Width Loop</button>
-          <button class="toggle-pill on" id="togCC24Paths">CC24 Flights</button>
-          <button class="toggle-pill on" id="togSRGB">sRGB Gamut</button>
+        <div class="swrap">
+          <input type="range" id="sliderWidth" min="0" max="1000" step="1" value="440" />
+          <div class="ticks"><span>Min (3 nm)</span><span>Narrow</span><span>Med</span><span>Broad</span><span>Max (Full)</span></div>
         </div>
-        <div class="opacity-row" id="flightOpacityRow">
-          <div class="control-box-header">
-            <span class="seg-label" style="min-width:auto;">CC24 Flights Opacity</span>
-            <span class="mono-pill" id="flightOpacityReadout">35%</span>
+        <div class="mini-btns" style="justify-content:space-between;">
+          <button class="mbtn" data-u="0">3 nm</button>
+          <button class="mbtn" data-u="300">20 nm</button>
+          <button class="mbtn" data-u="480">65 nm</button>
+          <button class="mbtn" data-u="660">180 nm</button>
+          <button class="mbtn" data-u="1000">Max</button>
+        </div>
+      </div>
+
+      <div class="cbox">
+        <div class="cbox-hd"><span class="cbox-t">Manifold Layers &amp; CC24 Flights</span></div>
+        <div class="lpills">
+          <button class="tpill on" id="togMesh">Manifold Mesh</button>
+          <button class="tpill on" id="togIsoLoop">Iso-Width Loop</button>
+          <button class="tpill on" id="togCC24Paths">CC24 Flights</button>
+          <button class="tpill on" id="togSRGB">BT.709 Hull</button>
+        </div>
+        <div class="op-row" id="flightOpacityRow">
+          <div class="cbox-hd">
+            <span class="seg-lbl" style="min-width:auto;">CC24 Flights Opacity</span>
+            <span class="pill" id="flightOpacityReadout">35%</span>
           </div>
           <input type="range" id="sliderFlightOpacity" min="0" max="100" step="1" value="35" />
-          <div class="slider-ticks">
-            <span>0% (Hidden)</span>
-            <span>50%</span>
-            <span>100% (Solid)</span>
-          </div>
+          <div class="ticks"><span>0% (Hidden)</span><span>50%</span><span>100% (Solid)</span></div>
         </div>
       </div>
     </aside>
 
-    <!-- RIGHT PANEL: Visualization Plots -->
-    <main class="plots-panel" aria-label="Visualization Plots Panel">
-
-      <!-- CIE xy Projection Plot -->
-      <section class="group-card cie-card" aria-label="CIE 1931 xy State-Space Manifold">
-        <div class="group-header">
-          <div class="group-title">
-            <span class="group-badge">2</span>
-            <span>CIE 1931 xy State-Space Manifold</span>
-          </div>
-          <span class="group-sub">Filter width trajectory &amp; live CC24 projection</span>
+    <main class="plots">
+      <section class="card cie-card">
+        <div class="card-hd">
+          <div class="card-title"><span class="badge">2</span><span>CIE 1931 xy State-Space Manifold</span></div>
+          <span class="sub" id="cieSub">Locus wrapping · CC24 spectral trajectories</span>
         </div>
-
-        <div class="canvas-frame cie-frame" id="cieContainer">
+        <div class="cframe cie-frame" id="cieContainer">
           <canvas id="cieCanvas"></canvas>
-          <div class="hover-tooltip" id="cieTooltip"></div>
-          <div class="canvas-hint">Drag to steer (λ₀, width) · Shift+drag locks width · Click patch to inspect</div>
+          <div class="tip" id="cieTooltip"></div>
+          <div class="chint">Drag to steer (λ₀, width) · Shift+drag locks width · Click patch to inspect</div>
         </div>
-
-        <div class="legend-strip">
-          <span class="legend-item"><span class="leg-line" style="background:#0f172a;"></span>Filter Curve (Max → Min)</span>
-          <span class="legend-item"><span class="leg-dash" style="border-color:#4f46e5;"></span>Iso-Width Loop</span>
-          <span class="legend-item"><span class="leg-dot" style="background:#2563eb;"></span>Filter Coord</span>
-          <span class="legend-item"><span class="leg-dot" style="background:#16a34a;"></span>CC24 Live</span>
-          <span class="legend-item"><span class="leg-dash" style="border-color:#94a3b8;"></span>sRGB Triangle</span>
+        <div class="legend">
+          <span class="litem"><span class="lline" style="background:#0f172a;"></span>Filter Curve (Max→Min)</span>
+          <span class="litem"><span class="ldash" style="border-color:#4f46e5;"></span>Iso-Width Loop</span>
+          <span class="litem"><span class="ldot" style="background:#2563eb;"></span>Filter Coord</span>
+          <span class="litem"><span class="ldot" style="background:#16a34a;"></span>CC24 Live</span>
+          <span class="litem"><span class="ldash" style="border-color:#0f766e;"></span>BT.709 Hull</span>
         </div>
       </section>
 
-      <!-- Spectral Calculation & CC24 Values Stack -->
-      <div class="right-stack">
-
-        <!-- Spectral Calculation & Filtration Density -->
-        <section class="group-card" aria-label="Spectral Calculation and Filtration Density">
-          <div class="group-header">
-            <div class="group-title">
-              <span class="group-badge">3</span>
-              <span>Spectral Calculation &amp; Filtration Density</span>
-            </div>
-            <span class="group-sub">I(λ)·F(λ)·[x̄, ȳ, z̄] (360–830 nm, 5 nm)</span>
+      <div class="stack">
+        <section class="card">
+          <div class="card-hd">
+            <div class="card-title"><span class="badge">3</span><span>Spectral Calculation &amp; Emulated Primaries</span></div>
+            <span class="sub" id="specSub">I(λ)·F(λ)·[x̄, ȳ, z̄] (360–830 nm, 5 nm)</span>
           </div>
-
-          <div class="canvas-frame spec-frame" id="specContainer">
+          <div class="cframe spec-frame" id="specContainer">
             <canvas id="specCanvas"></canvas>
-            <div class="hover-tooltip" id="specTooltip"></div>
-            <div class="canvas-hint">Drag horizontally to scrub λ₀</div>
+            <div class="tip" id="specTooltip"></div>
+            <div class="chint">Drag horizontally to scrub λ₀</div>
           </div>
-
-          <div class="legend-strip">
-            <span class="legend-item"><span class="leg-line" style="background:#4f46e5;"></span>Filter F(λ)</span>
-            <span class="legend-item"><span class="leg-line" style="background:#dc2626;"></span>I·F·x̄</span>
-            <span class="legend-item"><span class="leg-line" style="background:#16a34a;"></span>I·F·ȳ</span>
-            <span class="legend-item"><span class="leg-line" style="background:#2563eb;"></span>I·F·z̄</span>
-            <span class="legend-item"><span class="leg-dash" style="border-color:#9333ea;"></span>Patch Rᵢ(λ)</span>
-            <span class="legend-item"><span class="leg-line" style="background:#d97706;"></span>I·F·Rᵢ·ȳ</span>
+          <div class="legend">
+            <span class="litem"><span class="lline" style="background:#4f46e5;"></span>Filter F(λ)</span>
+            <span class="litem"><span class="lline" style="background:#dc2626;"></span>I·x̄ / P_R</span>
+            <span class="litem"><span class="lline" style="background:#16a34a;"></span>I·ȳ / P_G</span>
+            <span class="litem"><span class="lline" style="background:#2563eb;"></span>I·z̄ / P_B</span>
+            <span class="litem"><span class="ldash" style="border-color:#9333ea;"></span>Patch Spectrum</span>
+            <span class="litem"><span class="lline" style="background:#d97706;"></span>Patch Filtered</span>
           </div>
-
-          <div class="telemetry-strip">
-            <div class="metric-box">
-              <div class="metric-lbl">Filter (x, y)</div>
-              <div class="metric-val" id="telFilterXY">0.0000, 0.0000</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-lbl">Integrated XYZ</div>
-              <div class="metric-val" id="telFilterXYZ">0.0, 0.0, 0.0</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-lbl">Transmittance τ</div>
-              <div class="metric-val" id="telTrans">100.0%</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-lbl">White Point</div>
-              <div class="metric-val" id="telWhiteXY">0.3127, 0.3290</div>
-            </div>
+          <div class="tel">
+            <div class="mbox"><div class="mlbl">Filter (x, y)</div><div class="mval" id="telFilterXY">0.0000, 0.0000</div></div>
+            <div class="mbox"><div class="mlbl">Integrated XYZ</div><div class="mval" id="telFilterXYZ">0.0, 0.0, 0.0</div></div>
+            <div class="mbox"><div class="mlbl">Transmittance τ</div><div class="mval" id="telTrans">100.0%</div></div>
+            <div class="mbox"><div class="mlbl">White Point</div><div class="mval" id="telWhiteXY">0.3127, 0.3290</div></div>
           </div>
         </section>
 
-        <!-- CC24 Calculated Values & ColorChecker -->
-        <section class="group-card" aria-label="CC24 Spectral Values and ColorChecker Chart">
-          <div class="group-header">
-            <div class="group-title">
-              <span class="group-badge">4</span>
-              <span>CC24 Values from Spectral Integration</span>
-            </div>
+        <section class="card">
+          <div class="card-hd">
+            <div class="card-title"><span class="badge">4</span><span>CC24 Values from Spectral Integration</span></div>
             <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;">
-              <div class="segmented" style="flex:none;" role="group" aria-label="Exposure Normalization">
+              <div class="seg" style="flex:none;">
                 <button id="btnExpAuto" class="active" data-exp="auto">Auto-Expose</button>
                 <button id="btnExpPhys" data-exp="phys">Physical Atten.</button>
               </div>
-              <div class="segmented" style="flex:none;" role="group" aria-label="CC24 View">
+              <div class="seg" style="flex:none;">
                 <button id="btnViewChart" class="active" data-view="chart">Chart + Plot</button>
                 <button id="btnViewTable" data-view="table">Data Table</button>
               </div>
@@ -999,28 +630,24 @@
             <div class="cc24-layout">
               <div>
                 <div class="cc24-grid" id="cc24Grid"></div>
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:5px;font-size:10.5px;color:var(--text-muted);">
+                <div style="display:flex;justify-content:space-between;margin-top:5px;font-size:10.5px;color:var(--muted);">
                   <span>Click patch to inspect</span>
                   <span><strong style="color:#d97706;">!</strong> = Out of sRGB</span>
                 </div>
               </div>
-
               <div>
-                <div class="canvas-frame cc-plot-frame" id="ccPlotContainer">
+                <div class="cframe cc-plot-frame" id="ccPlotContainer">
                   <canvas id="ccPlotCanvas"></canvas>
-                  <div class="hover-tooltip" id="ccPlotTooltip"></div>
+                  <div class="tip" id="ccPlotTooltip"></div>
                 </div>
-                <div class="inspector-card" id="patchInspector">
-                  <div class="inspector-top">
-                    <div class="inspector-name">
-                      <span class="inspector-swatch" id="inspSwatch"></span>
-                      <span id="inspTitle">#9 Moderate Red</span>
-                    </div>
-                    <span class="mono-pill" id="inspGamut">In sRGB</span>
+                <div class="insp">
+                  <div class="insp-top">
+                    <div class="insp-name"><span class="insp-sw" id="inspSwatch"></span><span id="inspTitle">#9 Moderate Red</span></div>
+                    <span class="pill" id="inspGamut">In sRGB</span>
                   </div>
-                  <div class="inspector-metrics">
+                  <div class="insp-m">
                     <div><strong>Filtered (x, y)</strong><span id="inspXY">0.0000, 0.0000</span></div>
-                    <div><strong>Luminance Y / Δxy</strong><span id="inspYDelta">0.0% / 0.000</span></div>
+                    <div><strong>Y (%) / Δxy</strong><span id="inspYDelta">0.0% / 0.000</span></div>
                     <div><strong>sRGB (8-bit)</strong><span id="inspRGB">0, 0, 0</span></div>
                   </div>
                 </div>
@@ -1029,82 +656,230 @@
           </div>
 
           <div id="ccTableView" style="display:none;">
-            <div class="table-wrap">
-              <table class="cc-table">
+            <div class="twrap">
+              <table class="cct">
                 <thead>
-                  <tr>
-                    <th>#</th>
-                    <th>Patch</th>
-                    <th>Swatch</th>
-                    <th>x</th>
-                    <th>y</th>
-                    <th>Y (%)</th>
-                    <th>Δxy Shift</th>
-                    <th>sRGB</th>
-                    <th>Gamut</th>
-                  </tr>
+                  <tr><th>#</th><th>Patch</th><th>Swatch</th><th>x</th><th>y</th><th>Y (%)</th><th>Δxy</th><th>sRGB</th><th>Gamut</th></tr>
                 </thead>
                 <tbody id="ccTableBody"></tbody>
               </table>
             </div>
           </div>
         </section>
-
       </div>
     </main>
-
   </div>
 </div>
 
 <script>
-const SPECTRAL_DATA = {"wl":[360,365,370,375,380,385,390,395,400,405,410,415,420,425,430,435,440,445,450,455,460,465,470,475,480,485,490,495,500,505,510,515,520,525,530,535,540,545,550,555,560,565,570,575,580,585,590,595,600,605,610,615,620,625,630,635,640,645,650,655,660,665,670,675,680,685,690,695,700,705,710,715,720,725,730,735,740,745,750,755,760,765,770,775,780,785,790,795,800,805,810,815,820,825,830],"xbar":[0.0001299,0.0002321,0.0004149,0.0007416,0.001368,0.002236,0.004243,0.00765,0.01431,0.02319,0.04351,0.07763,0.13438,0.21477,0.2839,0.3285,0.34828,0.34806,0.3362,0.3187,0.2908,0.2511,0.19536,0.1421,0.09564,0.05795001,0.03201,0.0147,0.0049,0.0024,0.0093,0.0291,0.06327,0.1096,0.1655,0.2257499,0.2904,0.3597,0.4334499,0.5120501,0.5945,0.6784,0.7621,0.8425,0.9163,0.9786,1.0263,1.0567,1.0622,1.0456,1.0026,0.9384,0.8544499,0.7514,0.6424,0.5419,0.4479,0.3608,0.2835,0.2187,0.1649,0.1212,0.0874,0.0636,0.04677,0.0329,0.0227,0.01584,0.01135916,0.008110916,0.005790346,0.004109457,0.002899327,0.00204919,0.001439971,0.0009999493,0.0006900786,0.0004760213,0.0003323011,0.0002348261,0.0001661505,0.000117413,8.307527e-05,5.870652e-05,4.150994e-05,2.935326e-05,2.067383e-05,1.455977e-05,1.025398e-05,7.221456e-06,5.085868e-06,3.581652e-06,2.522525e-06,1.776509e-06,1.251141e-06],"ybar":[3.917e-06,6.965e-06,1.239e-05,2.202e-05,3.9e-05,6.4e-05,0.00012,0.000217,0.000396,0.00064,0.00121,0.00218,0.004,0.0073,0.0116,0.01684,0.023,0.0298,0.038,0.048,0.06,0.0739,0.09098,0.1126,0.13902,0.1693,0.20802,0.2586,0.323,0.4073,0.503,0.6082,0.71,0.7932,0.862,0.9148501,0.954,0.9803,0.9949501,1.0,0.995,0.9786,0.952,0.9154,0.87,0.8163,0.757,0.6949,0.631,0.5668,0.503,0.4412,0.381,0.321,0.265,0.217,0.175,0.1382,0.107,0.0816,0.061,0.04458,0.032,0.0232,0.017,0.01192,0.00821,0.005723,0.004102,0.002929,0.002091,0.001484,0.001047,0.00074,0.00052,0.0003611,0.0002492,0.0001719,0.00012,8.48e-05,6e-05,4.24e-05,3e-05,2.12e-05,1.499e-05,1.06e-05,7.4657e-06,5.2578e-06,3.7029e-06,2.6078e-06,1.8366e-06,1.2934e-06,9.1093e-07,6.4153e-07,4.5181e-07],"zbar":[0.0006061,0.001086,0.001946,0.003486,0.006450001,0.01054999,0.02005001,0.03621,0.06785001,0.1102,0.2074,0.3713,0.6456,1.0390501,1.3856,1.62296,1.74706,1.7826,1.77211,1.7441,1.6692,1.5281,1.28764,1.0419,0.8129501,0.6162,0.46518,0.3533,0.272,0.2123,0.1582,0.1117,0.07824999,0.05725001,0.04216,0.02984,0.0203,0.0134,0.008749999,0.005749999,0.0039,0.002749999,0.0021,0.0018,0.001650001,0.0014,0.0011,0.001,0.0008,0.0006,0.00034,0.00024,0.00019,0.0001,4.999999e-05,3e-05,2e-05,1e-05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"d65":[46.6383,49.3637,52.0891,51.0323,49.9755,52.3118,54.6482,68.7015,82.7549,87.1204,91.486,92.4589,93.4318,90.057,86.6823,95.7736,104.865,110.936,117.008,117.41,117.812,116.336,114.861,115.392,115.923,112.367,108.811,109.082,109.354,108.578,107.802,106.296,104.79,106.239,107.689,106.047,104.405,104.225,104.046,102.023,100.0,98.1671,96.3342,96.0611,95.788,92.2368,88.6856,89.3459,90.0062,89.8026,89.5991,88.6489,87.6987,85.4936,83.2886,83.4939,83.6992,81.863,80.0268,80.1207,80.2146,81.2462,82.2778,80.281,78.2842,74.0027,69.7213,70.6652,71.6091,72.979,74.349,67.9765,61.604,65.7448,69.8856,72.4863,75.087,69.3398,63.5927,55.0054,46.4182,56.6118,66.8054,65.0941,63.3828,63.8434,64.304,61.8779,59.4519,55.7054,51.959,54.6998,57.4406,58.8765,60.3125],"cc24":[{"id":1,"name":"Dark Skin","r":[0.055,0.055,0.055,0.055,0.055,0.0565,0.058,0.05969,0.061,0.06169,0.062,0.062,0.062,0.062,0.062,0.062,0.062,0.062,0.062,0.062,0.062,0.062,0.062,0.062,0.062,0.06233,0.063,0.06381,0.065,0.06718,0.07,0.07318,0.076,0.0777,0.079,0.08,0.081,0.08228,0.084,0.08692,0.091,0.09639,0.103,0.11078,0.119,0.12703,0.134,0.13921,0.143,0.14519,0.147,0.14886,0.151,0.15411,0.158,0.16272,0.168,0.17357,0.179,0.18433,0.188,0.18941,0.19,0.18856,0.186,0.18294,0.181,0.18129,0.182,0.1839,0.187,0.19097,0.196,0.20195,0.209,0.209,0.209,0.209,0.209,0.209,0.209,0.209,0.209,0.209,0.209,0.209,0.209,0.209,0.209,0.209,0.209,0.209,0.209,0.209,0.209]},{"id":2,"name":"Light Skin","r":[0.117,0.117,0.117,0.117,0.117,0.12929,0.143,0.15992,0.175,0.18471,0.191,0.19398,0.196,0.1975,0.199,0.20117,0.204,0.2079,0.213,0.21964,0.228,0.23856,0.251,0.26508,0.28,0.29517,0.309,0.32113,0.329,0.33183,0.333,0.32678,0.315,0.29997,0.286,0.27726,0.273,0.27431,0.276,0.27646,0.277,0.28081,0.289,0.30869,0.339,0.37799,0.42,0.45725,0.488,0.50914,0.525,0.53658,0.546,0.55427,0.562,0.56994,0.578,0.58644,0.595,0.60378,0.612,0.61872,0.625,0.63124,0.638,0.64641,0.656,0.66673,0.678,0.68935,0.7,0.70877,0.717,0.7255,0.734,0.734,0.734,0.734,0.734,0.734,0.734,0.734,0.734,0.734,0.734,0.734,0.734,0.734,0.734,0.734,0.734,0.734,0.734,0.734,0.734]},{"id":3,"name":"Blue Sky","r":[0.13,0.13,0.13,0.13,0.13,0.1505,0.177,0.2133,0.251,0.283,0.306,0.31727,0.324,0.32762,0.33,0.332,0.333,0.3324,0.331,0.3278,0.323,0.31736,0.311,0.30456,0.298,0.29167,0.285,0.27738,0.269,0.2597,0.25,0.24037,0.231,0.22225,0.214,0.20632,0.199,0.19206,0.185,0.17685,0.169,0.16249,0.157,0.15247,0.149,0.14676,0.145,0.14326,0.142,0.14131,0.141,0.141,0.141,0.141,0.141,0.14167,0.143,0.14478,0.147,0.1497,0.152,0.15336,0.154,0.1526,0.15,0.14726,0.144,0.13981,0.136,0.13333,0.132,0.1329,0.135,0.13954,0.147,0.147,0.147,0.147,0.147,0.147,0.147,0.147,0.147,0.147,0.147,0.147,0.147,0.147,0.147,0.147,0.147,0.147,0.147,0.147,0.147]},{"id":4,"name":"Foliage","r":[0.051,0.051,0.051,0.051,0.051,0.05264,0.054,0.05513,0.056,0.05654,0.057,0.0575,0.058,0.0585,0.059,0.0595,0.06,0.0605,0.061,0.0615,0.062,0.06246,0.063,0.06392,0.065,0.06585,0.067,0.06987,0.075,0.08544,0.101,0.12237,0.145,0.16495,0.178,0.18227,0.184,0.1791,0.17,0.15967,0.149,0.14036,0.133,0.12694,0.122,0.11824,0.115,0.11179,0.109,0.1066,0.105,0.1043,0.104,0.1047,0.106,0.10742,0.109,0.11057,0.112,0.1133,0.114,0.114,0.114,0.113,0.112,0.112,0.112,0.11303,0.115,0.11734,0.12,0.1225,0.125,0.1275,0.13,0.13,0.13,0.13,0.13,0.13,0.13,0.13,0.13,0.13,0.13,0.13,0.13,0.13,0.13,0.13,0.13,0.13,0.13,0.13,0.13]},{"id":5,"name":"Blue Flower","r":[0.144,0.144,0.144,0.144,0.144,0.16648,0.198,0.24366,0.294,0.33962,0.375,0.39503,0.408,0.41593,0.421,0.4244,0.426,0.426,0.426,0.42372,0.419,0.41218,0.403,0.39207,0.379,0.36327,0.346,0.32829,0.311,0.29551,0.281,0.26719,0.254,0.2406,0.229,0.22023,0.214,0.21068,0.208,0.20511,0.202,0.19737,0.194,0.19328,0.193,0.19533,0.2,0.2063,0.214,0.22224,0.23,0.23564,0.241,0.24685,0.254,0.26504,0.279,0.29529,0.313,0.33184,0.348,0.35997,0.366,0.366,0.366,0.36272,0.359,0.35828,0.358,0.36039,0.365,0.3702,0.377,0.38622,0.398,0.398,0.398,0.398,0.398,0.398,0.398,0.398,0.398,0.398,0.398,0.398,0.398,0.398,0.398,0.398,0.398,0.398,0.398,0.398,0.398]},{"id":6,"name":"Bluish Green","r":[0.136,0.136,0.136,0.136,0.136,0.15473,0.179,0.21238,0.247,0.27527,0.297,0.30999,0.32,0.32876,0.337,0.34553,0.355,0.3668,0.381,0.39861,0.419,0.44207,0.466,0.48873,0.51,0.52963,0.546,0.5585,0.567,0.57181,0.574,0.57248,0.569,0.56172,0.551,0.53866,0.524,0.50704,0.488,0.4671,0.445,0.42292,0.4,0.37539,0.35,0.3243,0.299,0.27406,0.252,0.23457,0.221,0.21112,0.204,0.19941,0.196,0.1932,0.191,0.18903,0.188,0.18895,0.191,0.19431,0.199,0.20525,0.212,0.21775,0.223,0.22851,0.232,0.23273,0.233,0.231,0.229,0.229,0.229,0.229,0.229,0.229,0.229,0.229,0.229,0.229,0.229,0.229,0.229,0.229,0.229,0.229,0.229,0.229,0.229,0.229,0.229,0.229,0.229]},{"id":7,"name":"Orange","r":[0.054,0.054,0.054,0.054,0.054,0.054,0.054,0.0535,0.053,0.0535,0.054,0.054,0.054,0.0545,0.055,0.055,0.055,0.055,0.055,0.05538,0.056,0.0565,0.057,0.05744,0.058,0.05916,0.061,0.06371,0.068,0.0765,0.089,0.1063,0.125,0.14056,0.154,0.16418,0.174,0.18514,0.199,0.2198,0.248,0.28724,0.335,0.38898,0.444,0.49557,0.538,0.56883,0.587,0.59272,0.595,0.5935,0.591,0.58893,0.587,0.58507,0.584,0.584,0.584,0.58597,0.59,0.59568,0.603,0.6111,0.62,0.62957,0.639,0.64784,0.655,0.66033,0.663,0.663,0.663,0.66425,0.667,0.667,0.667,0.667,0.667,0.667,0.667,0.667,0.667,0.667,0.667,0.667,0.667,0.667,0.667,0.667,0.667,0.667,0.667,0.667,0.667]},{"id":8,"name":"Purplish Blue","r":[0.122,0.122,0.122,0.122,0.122,0.14043,0.164,0.19529,0.229,0.25913,0.286,0.30782,0.327,0.34488,0.361,0.37619,0.388,0.39608,0.4,0.39758,0.392,0.37996,0.362,0.34077,0.316,0.28836,0.26,0.23351,0.209,0.18715,0.168,0.15176,0.138,0.12642,0.117,0.10973,0.104,0.09962,0.096,0.09274,0.09,0.08773,0.086,0.08467,0.084,0.084,0.084,0.084,0.084,0.084,0.084,0.084,0.084,0.08429,0.085,0.08694,0.09,0.09361,0.098,0.10312,0.109,0.11548,0.123,0.13223,0.143,0.15505,0.169,0.18609,0.205,0.22407,0.244,0.26512,0.287,0.30925,0.332,0.332,0.332,0.332,0.332,0.332,0.332,0.332,0.332,0.332,0.332,0.332,0.332,0.332,0.332,0.332,0.332,0.332,0.332,0.332,0.332]},{"id":9,"name":"Moderate Red","r":[0.096,0.096,0.096,0.096,0.096,0.10589,0.115,0.12437,0.131,0.1338,0.135,0.13417,0.133,0.1325,0.132,0.13108,0.13,0.12905,0.128,0.12667,0.125,0.12266,0.12,0.1175,0.115,0.1125,0.11,0.1075,0.105,0.1025,0.1,0.09723,0.095,0.09381,0.093,0.09233,0.092,0.09231,0.093,0.09409,0.096,0.1002,0.108,0.12607,0.156,0.2038,0.265,0.33263,0.399,0.45489,0.5,0.53293,0.556,0.56996,0.579,0.58455,0.588,0.58976,0.591,0.59213,0.593,0.59347,0.594,0.5957,0.598,0.59994,0.602,0.6047,0.607,0.60836,0.609,0.609,0.609,0.60931,0.61,0.61,0.61,0.61,0.61,0.61,0.61,0.61,0.61,0.61,0.61,0.61,0.61,0.61,0.61,0.61,0.61,0.61,0.61,0.61,0.61]},{"id":10,"name":"Purple","r":[0.092,0.092,0.092,0.092,0.092,0.10329,0.116,0.13108,0.146,0.15914,0.169,0.17512,0.178,0.17644,0.173,0.16666,0.158,0.14884,0.139,0.12893,0.119,0.1096,0.101,0.09365,0.087,0.08067,0.075,0.07011,0.066,0.0627,0.06,0.05783,0.056,0.05437,0.053,0.0517,0.051,0.051,0.051,0.0515,0.052,0.052,0.052,0.0515,0.051,0.05129,0.052,0.05414,0.058,0.0643,0.073,0.08389,0.096,0.10756,0.119,0.12989,0.141,0.15312,0.166,0.17952,0.194,0.20987,0.227,0.24532,0.265,0.28648,0.309,0.3322,0.355,0.37586,0.396,0.41594,0.436,0.45675,0.478,0.478,0.478,0.478,0.478,0.478,0.478,0.478,0.478,0.478,0.478,0.478,0.478,0.478,0.478,0.478,0.478,0.478,0.478,0.478,0.478]},{"id":11,"name":"Yellow Green","r":[0.061,0.061,0.061,0.061,0.061,0.061,0.061,0.06137,0.062,0.0625,0.063,0.06346,0.064,0.06487,0.066,0.0673,0.069,0.07156,0.075,0.07927,0.085,0.09352,0.105,0.11997,0.139,0.16275,0.192,0.22816,0.271,0.32197,0.376,0.42993,0.476,0.50898,0.531,0.54339,0.549,0.54814,0.546,0.53893,0.528,0.5169,0.504,0.48869,0.471,0.45045,0.428,0.40382,0.381,0.36222,0.347,0.3354,0.327,0.32185,0.318,0.31448,0.312,0.31062,0.31,0.31124,0.314,0.31938,0.327,0.33564,0.345,0.35436,0.363,0.37048,0.376,0.3794,0.381,0.3795,0.378,0.37812,0.379,0.379,0.379,0.379,0.379,0.379,0.379,0.379,0.379,0.379,0.379,0.379,0.379,0.379,0.379,0.379,0.379,0.379,0.379,0.379,0.379]},{"id":12,"name":"Orange Yellow","r":[0.063,0.063,0.063,0.063,0.063,0.063,0.063,0.063,0.063,0.0635,0.064,0.064,0.064,0.064,0.064,0.06438,0.065,0.0655,0.066,0.0665,0.067,0.06744,0.068,0.06922,0.071,0.07311,0.076,0.08023,0.087,0.10167,0.125,0.16083,0.206,0.25573,0.305,0.34748,0.383,0.40913,0.431,0.44995,0.469,0.49266,0.518,0.54371,0.568,0.58957,0.607,0.61934,0.628,0.63351,0.637,0.63876,0.64,0.641,0.642,0.64342,0.645,0.6465,0.648,0.64958,0.651,0.65197,0.653,0.6547,0.657,0.66015,0.664,0.6685,0.673,0.67685,0.68,0.68214,0.684,0.686,0.688,0.688,0.688,0.688,0.688,0.688,0.688,0.688,0.688,0.688,0.688,0.688,0.688,0.688,0.688,0.688,0.688,0.688,0.688,0.688,0.688]},{"id":13,"name":"Blue","r":[0.066,0.066,0.066,0.066,0.066,0.07142,0.079,0.0888,0.102,0.12171,0.146,0.173,0.2,0.22296,0.244,0.26415,0.282,0.29945,0.309,0.30874,0.308,0.29734,0.278,0.25615,0.231,0.20457,0.178,0.15285,0.13,0.11046,0.094,0.0808,0.07,0.06093,0.054,0.04933,0.046,0.04376,0.042,0.04026,0.039,0.03831,0.038,0.038,0.038,0.038,0.038,0.038,0.038,0.0385,0.039,0.039,0.039,0.03938,0.04,0.0405,0.041,0.04146,0.042,0.043,0.044,0.04454,0.045,0.04562,0.046,0.046,0.046,0.04667,0.048,0.04978,0.052,0.05429,0.057,0.06058,0.065,0.065,0.065,0.065,0.065,0.065,0.065,0.065,0.065,0.065,0.065,0.065,0.065,0.065,0.065,0.065,0.065,0.065,0.065,0.065,0.065]},{"id":14,"name":"Green","r":[0.052,0.052,0.052,0.052,0.052,0.0525,0.053,0.0535,0.054,0.05446,0.055,0.05592,0.057,0.058,0.059,0.05989,0.061,0.06305,0.066,0.0698,0.075,0.08262,0.093,0.10689,0.125,0.14904,0.178,0.21141,0.246,0.27951,0.307,0.32703,0.337,0.33614,0.334,0.32735,0.317,0.30589,0.293,0.27805,0.262,0.24606,0.23,0.21406,0.198,0.18137,0.165,0.14907,0.135,0.12377,0.115,0.1087,0.104,0.10063,0.098,0.09573,0.094,0.09267,0.092,0.0923,0.093,0.09464,0.097,0.09937,0.102,0.105,0.108,0.11082,0.113,0.11436,0.115,0.1145,0.114,0.114,0.114,0.114,0.114,0.114,0.114,0.114,0.114,0.114,0.114,0.114,0.114,0.114,0.114,0.114,0.114,0.114,0.114,0.114,0.114,0.114,0.114]},{"id":15,"name":"Red","r":[0.05,0.05,0.05,0.05,0.05,0.0495,0.049,0.0485,0.048,0.04738,0.047,0.047,0.047,0.047,0.047,0.047,0.047,0.047,0.047,0.04662,0.046,0.0455,0.045,0.04437,0.044,0.044,0.044,0.04437,0.045,0.0455,0.046,0.0465,0.047,0.0475,0.048,0.0485,0.049,0.04943,0.05,0.0516,0.054,0.0566,0.06,0.06482,0.072,0.0846,0.104,0.13467,0.178,0.23895,0.312,0.39105,0.467,0.53028,0.581,0.61745,0.644,0.66217,0.675,0.68372,0.69,0.6943,0.698,0.70194,0.706,0.71043,0.715,0.71972,0.724,0.7273,0.73,0.7321,0.734,0.736,0.738,0.738,0.738,0.738,0.738,0.738,0.738,0.738,0.738,0.738,0.738,0.738,0.738,0.738,0.738,0.738,0.738,0.738,0.738,0.738,0.738]},{"id":16,"name":"Yellow","r":[0.058,0.058,0.058,0.058,0.058,0.05571,0.054,0.05267,0.052,0.052,0.052,0.05237,0.053,0.05346,0.054,0.05487,0.056,0.05725,0.059,0.06227,0.067,0.073,0.081,0.09216,0.107,0.12666,0.152,0.18445,0.225,0.27676,0.336,0.40005,0.462,0.51523,0.559,0.59115,0.616,0.63498,0.65,0.66159,0.672,0.68343,0.694,0.70252,0.71,0.71706,0.723,0.72724,0.731,0.73507,0.739,0.74263,0.746,0.74906,0.752,0.755,0.758,0.76107,0.764,0.76682,0.769,0.77,0.771,0.77318,0.776,0.77882,0.782,0.786,0.79,0.79336,0.796,0.79753,0.799,0.80122,0.804,0.804,0.804,0.804,0.804,0.804,0.804,0.804,0.804,0.804,0.804,0.804,0.804,0.804,0.804,0.804,0.804,0.804,0.804,0.804,0.804]},{"id":17,"name":"Magenta","r":[0.145,0.145,0.145,0.145,0.145,0.1659,0.195,0.23779,0.283,0.32049,0.346,0.35719,0.362,0.35943,0.354,0.34549,0.334,0.3207,0.306,0.291,0.276,0.262,0.248,0.233,0.218,0.20346,0.19,0.17847,0.168,0.1585,0.149,0.13807,0.127,0.11568,0.107,0.1022,0.1,0.10075,0.102,0.10289,0.104,0.1058,0.109,0.11921,0.137,0.16408,0.2,0.24189,0.29,0.34326,0.4,0.45876,0.516,0.56843,0.615,0.6545,0.687,0.71211,0.732,0.74798,0.76,0.76796,0.774,0.77869,0.783,0.78793,0.793,0.79807,0.803,0.80788,0.812,0.81453,0.817,0.82058,0.825,0.825,0.825,0.825,0.825,0.825,0.825,0.825,0.825,0.825,0.825,0.825,0.825,0.825,0.825,0.825,0.825,0.825,0.825,0.825,0.825]},{"id":18,"name":"Cyan","r":[0.108,0.108,0.108,0.108,0.108,0.12249,0.141,0.1656,0.192,0.21592,0.236,0.24936,0.261,0.27317,0.286,0.3008,0.317,0.3346,0.353,0.3715,0.39,0.40935,0.426,0.43921,0.446,0.44546,0.444,0.43642,0.423,0.40592,0.385,0.36205,0.337,0.31027,0.283,0.25648,0.231,0.20717,0.185,0.1643,0.146,0.13057,0.118,0.10853,0.101,0.09499,0.09,0.0857,0.082,0.07852,0.076,0.07479,0.074,0.07333,0.073,0.073,0.073,0.07333,0.074,0.075,0.076,0.07667,0.077,0.07662,0.076,0.07554,0.075,0.074,0.073,0.07233,0.072,0.07264,0.074,0.07604,0.079,0.079,0.079,0.079,0.079,0.079,0.079,0.079,0.079,0.079,0.079,0.079,0.079,0.079,0.079,0.079,0.079,0.079,0.079,0.079,0.079]},{"id":19,"name":"White 9.5","r":[0.189,0.189,0.189,0.189,0.189,0.21203,0.255,0.32627,0.423,0.54302,0.66,0.74903,0.811,0.84313,0.862,0.8712,0.877,0.88082,0.884,0.88765,0.891,0.89376,0.896,0.8975,0.899,0.9015,0.904,0.90567,0.907,0.90805,0.909,0.91025,0.911,0.9105,0.91,0.91031,0.911,0.91269,0.914,0.9135,0.913,0.9145,0.916,0.9155,0.915,0.9155,0.916,0.915,0.914,0.91431,0.915,0.9165,0.918,0.91852,0.919,0.91992,0.921,0.92208,0.923,0.92367,0.924,0.923,0.922,0.922,0.922,0.9232,0.925,0.926,0.927,0.9288,0.93,0.93,0.93,0.93094,0.933,0.933,0.933,0.933,0.933,0.933,0.933,0.933,0.933,0.933,0.933,0.933,0.933,0.933,0.933,0.933,0.933,0.933,0.933,0.933,0.933]},{"id":20,"name":"Neutral 8","r":[0.171,0.171,0.171,0.171,0.171,0.19417,0.232,0.29179,0.365,0.44262,0.507,0.54439,0.567,0.57721,0.583,0.5861,0.588,0.58919,0.59,0.59067,0.591,0.59067,0.59,0.58883,0.588,0.588,0.588,0.5885,0.589,0.589,0.589,0.59,0.591,0.5905,0.59,0.59,0.59,0.59,0.59,0.5895,0.589,0.59,0.591,0.5905,0.59,0.59,0.59,0.5888,0.587,0.58595,0.585,0.58405,0.583,0.5815,0.58,0.57895,0.578,0.577,0.576,0.575,0.574,0.57292,0.572,0.5715,0.571,0.57,0.569,0.56833,0.568,0.568,0.568,0.567,0.566,0.566,0.566,0.566,0.566,0.566,0.566,0.566,0.566,0.566,0.566,0.566,0.566,0.566,0.566,0.566,0.566,0.566,0.566,0.566,0.566,0.566,0.566]},{"id":21,"name":"Neutral 6.5","r":[0.144,0.144,0.144,0.144,0.144,0.1645,0.192,0.23101,0.272,0.3064,0.331,0.34281,0.35,0.35414,0.357,0.3593,0.361,0.36233,0.363,0.363,0.363,0.36225,0.361,0.35992,0.359,0.35833,0.358,0.358,0.358,0.35837,0.359,0.35963,0.36,0.36,0.36,0.3605,0.361,0.361,0.361,0.3605,0.36,0.361,0.362,0.362,0.362,0.36167,0.361,0.36,0.359,0.35852,0.358,0.35669,0.355,0.35342,0.352,0.35095,0.35,0.34905,0.348,0.3465,0.345,0.344,0.343,0.3415,0.34,0.339,0.338,0.33639,0.335,0.33448,0.334,0.333,0.332,0.3314,0.331,0.331,0.331,0.331,0.331,0.331,0.331,0.331,0.331,0.331,0.331,0.331,0.331,0.331,0.331,0.331,0.331,0.331,0.331,0.331,0.331]},{"id":22,"name":"Neutral 5","r":[0.105,0.105,0.105,0.105,0.105,0.11729,0.131,0.14781,0.163,0.17317,0.18,0.18351,0.186,0.18817,0.19,0.19174,0.193,0.19369,0.194,0.194,0.194,0.19317,0.192,0.19133,0.191,0.191,0.191,0.191,0.191,0.1915,0.192,0.192,0.192,0.192,0.192,0.192,0.192,0.192,0.192,0.192,0.192,0.1925,0.193,0.1925,0.192,0.192,0.192,0.19167,0.191,0.19,0.189,0.1885,0.188,0.18708,0.186,0.185,0.184,0.18292,0.182,0.1815,0.181,0.18,0.179,0.1785,0.178,0.17708,0.176,0.17492,0.174,0.17346,0.173,0.1725,0.172,0.1715,0.171,0.171,0.171,0.171,0.171,0.171,0.171,0.171,0.171,0.171,0.171,0.171,0.171,0.171,0.171,0.171,0.171,0.171,0.171,0.171,0.171]},{"id":23,"name":"Neutral 3.5","r":[0.068,0.068,0.068,0.068,0.068,0.07277,0.077,0.08096,0.084,0.08572,0.087,0.08813,0.089,0.0895,0.09,0.09117,0.092,0.092,0.092,0.09162,0.091,0.09037,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.0895,0.089,0.089,0.089,0.08862,0.088,0.0875,0.087,0.08637,0.086,0.086,0.086,0.08563,0.085,0.08438,0.084,0.084,0.084,0.0835,0.083,0.083,0.083,0.08263,0.082,0.08138,0.081,0.081,0.081,0.081,0.081,0.081,0.081,0.081,0.081,0.081,0.081,0.081,0.081,0.081,0.081,0.081,0.081,0.081,0.081,0.081,0.081,0.081,0.081,0.081,0.081]},{"id":24,"name":"Black 2","r":[0.031,0.031,0.031,0.031,0.031,0.03169,0.032,0.032,0.032,0.0325,0.033,0.033,0.033,0.033,0.033,0.033,0.033,0.033,0.033,0.0325,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.032,0.03231,0.033,0.033,0.033,0.033,0.033,0.033,0.033,0.033,0.033,0.033,0.033,0.033,0.033,0.033,0.033,0.033,0.033,0.033,0.033,0.033,0.033]}]};
-
 (() => {
   "use strict";
 
-  const WL = SPECTRAL_DATA.wl;        // 95 points: 360..830 by 5nm
-  const N = WL.length;
-  const XBAR = SPECTRAL_DATA.xbar;
-  const YBAR = SPECTRAL_DATA.ybar;
-  const ZBAR = SPECTRAL_DATA.zbar;
-  const D65 = SPECTRAL_DATA.d65;
-  const EQUAL_E = new Array(N).fill(100.0);
-  const CC24 = SPECTRAL_DATA.cc24;
-  const PERIOD = 475.0;               // 830 - 360 + 5 = 475nm periodic ring
+  const parseVec = (s) => s.trim().split(/\s+/).map(Number);
 
+  // CIE 1931 2-deg Observer (ciexyz31_1.csv resampled at 5 nm increments: 360..830 nm, 95 pts)
+  const WL = [];
+  for (let w = 360; w <= 830; w += 5) WL.push(w);
+  const N = WL.length;
+
+  const XBAR = parseVec(
+    "0.0001299 0.0002321 0.0004149 0.0007416 0.001368 0.002236 0.004243 0.00765 " +
+    "0.01431 0.02319 0.04351 0.07763 0.13438 0.21477 0.2839 0.3285 " +
+    "0.34828 0.34806 0.3362 0.3187 0.2908 0.2511 0.19536 0.1421 " +
+    "0.09564 0.05795001 0.03201 0.0147 0.0049 0.0024 0.0093 0.0291 " +
+    "0.06327 0.1096 0.1655 0.2257499 0.2904 0.3597 0.4334499 0.5120501 " +
+    "0.5945 0.6784 0.7621 0.8425 0.9163 0.9786 1.0263 1.0567 " +
+    "1.0622 1.0456 1.0026 0.9384 0.8544499 0.7514 0.6424 0.5419 " +
+    "0.4479 0.3608 0.2835 0.2187 0.1649 0.1212 0.0874 0.0636 " +
+    "0.04677 0.0329 0.0227 0.01584 0.01135916 0.008110916 0.005790346 0.004109457 " +
+    "0.002899327 0.00204919 0.001439971 0.0009999493 0.0006900786 0.0004760213 0.0003323011 0.0002348261 " +
+    "0.0001661505 0.000117413 8.307527e-5 5.870652e-5 4.150994e-5 2.935326e-5 2.067383e-5 1.455977e-5 " +
+    "1.025398e-5 7.221456e-6 5.085868e-6 3.581652e-6 2.522525e-6 1.776509e-6 1.251141e-6"
+  );
+
+  const YBAR = parseVec(
+    "3.917e-6 6.965e-6 1.239e-5 2.202e-5 3.9e-5 6.4e-5 0.00012 0.000217 " +
+    "0.000396 0.00064 0.00121 0.00218 0.004 0.0073 0.0116 0.01684 " +
+    "0.023 0.0298 0.038 0.048 0.06 0.0739 0.09098 0.1126 " +
+    "0.13902 0.1693 0.20802 0.2586 0.323 0.4073 0.503 0.6082 " +
+    "0.71 0.7932 0.862 0.9148501 0.954 0.9803 0.9949501 1.0 " +
+    "0.995 0.9786 0.952 0.9154 0.87 0.8163 0.757 0.6949 " +
+    "0.631 0.5668 0.503 0.4412 0.381 0.321 0.265 0.217 " +
+    "0.175 0.1382 0.107 0.0816 0.061 0.04458 0.032 0.0232 " +
+    "0.017 0.01192 0.00821 0.005723 0.004102 0.002929 0.002091 0.001484 " +
+    "0.001047 0.00074 0.00052 0.0003611 0.0002492 0.0001719 0.00012 8.48e-5 " +
+    "6e-5 4.24e-5 3e-5 2.12e-5 1.499e-5 1.06e-5 7.4657e-6 5.2578e-6 " +
+    "3.7029e-6 2.6078e-6 1.8366e-6 1.2934e-6 9.1093e-7 6.4153e-7 4.5181e-7"
+  );
+
+  const ZBAR = parseVec(
+    "0.0006061 0.001086 0.001946 0.003486 0.006450001 0.01054999 0.02005001 0.03621 " +
+    "0.06785001 0.1102 0.2074 0.3713 0.6456 1.0390501 1.3856 1.62296 " +
+    "1.74706 1.7826 1.77211 1.7441 1.6692 1.5281 1.28764 1.0419 " +
+    "0.8129501 0.6162 0.46518 0.3533 0.272 0.2123 0.1582 0.1117 " +
+    "0.07824999 0.05725001 0.04216 0.02984 0.0203 0.0134 0.008749999 0.005749999 " +
+    "0.0039 0.002749999 0.0021 0.0018 0.001650001 0.0014 0.0011 0.001 " +
+    "0.0008 0.0006 0.00034 0.00024 0.00019 0.0001 5e-5 3e-5 " +
+    "2e-5 1e-5 0 0 0 0 0 0 " +
+    "0 0 0 0 0 0 0 0 " +
+    "0 0 0 0 0 0 0 0 " +
+    "0 0 0 0 0 0 0 0 " +
+    "0 0 0 0 0 0 0"
+  );
+
+  const D65 = parseVec(
+    "46.6383 49.3637 52.0891 51.0323 49.9755 52.3118 54.6482 68.7015 " +
+    "82.7549 87.1204 91.486 92.4589 93.4318 90.057 86.6823 95.7736 " +
+    "104.865 110.936 117.008 117.41 117.812 116.336 114.861 115.392 " +
+    "115.923 112.367 108.811 109.082 109.354 108.578 107.802 106.296 " +
+    "104.79 106.239 107.689 106.047 104.405 104.225 104.046 102.023 " +
+    "100.0 98.1671 96.3342 96.0611 95.788 92.2368 88.6856 89.3459 " +
+    "90.0062 89.8026 89.5991 88.6489 87.6987 85.4936 83.2886 83.4939 " +
+    "83.6992 81.863 80.0268 80.1207 80.2146 81.2462 82.2778 80.281 " +
+    "78.2842 74.0027 69.7213 70.6652 71.6091 72.979 74.349 67.9765 " +
+    "61.604 65.7448 69.8856 72.4863 75.087 69.3398 63.5927 55.0054 " +
+    "46.4182 56.6118 66.8054 65.0941 63.3828 63.8434 64.304 61.8779 " +
+    "59.4519 55.7054 51.959 54.6998 57.4406 58.8765 60.3125"
+  );
+  const EQUAL_E = new Array(N).fill(100.0);
+
+  // BabelColor Avg CC24 Reflectances (380..730 nm at 10 nm, scaled x1000)
+  const CC24_RAW = [
+    ["Dark Skin",     "55 58 61 62 62 62 62 62 62 62 62 63 65 70 76 79 81 84 91 103 119 134 143 147 151 158 168 179 188 190 186 181 182 187 196 209"],
+    ["Light Skin",    "117 143 175 191 196 199 204 213 228 251 280 309 329 333 315 286 273 276 277 289 339 420 488 525 546 562 578 595 612 625 638 656 678 700 717 734"],
+    ["Blue Sky",      "130 177 251 306 324 330 333 331 323 311 298 285 269 250 231 214 199 185 169 157 149 145 142 141 141 141 143 147 152 154 150 144 136 132 135 147"],
+    ["Foliage",       "51 54 56 57 58 59 60 61 62 63 65 67 75 101 145 178 184 170 149 133 122 115 109 105 104 106 109 112 114 114 112 112 115 120 125 130"],
+    ["Blue Flower",   "144 198 294 375 408 421 426 426 419 403 379 346 311 281 254 229 214 208 202 194 193 200 214 230 241 254 279 313 348 366 366 359 358 365 377 398"],
+    ["Bluish Green",  "136 179 247 297 320 337 355 381 419 466 510 546 567 574 569 551 524 488 445 400 350 299 252 221 204 196 191 188 191 199 212 223 232 233 229 229"],
+    ["Orange",        "54 54 53 54 54 55 55 55 56 57 58 61 68 89 125 154 174 199 248 335 444 538 587 595 591 587 584 584 590 603 620 639 655 663 663 667"],
+    ["Purplish Blue", "122 164 229 286 327 361 388 400 392 362 316 260 209 168 138 117 104 96 90 86 84 84 84 84 84 85 90 98 109 123 143 169 205 244 287 332"],
+    ["Moderate Red",  "96 115 131 135 133 132 130 128 125 120 115 110 105 100 95 93 92 93 96 108 156 265 399 500 556 579 588 591 593 594 598 602 607 609 609 610"],
+    ["Purple",        "92 116 146 169 178 173 158 139 119 101 87 75 66 60 56 53 51 51 52 52 51 52 58 73 96 119 141 166 194 227 265 309 355 396 436 478"],
+    ["Yellow Green",  "61 61 62 63 64 66 69 75 85 105 139 192 271 376 476 531 549 546 528 504 471 428 381 347 327 318 312 310 314 327 345 363 376 381 378 379"],
+    ["Orange Yellow", "63 63 63 64 64 64 65 66 67 68 71 76 87 125 206 305 383 431 469 518 568 607 628 637 640 642 645 648 651 653 657 664 673 680 684 688"],
+    ["Blue",          "66 79 102 146 200 244 282 309 308 278 231 178 130 94 70 54 46 42 39 38 38 38 38 39 39 40 41 42 44 45 46 46 48 52 57 65"],
+    ["Green",         "52 53 54 55 57 59 61 66 75 93 125 178 246 307 337 334 317 293 262 230 198 165 135 115 104 98 94 92 93 97 102 108 113 115 114 114"],
+    ["Red",           "50 49 48 47 47 47 47 47 46 45 44 44 45 46 47 48 49 50 54 60 72 104 178 312 467 581 644 675 690 698 706 715 724 730 734 738"],
+    ["Yellow",        "58 54 52 52 53 54 56 59 67 81 107 152 225 336 462 559 616 650 672 694 710 723 731 739 746 752 758 764 769 771 776 782 790 796 799 804"],
+    ["Magenta",       "145 195 283 346 362 354 334 306 276 248 218 190 168 149 127 107 100 102 104 109 137 200 290 400 516 615 687 732 760 774 783 793 803 812 817 825"],
+    ["Cyan",          "108 141 192 236 261 286 317 353 390 426 446 444 423 385 337 283 231 185 146 118 101 90 82 76 74 73 73 74 76 77 76 75 73 72 74 79"],
+    ["White 9.5",     "189 255 423 660 811 862 877 884 891 896 899 904 907 909 911 910 911 914 913 916 915 916 914 915 918 919 921 923 924 922 922 925 927 930 930 933"],
+    ["Neutral 8",     "171 232 365 507 567 583 588 590 591 590 588 588 589 589 591 590 590 590 589 591 590 590 587 585 583 580 578 576 574 572 571 569 568 568 566 566"],
+    ["Neutral 6.5",   "144 192 272 331 350 357 361 363 363 361 359 358 358 359 360 360 361 361 360 362 362 361 359 358 355 352 350 348 345 343 340 338 335 334 332 331"],
+    ["Neutral 5",     "105 131 163 180 186 190 193 194 194 192 191 191 191 192 192 192 192 192 192 193 192 192 191 189 188 186 184 182 181 179 178 176 174 173 172 171"],
+    ["Neutral 3.5",   "68 77 84 87 89 90 92 92 91 90 90 90 90 90 90 90 90 90 90 90 90 89 89 88 87 86 86 85 84 84 83 83 82 81 81 81"],
+    ["Black 2",       "31 32 32 33 33 33 33 33 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 33"]
+  ];
+
+  function pchip10to5(arr10) {
+    const m = arr10.length;
+    const d = new Float64Array(m - 1);
+    for (let k = 0; k < m - 1; k++) d[k] = (arr10[k + 1] - arr10[k]) / 10.0;
+    const tang = new Float64Array(m);
+    for (let k = 1; k < m - 1; k++) {
+      tang[k] = d[k - 1] * d[k] > 0 ? (2.0 * d[k - 1] * d[k]) / (d[k - 1] + d[k]) : 0.0;
+    }
+    const es = (d0, d1) => {
+      if (d0 === 0) return 0;
+      let t = 1.5 * d0 - 0.5 * d1;
+      if (t * d0 <= 0) return 0;
+      return Math.abs(t) > 3 * Math.abs(d0) ? 3 * d0 : t;
+    };
+    tang[0] = es(d[0], d[1]);
+    tang[m - 1] = es(d[m - 2], d[m - 3]);
+    const r5 = new Float64Array(N);
+    for (let i = 0; i < N; i++) {
+      const w = WL[i];
+      if (w <= 380) r5[i] = arr10[0];
+      else if (w >= 730) r5[i] = arr10[m - 1];
+      else {
+        const k = Math.floor((w - 380) / 10);
+        r5[i] = w % 10 === 0 ? arr10[k] : Math.max(0, Math.min(1, 0.5 * (arr10[k] + arr10[k + 1]) + 1.25 * (tang[k] - tang[k + 1])));
+      }
+    }
+    return r5;
+  }
+
+  const CC24 = CC24_RAW.map(([name, str], idx) => ({
+    id: idx + 1,
+    name,
+    r: pchip10to5(parseVec(str).map(v => v * 0.001))
+  }));
+
+  const PERIOD = 475.0;
   const M_XYZ2SRGB = [
     [ 3.2404542, -1.5371385, -0.4985314],
     [-0.9692660,  1.8760108,  0.0415560],
     [ 0.0556434, -0.2040259,  1.0572252]
   ];
-
-  const SRGB_TRIANGLE = [
-    { x: 0.64, y: 0.33 },
-    { x: 0.30, y: 0.60 },
-    { x: 0.15, y: 0.06 }
+  const M_SRGB2XYZ = [
+    [0.4124564, 0.3575761, 0.1804375],
+    [0.2126729, 0.7151522, 0.0721750],
+    [0.0193339, 0.1191920, 0.9503041]
   ];
-
+  const SRGB_TRI = [{ x: 0.64, y: 0.33 }, { x: 0.30, y: 0.60 }, { x: 0.15, y: 0.06 }];
   const LOCUS_XY = WL.map((w, i) => {
     const s = XBAR[i] + YBAR[i] + ZBAR[i];
     return { wl: w, x: XBAR[i] / s, y: YBAR[i] / s };
   });
 
+  // Synthesize exact non-negative emulated BT.709 / sRGB primary spectra PR, PG, PB
+  function buildBT709PrimarySpectra() {
+    let kD65 = 0;
+    for (let i = 0; i < N; i++) kD65 += D65[i] * YBAR[i];
+    const basis = [
+      WL.map(w => Math.exp(-0.5 * Math.pow((w - 628.0) / 18.0, 2))),
+      WL.map(w => Math.exp(-0.5 * Math.pow((w - 532.0) / 18.0, 2))),
+      WL.map(w => Math.exp(-0.5 * Math.pow((w - 462.0) / 14.0, 2)))
+    ];
+    const B = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+    for (let c = 0; c < 3; c++) {
+      for (let i = 0; i < N; i++) {
+        B[0][c] += basis[c][i] * XBAR[i];
+        B[1][c] += basis[c][i] * YBAR[i];
+        B[2][c] += basis[c][i] * ZBAR[i];
+      }
+    }
+    const [[a, b, c], [d, e, f], [g, h, iv]] = B;
+    const det = a * (e * iv - f * h) - b * (d * iv - f * g) + c * (d * h - e * g);
+    const invB = [
+      [(e * iv - f * h) / det, (c * h - b * iv) / det, (b * f - c * e) / det],
+      [(f * g - d * iv) / det, (a * iv - c * g) / det, (c * d - a * f) / det],
+      [(d * h - e * g) / det, (b * g - a * h) / det, (a * e - b * d) / det]
+    ];
+    const A = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+    for (let r = 0; r < 3; r++) {
+      for (let col = 0; col < 3; col++) {
+        let sum = 0;
+        for (let k = 0; k < 3; k++) sum += invB[r][k] * (kD65 * M_SRGB2XYZ[k][col]);
+        A[r][col] = sum;
+      }
+    }
+    const PR = new Float64Array(N), PG = new Float64Array(N), PB = new Float64Array(N);
+    let maxWhiteSpec = 0;
+    for (let i = 0; i < N; i++) {
+      PR[i] = Math.max(0, A[0][0] * basis[0][i] + A[1][0] * basis[1][i] + A[2][0] * basis[2][i]);
+      PG[i] = Math.max(0, A[0][1] * basis[0][i] + A[1][1] * basis[1][i] + A[2][1] * basis[2][i]);
+      PB[i] = Math.max(0, A[0][2] * basis[0][i] + A[1][2] * basis[1][i] + A[2][2] * basis[2][i]);
+      const ws = PR[i] + PG[i] + PB[i];
+      if (ws > maxWhiteSpec) maxWhiteSpec = ws;
+    }
+    return { PR, PG, PB, kD65, maxWhiteSpec };
+  }
+  const BT709_SPEC = buildBT709PrimarySpectra();
+
   const state = {
-    shape: "gauss",       // "gauss" | "square"
-    illum: "d65",         // "d65" | "equalE"
-    lambda0: 520.0,       // [360, 835)
-    uWidth: 440,          // [0..1000]
-    ccFlightOpacity: 0.35,// [0..1] opacity for CC24 trajectories
-    selectedPatch: 8,     // #9 Moderate Red
+    wrapSpace: "locus",
+    shape: "gauss",
+    illum: "d65",
+    lambda0: 520.0,
+    uWidth: 440,
+    ccFlightOpacity: 0.35,
+    selectedPatch: 8,
     hoveredPatch: -1,
-    exposure: "auto",     // "auto" | "phys"
-    ccView: "chart",      // "chart" | "table"
-    layers: {
-      mesh: true,
-      isoLoop: true,
-      cc24Paths: true,
-      srgb: true
-    },
+    exposure: "auto",
+    ccView: "chart",
+    layers: { mesh: true, isoLoop: true, cc24Paths: true, srgb: true },
     animLambda: false,
     animWidth: false
   };
@@ -1115,212 +890,256 @@ const SPECTRAL_DATA = {"wl":[360,365,370,375,380,385,390,395,400,405,410,415,420
     isoMeshLoops: [],
     invGrid: null,
     unfilteredCC24: [],
+    cc24BT709RGB: [],
     whitePoint: { x: 0.3127, y: 0.3290, X: 0, Y: 0, Z: 0 },
+    whiteLinUnit: [1, 1, 1],
     kUnfiltered: 1.0,
-    maxUnfiltCMF: 1.0
+    maxUnfiltCMF: 1.0,
+    maxBT709Spec: 1.0
   };
 
+  const $ = (id) => document.getElementById(id);
   const el = {
-    sliderLambda: document.getElementById("sliderLambda"),
-    sliderWidth: document.getElementById("sliderWidth"),
-    sliderFlightOpacity: document.getElementById("sliderFlightOpacity"),
-    flightOpacityReadout: document.getElementById("flightOpacityReadout"),
-    flightOpacityRow: document.getElementById("flightOpacityRow"),
-    lambdaReadout: document.getElementById("lambdaReadout"),
-    lambdaSwatch: document.getElementById("lambdaSwatch"),
-    wrapTag: document.getElementById("wrapTag"),
-    widthReadout: document.getElementById("widthReadout"),
-    densityReadout: document.getElementById("densityReadout"),
-    shapeBadge: document.getElementById("shapeBadge"),
-    btnGauss: document.getElementById("btnGauss"),
-    btnSquare: document.getElementById("btnSquare"),
-    btnD65: document.getElementById("btnD65"),
-    btnEqualE: document.getElementById("btnEqualE"),
-    btnPlayLambda: document.getElementById("btnPlayLambda"),
-    btnPlayWidth: document.getElementById("btnPlayWidth"),
-    btnJumpPurple: document.getElementById("btnJumpPurple"),
-    togMesh: document.getElementById("togMesh"),
-    togIsoLoop: document.getElementById("togIsoLoop"),
-    togCC24Paths: document.getElementById("togCC24Paths"),
-    togSRGB: document.getElementById("togSRGB"),
-    cieCanvas: document.getElementById("cieCanvas"),
-    cieContainer: document.getElementById("cieContainer"),
-    cieTooltip: document.getElementById("cieTooltip"),
-    specCanvas: document.getElementById("specCanvas"),
-    specContainer: document.getElementById("specContainer"),
-    specTooltip: document.getElementById("specTooltip"),
-    ccPlotCanvas: document.getElementById("ccPlotCanvas"),
-    ccPlotContainer: document.getElementById("ccPlotContainer"),
-    ccPlotTooltip: document.getElementById("ccPlotTooltip"),
-    telFilterXY: document.getElementById("telFilterXY"),
-    telFilterXYZ: document.getElementById("telFilterXYZ"),
-    telTrans: document.getElementById("telTrans"),
-    telWhiteXY: document.getElementById("telWhiteXY"),
-    cc24Grid: document.getElementById("cc24Grid"),
-    ccTableBody: document.getElementById("ccTableBody"),
-    ccChartView: document.getElementById("ccChartView"),
-    ccTableView: document.getElementById("ccTableView"),
-    btnExpAuto: document.getElementById("btnExpAuto"),
-    btnExpPhys: document.getElementById("btnExpPhys"),
-    btnViewChart: document.getElementById("btnViewChart"),
-    btnViewTable: document.getElementById("btnViewTable"),
-    inspSwatch: document.getElementById("inspSwatch"),
-    inspTitle: document.getElementById("inspTitle"),
-    inspGamut: document.getElementById("inspGamut"),
-    inspXY: document.getElementById("inspXY"),
-    inspYDelta: document.getElementById("inspYDelta"),
-    inspRGB: document.getElementById("inspRGB")
+    sliderLambda: $("sliderLambda"),
+    sliderWidth: $("sliderWidth"),
+    sliderFlightOpacity: $("sliderFlightOpacity"),
+    flightOpacityReadout: $("flightOpacityReadout"),
+    flightOpacityRow: $("flightOpacityRow"),
+    lambdaReadout: $("lambdaReadout"),
+    lambdaSwatch: $("lambdaSwatch"),
+    wrapTag: $("wrapTag"),
+    widthReadout: $("widthReadout"),
+    densityReadout: $("densityReadout"),
+    shapeBadge: $("shapeBadge"),
+    spacePill: $("spacePill"),
+    cieSub: $("cieSub"),
+    specSub: $("specSub"),
+    btnSpaceLocus: $("btnSpaceLocus"),
+    btnSpaceBT709: $("btnSpaceBT709"),
+    btnGauss: $("btnGauss"),
+    btnSquare: $("btnSquare"),
+    btnD65: $("btnD65"),
+    btnEqualE: $("btnEqualE"),
+    btnPlayLambda: $("btnPlayLambda"),
+    btnPlayWidth: $("btnPlayWidth"),
+    btnJumpPurple: $("btnJumpPurple"),
+    togMesh: $("togMesh"),
+    togIsoLoop: $("togIsoLoop"),
+    togCC24Paths: $("togCC24Paths"),
+    togSRGB: $("togSRGB"),
+    cieCanvas: $("cieCanvas"),
+    cieContainer: $("cieContainer"),
+    cieTooltip: $("cieTooltip"),
+    specCanvas: $("specCanvas"),
+    specContainer: $("specContainer"),
+    specTooltip: $("specTooltip"),
+    ccPlotCanvas: $("ccPlotCanvas"),
+    ccPlotContainer: $("ccPlotContainer"),
+    ccPlotTooltip: $("ccPlotTooltip"),
+    telFilterXY: $("telFilterXY"),
+    telFilterXYZ: $("telFilterXYZ"),
+    telTrans: $("telTrans"),
+    telWhiteXY: $("telWhiteXY"),
+    cc24Grid: $("cc24Grid"),
+    ccTableBody: $("ccTableBody"),
+    ccChartView: $("ccChartView"),
+    ccTableView: $("ccTableView"),
+    btnExpAuto: $("btnExpAuto"),
+    btnExpPhys: $("btnExpPhys"),
+    btnViewChart: $("btnViewChart"),
+    btnViewTable: $("btnViewTable"),
+    inspSwatch: $("inspSwatch"),
+    inspTitle: $("inspTitle"),
+    inspGamut: $("inspGamut"),
+    inspXY: $("inspXY"),
+    inspYDelta: $("inspYDelta"),
+    inspRGB: $("inspRGB")
   };
 
-  function getIllumArray() {
-    return state.illum === "d65" ? D65 : EQUAL_E;
-  }
-
-  function wrapMod(lam) {
-    return 360 + (((lam - 360) % PERIOD) + PERIOD) % PERIOD;
-  }
-
-  function wrapDist(lam, lam0) {
+  const getIllum = () => (state.illum === "d65" ? D65 : EQUAL_E);
+  const wrapMod = (lam) => 360 + (((lam - 360) % PERIOD) + PERIOD) % PERIOD;
+  const wrapDist = (lam, lam0) => {
     const d = Math.abs((((lam - lam0) % PERIOD) + PERIOD) % PERIOD);
     return d > PERIOD * 0.5 ? PERIOD - d : d;
-  }
+  };
+  const sliderToWidth = (u, sh) => {
+    if (u >= 0.999) return sh === "gauss" ? Infinity : PERIOD;
+    return sh === "gauss" ? 3.0 * Math.exp(6.3 * u) : 3.0 + (PERIOD - 3.0) * Math.pow(u, 2.1);
+  };
 
-  function sliderToWidth(uNorm, shape) {
-    if (uNorm >= 0.999) return shape === "gauss" ? Infinity : PERIOD;
-    if (shape === "gauss") {
-      return 3.0 * Math.exp(6.3 * uNorm);
+  function evalFilter(lam0, u, sh, out) {
+    const f = out || new Float64Array(N);
+    if (u >= 0.999) { f.fill(1.0); return f; }
+    if (sh === "gauss") {
+      const sig = sliderToWidth(u, "gauss") / 2.354820045;
+      const k = 0.5 / (sig * sig);
+      for (let i = 0; i < N; i++) { const d = wrapDist(WL[i], lam0); f[i] = Math.exp(-d * d * k); }
     } else {
-      return 3.0 + (PERIOD - 3.0) * Math.pow(uNorm, 2.1);
-    }
-  }
-
-  function evalFilterProfile(lam0, uNorm, shape, outArr) {
-    const f = outArr || new Float64Array(N);
-    if (uNorm >= 0.999) {
-      f.fill(1.0);
-      return f;
-    }
-    if (shape === "gauss") {
-      const fwhm = sliderToWidth(uNorm, "gauss");
-      const sigma = fwhm / 2.354820045;
-      const inv2s2 = 0.5 / (sigma * sigma);
+      const hw = 0.5 * sliderToWidth(u, "square");
+      if (hw >= PERIOD * 0.5) { f.fill(1.0); return f; }
       for (let i = 0; i < N; i++) {
         const d = wrapDist(WL[i], lam0);
-        f[i] = Math.exp(-d * d * inv2s2);
-      }
-    } else {
-      const w = sliderToWidth(uNorm, "square");
-      const hw = 0.5 * w;
-      if (hw >= PERIOD * 0.5) {
-        f.fill(1.0);
-        return f;
-      }
-      for (let i = 0; i < N; i++) {
-        const d = wrapDist(WL[i], lam0);
-        const lo1 = Math.max(-hw, d - 2.5);
-        const hi1 = Math.min(hw, d + 2.5);
-        let ov = Math.max(0.0, hi1 - lo1) / 5.0;
+        let ov = Math.max(0, Math.min(hw, d + 2.5) - Math.max(-hw, d - 2.5)) / 5.0;
         const d2 = PERIOD - d;
-        const lo2 = Math.max(-hw, d2 - 2.5);
-        const hi2 = Math.min(hw, d2 + 2.5);
-        ov += Math.max(0.0, hi2 - lo2) / 5.0;
-        f[i] = ov > 1.0 ? 1.0 : ov;
+        ov += Math.max(0, Math.min(hw, d2 + 2.5) - Math.max(-hw, d2 - 2.5)) / 5.0;
+        f[i] = ov > 1 ? 1 : ov;
       }
     }
     return f;
   }
 
-  function linearToSrgbByte(c) {
+  const srgbByte = (c) => {
     const cl = c <= 0 ? 0 : (c >= 1 ? 1 : c);
-    const s = cl <= 0.0031308 ? 12.92 * cl : 1.055 * Math.pow(cl, 1.0 / 2.4) - 0.055;
+    const s = cl <= 0.0031308 ? 12.92 * cl : 1.055 * Math.pow(cl, 1 / 2.4) - 0.055;
     return Math.max(0, Math.min(255, Math.round(s * 255)));
-  }
+  };
+  const xyzToLin = (X, Y, Z) => [
+    M_XYZ2SRGB[0][0] * X + M_XYZ2SRGB[0][1] * Y + M_XYZ2SRGB[0][2] * Z,
+    M_XYZ2SRGB[1][0] * X + M_XYZ2SRGB[1][1] * Y + M_XYZ2SRGB[1][2] * Z,
+    M_XYZ2SRGB[2][0] * X + M_XYZ2SRGB[2][1] * Y + M_XYZ2SRGB[2][2] * Z
+  ];
+  const linToXYZ = (r, g, b) => ({
+    X: M_SRGB2XYZ[0][0] * r + M_SRGB2XYZ[0][1] * g + M_SRGB2XYZ[0][2] * b,
+    Y: M_SRGB2XYZ[1][0] * r + M_SRGB2XYZ[1][1] * g + M_SRGB2XYZ[1][2] * b,
+    Z: M_SRGB2XYZ[2][0] * r + M_SRGB2XYZ[2][1] * g + M_SRGB2XYZ[2][2] * b
+  });
+  const linToCSS = (rgb) => {
+    const r = srgbByte(rgb[0]), g = srgbByte(rgb[1]), b = srgbByte(rgb[2]);
+    return { r, g, b, css: "rgb(" + r + "," + g + "," + b + ")" };
+  };
 
-  function xyzToLinRGB(X, Y, Z) {
+  function clipToBT709Cone(rgb, wRef) {
+    if (Math.min(rgb[0], rgb[1], rgb[2]) >= 0) return [rgb[0], rgb[1], rgb[2]];
+    let t = 0;
+    for (let c = 0; c < 3; c++) {
+      if (rgb[c] < 0 && wRef[c] > rgb[c]) t = Math.max(t, -rgb[c] / (wRef[c] - rgb[c]));
+    }
+    t = Math.max(0, Math.min(1, t));
     return [
-      M_XYZ2SRGB[0][0] * X + M_XYZ2SRGB[0][1] * Y + M_XYZ2SRGB[0][2] * Z,
-      M_XYZ2SRGB[1][0] * X + M_XYZ2SRGB[1][1] * Y + M_XYZ2SRGB[1][2] * Z,
-      M_XYZ2SRGB[2][0] * X + M_XYZ2SRGB[2][1] * Y + M_XYZ2SRGB[2][2] * Z
+      Math.max(0, (1 - t) * rgb[0] + t * wRef[0]),
+      Math.max(0, (1 - t) * rgb[1] + t * wRef[1]),
+      Math.max(0, (1 - t) * rgb[2] + t * wRef[2])
     ];
   }
 
-  function linRGBToCSS(rgb) {
-    const r = linearToSrgbByte(rgb[0]);
-    const g = linearToSrgbByte(rgb[1]);
-    const b = linearToSrgbByte(rgb[2]);
-    return { r, g, b, css: `rgb(${r},${g},${b})` };
+  function rayPolyScale(ox, oy, vx, vy, poly) {
+    let bestS = Infinity;
+    const m = poly.length;
+    for (let i = 0; i < m; i++) {
+      const a = poly[i], b = poly[(i + 1) % m];
+      const ex = b.x - a.x, ey = b.y - a.y;
+      const denom = vx * ey - vy * ex;
+      if (Math.abs(denom) < 1e-13) continue;
+      const dx = a.x - ox, dy = a.y - oy;
+      const s = (dx * ey - dy * ex) / denom;
+      const al = (dx * vy - dy * vx) / denom;
+      if (s > 1e-9 && al >= -1e-6 && al <= 1 + 1e-6 && s < bestS) bestS = s;
+    }
+    return bestS;
   }
 
-  function integrateSpectrum(illum, filter, refl) {
+  function integrateSpec(illum, filt, refl) {
     let X = 0, Y = 0, Z = 0;
     for (let i = 0; i < N; i++) {
-      const w = illum[i] * filter[i] * (refl ? refl[i] : 1.0);
+      const w = illum[i] * filt[i] * (refl ? refl[i] : 1.0);
       X += w * XBAR[i];
       Y += w * YBAR[i];
       Z += w * ZBAR[i];
     }
-    const sum = X + Y + Z;
-    const x = sum > 1e-18 ? X / sum : 0.3127;
-    const y = sum > 1e-18 ? Y / sum : 0.3290;
-    return { X, Y, Z, x, y };
+    const s = X + Y + Z;
+    return { X, Y, Z, x: s > 1e-18 ? X / s : 0.3127, y: s > 1e-18 ? Y / s : 0.3290 };
   }
 
-  function computeIsoLoop(uNorm, shape, illum) {
-    const fBuf = new Float64Array(N);
-    const evalPt = (l0) => {
-      evalFilterProfile(l0, uNorm, shape, fBuf);
-      const res = integrateSpectrum(illum, fBuf, null);
-      return { lam: l0, x: res.x, y: res.y };
-    };
-    const coarse = [];
-    for (let k = 0; k <= 95; k++) {
-      coarse.push(evalPt(360.0 + k * 5.0));
+  function evalFilterState(lam0, u, sh, illum, fBuf) {
+    const f = evalFilter(lam0, u, sh, fBuf);
+    const raw = integrateSpec(illum, f, null);
+    if (state.wrapSpace === "locus") return { res: raw, rgbMult: [1, 1, 1], rgbW: [1, 1, 1] };
+
+    const ox = cache.whitePoint.x, oy = cache.whitePoint.y;
+    const vx = raw.x - ox, vy = raw.y - oy;
+    const kU = cache.kUnfiltered;
+    const yFrac = raw.Y / Math.max(1e-18, kU);
+
+    let x709 = ox, y709 = oy;
+    if (Math.hypot(vx, vy) > 1e-8) {
+      const sLoc = rayPolyScale(ox, oy, vx, vy, LOCUS_XY);
+      const s709 = rayPolyScale(ox, oy, vx, vy, SRGB_TRI);
+      if (isFinite(sLoc) && isFinite(s709) && sLoc > 0) {
+        const rho = Math.min(1.0, 1.0 / sLoc);
+        const t = rho * s709;
+        x709 = ox + t * vx;
+        y709 = oy + t * vy;
+      }
     }
+
+    const safeY = Math.max(1e-6, y709);
+    const X_u = (x709 / safeY) * yFrac;
+    const Y_u = yFrac;
+    const Z_u = ((1.0 - x709 - y709) / safeY) * yFrac;
+    const rgbW = xyzToLin(X_u, Y_u, Z_u).map(c => Math.max(0.0, c));
+    const xyzU = linToXYZ(rgbW[0], rgbW[1], rgbW[2]);
+    const X = xyzU.X * kU, Y = xyzU.Y * kU, Z = xyzU.Z * kU;
+    const s = X + Y + Z;
+    const res = { X, Y, Z, x: s > 1e-18 ? X / s : ox, y: s > 1e-18 ? Y / s : oy };
+    const rgbMult = [
+      rgbW[0] / Math.max(1e-12, cache.whiteLinUnit[0]),
+      rgbW[1] / Math.max(1e-12, cache.whiteLinUnit[1]),
+      rgbW[2] / Math.max(1e-12, cache.whiteLinUnit[2])
+    ];
+    return { res, rgbMult, rgbW };
+  }
+
+  function evalPatchState(idx, fSt, illum, fBuf) {
+    if (state.wrapSpace === "locus") return integrateSpec(illum, fBuf, CC24[idx].r);
+    const base = cache.cc24BT709RGB[idx];
+    const xyzU = linToXYZ(fSt.rgbMult[0] * base[0], fSt.rgbMult[1] * base[1], fSt.rgbMult[2] * base[2]);
+    const kU = cache.kUnfiltered;
+    const X = xyzU.X * kU, Y = xyzU.Y * kU, Z = xyzU.Z * kU;
+    const s = X + Y + Z;
+    return { X, Y, Z, x: s > 1e-18 ? X / s : fSt.res.x, y: s > 1e-18 ? Y / s : fSt.res.y };
+  }
+
+  function computeIsoLoop(u, sh, illum) {
+    const fBuf = new Float64Array(N);
+    const ev = (l0) => { const st = evalFilterState(l0, u, sh, illum, fBuf); return { lam: l0, x: st.res.x, y: st.res.y }; };
+    const coarse = [];
+    for (let k = 0; k <= 95; k++) coarse.push(ev(360 + k * 5));
     const out = [];
     for (let i = 0; i < coarse.length - 1; i++) {
-      const stack = [[coarse[i], coarse[i + 1], 0]];
-      while (stack.length > 0) {
-        const [p1, p2, depth] = stack.pop();
-        const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
-        if (dist > 0.008 && depth < 16) {
-          const pm = evalPt(0.5 * (p1.lam + p2.lam));
-          stack.push([pm, p2, depth + 1]);
-          stack.push([p1, pm, depth + 1]);
-        } else {
-          out.push(p1);
-        }
+      const stk = [[coarse[i], coarse[i + 1], 0]];
+      while (stk.length) {
+        const [p1, p2, dp] = stk.pop();
+        if (Math.hypot(p2.x - p1.x, p2.y - p1.y) > 0.008 && dp < 16) {
+          const pm = ev(0.5 * (p1.lam + p2.lam));
+          stk.push([pm, p2, dp + 1], [p1, pm, dp + 1]);
+        } else out.push(p1);
       }
     }
     out.push(coarse[coarse.length - 1]);
     return out;
   }
 
-  function computeWidthTrajectory(lam0, shape, illum, refl, adaptive = true) {
+  function computeWidthTraj(lam0, sh, illum, patchIdx, adaptive) {
     const fBuf = new Float64Array(N);
-    const evalU = (u) => {
-      evalFilterProfile(lam0, u, shape, fBuf);
-      const res = integrateSpectrum(illum, fBuf, refl);
-      return { u, x: res.x, y: res.y };
+    const ev = (u) => {
+      const fSt = evalFilterState(lam0, u, sh, illum, fBuf);
+      if (patchIdx < 0) return { u, x: fSt.res.x, y: fSt.res.y };
+      const pRes = evalPatchState(patchIdx, fSt, illum, fBuf);
+      return { u, x: pRes.x, y: pRes.y };
     };
-    const steps = adaptive ? 32 : 28;
+    const steps = adaptive ? 32 : 26;
     const coarse = [];
-    for (let s = 0; s <= steps; s++) {
-      coarse.push(evalU(1.0 - s / steps));
-    }
+    for (let s = 0; s <= steps; s++) coarse.push(ev(1 - s / steps));
     if (!adaptive) return coarse;
     const out = [];
     for (let i = 0; i < coarse.length - 1; i++) {
-      const stack = [[coarse[i], coarse[i + 1], 0]];
-      while (stack.length > 0) {
-        const [p1, p2, depth] = stack.pop();
-        const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
-        if (dist > 0.008 && depth < 12) {
-          const pm = evalU(0.5 * (p1.u + p2.u));
-          stack.push([pm, p2, depth + 1]);
-          stack.push([p1, pm, depth + 1]);
-        } else {
-          out.push(p1);
-        }
+      const stk = [[coarse[i], coarse[i + 1], 0]];
+      while (stk.length) {
+        const [p1, p2, dp] = stk.pop();
+        if (Math.hypot(p2.x - p1.x, p2.y - p1.y) > 0.008 && dp < 12) {
+          const pm = ev(0.5 * (p1.u + p2.u));
+          stk.push([pm, p2, dp + 1], [p1, pm, dp + 1]);
+        } else out.push(p1);
       }
     }
     out.push(coarse[coarse.length - 1]);
@@ -1328,35 +1147,49 @@ const SPECTRAL_DATA = {"wl":[360,365,370,375,380,385,390,395,400,405,410,415,420
   }
 
   function ensureCache() {
-    const key = `${state.shape}|${state.illum}`;
+    const key = state.wrapSpace + "|" + state.shape + "|" + state.illum;
     if (cache.key === key) return;
     cache.key = key;
 
-    const illum = getIllumArray();
+    const illum = getIllum();
     const ones = new Float64Array(N).fill(1.0);
-    const wp = integrateSpectrum(illum, ones, null);
+    const wp = integrateSpec(illum, ones, null);
     cache.kUnfiltered = wp.Y;
     cache.whitePoint = wp;
+    cache.whiteLinUnit = xyzToLin(wp.X / wp.Y, 1.0, wp.Z / wp.Y);
 
-    let maxC = 0;
+    let maxC = 0, maxP = 0;
+    const scIll = wp.Y / BT709_SPEC.kD65;
     for (let i = 0; i < N; i++) {
       maxC = Math.max(maxC, illum[i] * XBAR[i], illum[i] * YBAR[i], illum[i] * ZBAR[i]);
+      const pSum = scIll * (cache.whiteLinUnit[0] * BT709_SPEC.PR[i] + cache.whiteLinUnit[1] * BT709_SPEC.PG[i] + cache.whiteLinUnit[2] * BT709_SPEC.PB[i]);
+      if (pSum > maxP) maxP = pSum;
     }
     cache.maxUnfiltCMF = maxC;
+    cache.maxBT709Spec = maxP || 1.0;
 
-    cache.unfilteredCC24 = CC24.map(p => {
-      const res = integrateSpectrum(illum, ones, p.r);
-      return {
-        x: res.x,
-        y: res.y,
-        Y: (res.Y / cache.kUnfiltered) * 100.0
-      };
+    cache.cc24BT709RGB = CC24.map(p => {
+      const res = integrateSpec(illum, ones, p.r);
+      const yF = res.Y / wp.Y;
+      const lin = xyzToLin(res.X / wp.Y, res.Y / wp.Y, res.Z / wp.Y);
+      const wRef = [cache.whiteLinUnit[0] * yF, cache.whiteLinUnit[1] * yF, cache.whiteLinUnit[2] * yF];
+      return clipToBT709Cone(lin, wRef);
     });
 
-    const radialLams = [380, 435, 465, 485, 500, 515, 535, 560, 580, 600, 625, 680, 795, 816.5, 825];
-    cache.meshCurves = radialLams.map(l => computeWidthTrajectory(l, state.shape, illum, null, true));
-    const meshUs = [0.0, 0.22, 0.40, 0.56, 0.72];
-    cache.isoMeshLoops = meshUs.map(u => computeIsoLoop(u, state.shape, illum));
+    cache.unfilteredCC24 = CC24.map((p, idx) => {
+      if (state.wrapSpace === "locus") {
+        const res = integrateSpec(illum, ones, p.r);
+        return { x: res.x, y: res.y, Y: (res.Y / wp.Y) * 100.0 };
+      }
+      const [r, g, b] = cache.cc24BT709RGB[idx];
+      const xyz = linToXYZ(r, g, b);
+      const s = xyz.X + xyz.Y + xyz.Z;
+      return { x: s > 1e-18 ? xyz.X / s : wp.x, y: s > 1e-18 ? xyz.Y / s : wp.y, Y: xyz.Y * 100.0 };
+    });
+
+    const rLams = [380, 435, 465, 485, 500, 515, 535, 560, 580, 600, 625, 680, 795, 816.5, 825];
+    cache.meshCurves = rLams.map(l => computeWidthTraj(l, state.shape, illum, -1, true));
+    cache.isoMeshLoops = [0.0, 0.22, 0.40, 0.56, 0.72].map(u => computeIsoLoop(u, state.shape, illum));
 
     const fBuf = new Float64Array(N);
     const lams = [];
@@ -1367,9 +1200,8 @@ const SPECTRAL_DATA = {"wl":[360,365,370,375,380,385,390,395,400,405,410,415,420
     for (let ui = 0; ui <= 25; ui++) {
       const u = ui / 25;
       for (let li = 0; li < lams.length; li++) {
-        evalFilterProfile(lams[li], u, state.shape, fBuf);
-        const r = integrateSpectrum(illum, fBuf, null);
-        inv.push({ lam: lams[li], u, x: r.x, y: r.y });
+        const fSt = evalFilterState(lams[li], u, state.shape, illum, fBuf);
+        inv.push({ lam: lams[li], u, x: fSt.res.x, y: fSt.res.y });
       }
     }
     cache.invGrid = inv;
@@ -1377,11 +1209,10 @@ const SPECTRAL_DATA = {"wl":[360,365,370,375,380,385,390,395,400,405,410,415,420
 
   function steerFromCIE(tx, ty, lockWidth) {
     ensureCache();
-    const illum = getIllumArray();
+    const illum = getIllum();
     const fBuf = new Float64Array(N);
-
     if (lockWidth) {
-      const loop = computeIsoLoop(state.uWidth / 1000.0, state.shape, illum);
+      const loop = computeIsoLoop(state.uWidth / 1000, state.shape, illum);
       let bestD = Infinity, bestL = state.lambda0;
       for (let i = 0; i < loop.length; i++) {
         const d = (loop[i].x - tx) ** 2 + (loop[i].y - ty) ** 2;
@@ -1390,32 +1221,21 @@ const SPECTRAL_DATA = {"wl":[360,365,370,375,380,385,390,395,400,405,410,415,420
       state.lambda0 = wrapMod(bestL);
       return;
     }
-
-    let bestD = Infinity, bestL = state.lambda0, bestU = state.uWidth / 1000.0;
+    let bestD = Infinity, bestL = state.lambda0, bestU = state.uWidth / 1000;
     const inv = cache.invGrid;
     for (let i = 0; i < inv.length; i++) {
       const d = (inv[i].x - tx) ** 2 + (inv[i].y - ty) ** 2;
-      if (d < bestD) {
-        bestD = d;
-        bestL = inv[i].lam;
-        bestU = inv[i].u;
-      }
+      if (d < bestD) { bestD = d; bestL = inv[i].lam; bestU = inv[i].u; }
     }
     let stepL = 2.0, stepU = 0.04;
-    for (let iter = 0; iter < 12; iter++) {
-      const candidates = [
+    for (let it = 0; it < 12; it++) {
+      for (const [cl, cu] of [
         [bestL - stepL, bestU], [bestL + stepL, bestU],
         [bestL, Math.max(0, bestU - stepU)], [bestL, Math.min(1, bestU + stepU)]
-      ];
-      for (const [cl, cu] of candidates) {
-        evalFilterProfile(cl, cu, state.shape, fBuf);
-        const r = integrateSpectrum(illum, fBuf, null);
-        const d = (r.x - tx) ** 2 + (r.y - ty) ** 2;
-        if (d < bestD) {
-          bestD = d;
-          bestL = cl;
-          bestU = cu;
-        }
+      ]) {
+        const fSt = evalFilterState(cl, cu, state.shape, illum, fBuf);
+        const d = (fSt.res.x - tx) ** 2 + (fSt.res.y - ty) ** 2;
+        if (d < bestD) { bestD = d; bestL = cl; bestU = cu; }
       }
       stepL *= 0.55;
       stepU *= 0.55;
@@ -1426,36 +1246,32 @@ const SPECTRAL_DATA = {"wl":[360,365,370,375,380,385,390,395,400,405,410,415,420
 
   function computeFrame() {
     ensureCache();
-    const illum = getIllumArray();
-    const uNorm = state.uWidth / 1000.0;
-    const filter = evalFilterProfile(state.lambda0, uNorm, state.shape);
-
-    const filtRes = integrateSpectrum(illum, filter, null);
+    const illum = getIllum();
+    const uNorm = state.uWidth / 1000;
+    const filter = new Float64Array(N);
+    const fState = evalFilterState(state.lambda0, uNorm, state.shape, illum, filter);
+    const filtRes = fState.res;
     const kFilt = filtRes.Y;
     const trans = kFilt / cache.kUnfiltered;
 
-    const idealWhiteLin = xyzToLinRGB(filtRes.X / Math.max(1e-12, kFilt), 1.0, filtRes.Z / Math.max(1e-12, kFilt));
+    const idealWhiteLin = xyzToLin(filtRes.X / Math.max(1e-12, kFilt), 1.0, filtRes.Z / Math.max(1e-12, kFilt));
     const maxW = Math.max(1.0, idealWhiteLin[0], idealWhiteLin[1], idealWhiteLin[2]);
     const scaleAuto = 1.0 / (Math.max(1e-12, kFilt) * maxW);
-    const scalePhys = 1.0 / cache.kUnfiltered;
-    const scale = state.exposure === "auto" ? scaleAuto : scalePhys;
+    const scale = state.exposure === "auto" ? scaleAuto : (1.0 / cache.kUnfiltered);
 
     const ccLive = CC24.map((patch, idx) => {
-      const res = integrateSpectrum(illum, filter, patch.r);
-      const lin = xyzToLinRGB(res.X * scale, res.Y * scale, res.Z * scale);
-      const oog = lin[0] < -0.002 || lin[1] < -0.002 || lin[2] < -0.002 ||
-                  lin[0] > 1.002 || lin[1] > 1.002 || lin[2] > 1.002;
-      const cssObj = linRGBToCSS(lin);
+      const res = evalPatchState(idx, fState, illum, filter);
+      const lin = xyzToLin(res.X * scale, res.Y * scale, res.Z * scale);
+      const oog = lin[0] < -0.002 || lin[1] < -0.002 || lin[2] < -0.002 || lin[0] > 1.002 || lin[1] > 1.002 || lin[2] > 1.002;
+      const cssObj = linToCSS(lin);
       const base = cache.unfilteredCC24[idx];
-      const deltaXY = Math.hypot(res.x - base.x, res.y - base.y);
-      const Ypct = (res.Y / (state.exposure === "auto" ? Math.max(1e-12, kFilt) : cache.kUnfiltered)) * 100.0;
       return {
         id: patch.id,
         name: patch.name,
         x: res.x,
         y: res.y,
-        Ypct,
-        deltaXY,
+        Ypct: (res.Y / (state.exposure === "auto" ? Math.max(1e-12, kFilt) : cache.kUnfiltered)) * 100,
+        deltaXY: Math.hypot(res.x - base.x, res.y - base.y),
         oog,
         r: cssObj.r,
         g: cssObj.g,
@@ -1464,32 +1280,24 @@ const SPECTRAL_DATA = {"wl":[360,365,370,375,380,385,390,395,400,405,410,415,420
       };
     });
 
-    const filterTraj = computeWidthTrajectory(state.lambda0, state.shape, illum, null, true);
+    const filterTraj = computeWidthTraj(state.lambda0, state.shape, illum, -1, true);
     const isoLoop = state.layers.isoLoop ? computeIsoLoop(uNorm, state.shape, illum) : null;
     const ccPaths = (state.layers.cc24Paths && state.ccFlightOpacity > 0)
-      ? CC24.map((p, idx) => computeWidthTrajectory(
-          state.lambda0, state.shape, illum, p.r,
-          idx === state.selectedPatch || idx === state.hoveredPatch
-        ))
+      ? CC24.map((_, idx) => computeWidthTraj(state.lambda0, state.shape, illum, idx, idx === state.selectedPatch || idx === state.hoveredPatch))
       : null;
 
-    const fLin = xyzToLinRGB(filtRes.X * scaleAuto, filtRes.Y * scaleAuto, filtRes.Z * scaleAuto);
-    const filterCss = linRGBToCSS(fLin).css;
-
+    const filterCss = linToCSS(xyzToLin(filtRes.X * scaleAuto, filtRes.Y * scaleAuto, filtRes.Z * scaleAuto)).css;
     let fMean = 0;
     for (let i = 0; i < N; i++) fMean += filter[i];
-    fMean /= N;
-    const densityPct = (1.0 - fMean) * 100.0;
-
     return {
-      illum, uNorm, filter, filtRes, trans, ccLive,
-      filterTraj, isoLoop, ccPaths, filterCss, densityPct
+      illum, uNorm, filter, fState, filtRes, trans, ccLive,
+      filterTraj, isoLoop, ccPaths, filterCss, densityPct: (1 - fMean / N) * 100
     };
   }
 
-  function setupHiDPI(canvas, container) {
+  function setupHiDPI(canvas, box) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const rect = container.getBoundingClientRect();
+    const rect = box.getBoundingClientRect();
     const w = Math.max(200, Math.round(rect.width));
     const h = Math.max(150, Math.round(rect.height));
     if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
@@ -1502,301 +1310,205 @@ const SPECTRAL_DATA = {"wl":[360,365,370,375,380,385,390,395,400,405,410,415,420
   }
 
   const cieGeo = { pad: { l: 44, r: 16, t: 16, b: 36 }, w: 500, h: 480, xMax: 0.85, yMax: 0.90 };
-  function cieToPx(x, y) {
-    const pw = cieGeo.w - cieGeo.pad.l - cieGeo.pad.r;
-    const ph = cieGeo.h - cieGeo.pad.t - cieGeo.pad.b;
-    return [
-      cieGeo.pad.l + (x / cieGeo.xMax) * pw,
-      cieGeo.pad.t + (1.0 - y / cieGeo.yMax) * ph
-    ];
-  }
-  function pxToCIE(px, py) {
-    const pw = cieGeo.w - cieGeo.pad.l - cieGeo.pad.r;
-    const ph = cieGeo.h - cieGeo.pad.t - cieGeo.pad.b;
-    return [
-      ((px - cieGeo.pad.l) / pw) * cieGeo.xMax,
-      (1.0 - (py - cieGeo.pad.t) / ph) * cieGeo.yMax
-    ];
-  }
+  const cieToPx = (x, y) => [
+    cieGeo.pad.l + (x / cieGeo.xMax) * (cieGeo.w - cieGeo.pad.l - cieGeo.pad.r),
+    cieGeo.pad.t + (1 - y / cieGeo.yMax) * (cieGeo.h - cieGeo.pad.t - cieGeo.pad.b)
+  ];
+  const pxToCIE = (px, py) => [
+    ((px - cieGeo.pad.l) / (cieGeo.w - cieGeo.pad.l - cieGeo.pad.r)) * cieGeo.xMax,
+    (1 - (py - cieGeo.pad.t) / (cieGeo.h - cieGeo.pad.t - cieGeo.pad.b)) * cieGeo.yMax
+  ];
 
   let lastCCScreen = [];
 
   function drawCIEPlot(frame) {
     const { ctx, w, h } = setupHiDPI(el.cieCanvas, el.cieContainer);
     cieGeo.w = w; cieGeo.h = h;
-    const pad = cieGeo.pad;
-    const pw = w - pad.l - pad.r;
-    const ph = h - pad.t - pad.b;
+    const pad = cieGeo.pad, pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
 
-    // Pure clean white background (no coloured locus fill)
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, w, h);
 
-    // Subtle Gridlines
     ctx.save();
     ctx.strokeStyle = "rgba(148, 163, 184, 0.28)";
     ctx.lineWidth = 1;
-    ctx.font = '500 10.5px -apple-system, BlinkMacSystemFont, "Inter", sans-serif';
+    ctx.font = "500 10.5px -apple-system, BlinkMacSystemFont, sans-serif";
     ctx.fillStyle = "#64748b";
-
-    for (let gx = 0.0; gx <= 0.801; gx += 0.1) {
-      const [px] = cieToPx(gx, 0);
-      ctx.beginPath();
-      ctx.moveTo(px, pad.t);
-      ctx.lineTo(px, pad.t + ph);
-      ctx.stroke();
-      ctx.textAlign = "center";
-      ctx.textBaseline = "top";
-      ctx.fillText(gx.toFixed(1), px, pad.t + ph + 6);
+    for (let g = 0; g <= 0.801; g += 0.1) {
+      const [px] = cieToPx(g, 0);
+      ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, pad.t + ph); ctx.stroke();
+      ctx.textAlign = "center"; ctx.textBaseline = "top";
+      ctx.fillText(g.toFixed(1), px, pad.t + ph + 6);
+      const [, py] = cieToPx(0, g);
+      ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(pad.l + pw, py); ctx.stroke();
+      ctx.textAlign = "right"; ctx.textBaseline = "middle";
+      ctx.fillText(g.toFixed(1), pad.l - 7, py);
     }
-    for (let gy = 0.0; gy <= 0.801; gy += 0.1) {
-      const [, py] = cieToPx(0, gy);
-      ctx.beginPath();
-      ctx.moveTo(pad.l, py);
-      ctx.lineTo(pad.l + pw, py);
-      ctx.stroke();
-      ctx.textAlign = "right";
-      ctx.textBaseline = "middle";
-      ctx.fillText(gy.toFixed(1), pad.l - 7, py);
-    }
-
     ctx.strokeStyle = "#cbd5e1";
     ctx.strokeRect(pad.l, pad.t, pw, ph);
     ctx.fillStyle = "#334155";
-    ctx.font = '700 11.5px -apple-system, BlinkMacSystemFont, "Inter", sans-serif';
-    ctx.textAlign = "center";
-    ctx.textBaseline = "bottom";
+    ctx.font = "700 11.5px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "bottom";
     ctx.fillText("CIE x", pad.l + pw * 0.5, h - 3);
-
     ctx.save();
     ctx.translate(13, pad.t + ph * 0.5);
     ctx.rotate(-Math.PI / 2);
-    ctx.textAlign = "center";
     ctx.textBaseline = "top";
     ctx.fillText("CIE y", 0, 0);
     ctx.restore();
     ctx.restore();
 
-    // Manifold Coordinate Mesh
     if (state.layers.mesh) {
       ctx.save();
       ctx.strokeStyle = "rgba(100, 116, 139, 0.22)";
       ctx.lineWidth = 1;
       for (const curve of cache.meshCurves) {
         ctx.beginPath();
-        curve.forEach((pt, idx) => {
-          const [px, py] = cieToPx(pt.x, pt.y);
-          if (idx === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        });
+        curve.forEach((pt, idx) => { const [px, py] = cieToPx(pt.x, pt.y); idx === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py); });
         ctx.stroke();
       }
       ctx.setLineDash([2, 3]);
       for (const loop of cache.isoMeshLoops) {
         ctx.beginPath();
-        loop.forEach((pt, idx) => {
-          const [px, py] = cieToPx(pt.x, pt.y);
-          if (idx === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        });
+        loop.forEach((pt, idx) => { const [px, py] = cieToPx(pt.x, pt.y); idx === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py); });
         ctx.closePath();
         ctx.stroke();
       }
       ctx.restore();
     }
 
-    // sRGB Triangle
-    if (state.layers.srgb) {
+    if (state.layers.srgb || state.wrapSpace === "bt709") {
       ctx.save();
-      ctx.strokeStyle = "rgba(100, 116, 139, 0.68)";
-      ctx.lineWidth = 1.3;
-      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = state.wrapSpace === "bt709" ? "#0f766e" : "rgba(100, 116, 139, 0.68)";
+      ctx.lineWidth = state.wrapSpace === "bt709" ? 2.0 : 1.3;
+      ctx.setLineDash(state.wrapSpace === "bt709" ? [] : [5, 4]);
       ctx.beginPath();
-      SRGB_TRIANGLE.forEach((pt, idx) => {
-        const [px, py] = cieToPx(pt.x, pt.y);
-        if (idx === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-      });
+      SRGB_TRI.forEach((pt, idx) => { const [px, py] = cieToPx(pt.x, pt.y); idx === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py); });
       ctx.closePath();
       ctx.stroke();
+      if (state.wrapSpace === "bt709") {
+        const lbls = ["R (0.64,0.33)", "G (0.30,0.60)", "B (0.15,0.06)"];
+        const offs = [[8, 6], [0, -10], [-8, 12]];
+        ctx.font = "600 9.5px -apple-system, sans-serif";
+        ctx.fillStyle = "#0f766e";
+        SRGB_TRI.forEach((pt, idx) => {
+          const [px, py] = cieToPx(pt.x, pt.y);
+          ctx.beginPath(); ctx.arc(px, py, 3, 0, Math.PI * 2); ctx.fill();
+          ctx.textAlign = idx === 0 ? "left" : (idx === 1 ? "center" : "right");
+          ctx.fillText(lbls[idx], px + offs[idx][0], py + offs[idx][1]);
+        });
+      }
       ctx.restore();
     }
 
-    // Outer CIE Spectral Locus + Line of Purples
     ctx.save();
-    ctx.strokeStyle = "#1e293b";
-    ctx.lineWidth = 2.0;
+    ctx.strokeStyle = state.wrapSpace === "bt709" ? "#64748b" : "#1e293b";
+    ctx.lineWidth = state.wrapSpace === "bt709" ? 1.5 : 2.0;
     ctx.beginPath();
-    LOCUS_XY.forEach((pt, idx) => {
-      const [px, py] = cieToPx(pt.x, pt.y);
-      if (idx === 0) ctx.moveTo(px, py);
-      else ctx.lineTo(px, py);
-    });
+    LOCUS_XY.forEach((pt, idx) => { const [px, py] = cieToPx(pt.x, pt.y); idx === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py); });
     ctx.closePath();
     ctx.stroke();
 
-    const labelSpecs = [
-      { wl: 380, dx: -16, dy: 8 },
-      { wl: 460, dx: -18, dy: 2 },
-      { wl: 480, dx: -20, dy: -2 },
-      { wl: 500, dx: -20, dy: -4 },
-      { wl: 520, dx: 0, dy: -11 },
-      { wl: 540, dx: 16, dy: -8 },
-      { wl: 560, dx: 18, dy: -6 },
-      { wl: 580, dx: 18, dy: -4 },
-      { wl: 600, dx: 18, dy: -2 },
-      { wl: 620, dx: 16, dy: 2 },
-      { wl: 700, dx: 16, dy: 8 }
+    const lblSpecs = [
+      [380,-16,8],[460,-18,2],[480,-20,-2],[500,-20,-4],[520,0,-11],
+      [540,16,-8],[560,18,-6],[580,18,-4],[600,18,-2],[620,16,2],[700,16,8]
     ];
-    ctx.font = '600 10px -apple-system, BlinkMacSystemFont, sans-serif';
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    for (const sp of labelSpecs) {
-      const idx = (sp.wl - 360) / 5;
-      const p = LOCUS_XY[idx];
+    ctx.font = "600 10px -apple-system, sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    for (const [wl, dx, dy] of lblSpecs) {
+      const p = LOCUS_XY[(wl - 360) / 5];
       if (!p) continue;
       const [px, py] = cieToPx(p.x, p.y);
-      ctx.fillStyle = "#0f172a";
-      ctx.beginPath();
-      ctx.arc(px, py, 2.3, 0, Math.PI * 2);
-      ctx.fill();
       ctx.fillStyle = "#334155";
-      ctx.fillText(sp.wl === 700 ? "700–830" : String(sp.wl), px + sp.dx, py + sp.dy);
+      ctx.beginPath(); ctx.arc(px, py, 2.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillText(wl === 700 ? "700–830" : String(wl), px + dx, py + dy);
     }
 
-    const [pRedX, pRedY] = cieToPx(0.7347, 0.2653);
-    const [pViolX, pViolY] = cieToPx(0.1741, 0.0050);
+    const [pRX, pRY] = cieToPx(0.7347, 0.2653), [pVX, pVY] = cieToPx(0.1741, 0.0050);
     ctx.save();
-    const ang = Math.atan2(pRedY - pViolY, pRedX - pViolX);
-    ctx.translate((pRedX + pViolX) * 0.5, (pRedY + pViolY) * 0.5);
-    ctx.rotate(ang);
+    ctx.translate((pRX + pVX) * 0.5, (pRY + pVY) * 0.5);
+    ctx.rotate(Math.atan2(pRY - pVY, pRX - pVX));
     ctx.fillStyle = "#64748b";
-    ctx.font = '600 10px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.font = "600 10px -apple-system, sans-serif";
     ctx.fillText("Line of Purples (830 ↔ 360 nm)", 0, 12);
     ctx.restore();
     ctx.restore();
 
-    // CC24 Flights (controlled by user opacity slider)
     if (frame.ccPaths && state.ccFlightOpacity > 0) {
       const op = state.ccFlightOpacity;
       ctx.save();
       for (let i = 0; i < 24; i++) {
         if (i === state.selectedPatch || i === state.hoveredPatch) continue;
-        const path = frame.ccPaths[i];
-        ctx.strokeStyle = `rgba(71, 85, 105, ${op.toFixed(3)})`;
+        ctx.strokeStyle = "rgba(71, 85, 105, " + op.toFixed(3) + ")";
         ctx.lineWidth = 1.05;
         ctx.beginPath();
-        path.forEach((pt, j) => {
-          const [px, py] = cieToPx(pt.x, pt.y);
-          if (j === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        });
+        frame.ccPaths[i].forEach((pt, j) => { const [px, py] = cieToPx(pt.x, pt.y); j === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py); });
         ctx.stroke();
-
         const base = cache.unfilteredCC24[i];
         const [bx, by] = cieToPx(base.x, base.y);
-        ctx.fillStyle = `rgba(100, 116, 139, ${Math.min(1, op * 1.25).toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(bx, by, 2.2, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillStyle = "rgba(100, 116, 139, " + Math.min(1, op * 1.25).toFixed(3) + ")";
+        ctx.beginPath(); ctx.arc(bx, by, 2.2, 0, Math.PI * 2); ctx.fill();
       }
-
-      const activeFlights = [];
-      if (state.selectedPatch >= 0) activeFlights.push(state.selectedPatch);
-      if (state.hoveredPatch >= 0 && state.hoveredPatch !== state.selectedPatch) activeFlights.push(state.hoveredPatch);
-      for (const i of activeFlights) {
-        const path = frame.ccPaths[i];
+      const act = [];
+      if (state.selectedPatch >= 0) act.push(state.selectedPatch);
+      if (state.hoveredPatch >= 0 && state.hoveredPatch !== state.selectedPatch) act.push(state.hoveredPatch);
+      for (const i of act) {
         const selOp = Math.min(1.0, Math.max(op, op * 1.45 + 0.15));
-        ctx.strokeStyle = `rgba(37, 99, 235, ${selOp.toFixed(3)})`;
+        ctx.strokeStyle = "rgba(37, 99, 235, " + selOp.toFixed(3) + ")";
         ctx.lineWidth = 2.2;
         ctx.beginPath();
-        path.forEach((pt, j) => {
-          const [px, py] = cieToPx(pt.x, pt.y);
-          if (j === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        });
+        frame.ccPaths[i].forEach((pt, j) => { const [px, py] = cieToPx(pt.x, pt.y); j === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py); });
         ctx.stroke();
-
         const base = cache.unfilteredCC24[i];
         const [bx, by] = cieToPx(base.x, base.y);
-        ctx.fillStyle = `rgba(37, 99, 235, ${selOp.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(bx, by, 3.3, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillStyle = "rgba(37, 99, 235, " + selOp.toFixed(3) + ")";
+        ctx.beginPath(); ctx.arc(bx, by, 3.3, 0, Math.PI * 2); ctx.fill();
       }
       ctx.restore();
     }
 
-    // Closed Iso-Width Loop
     if (frame.isoLoop && state.uWidth < 999) {
       ctx.save();
       ctx.strokeStyle = "#4f46e5";
       ctx.lineWidth = 1.8;
       ctx.setLineDash([6, 4]);
       ctx.beginPath();
-      frame.isoLoop.forEach((pt, idx) => {
-        const [px, py] = cieToPx(pt.x, pt.y);
-        if (idx === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-      });
+      frame.isoLoop.forEach((pt, idx) => { const [px, py] = cieToPx(pt.x, pt.y); idx === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py); });
       ctx.closePath();
       ctx.stroke();
       ctx.restore();
     }
 
-    // Active Spectral Filter Curve (Max -> Min Width)
     ctx.save();
     ctx.strokeStyle = "#0f172a";
     ctx.lineWidth = 2.8;
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
     ctx.beginPath();
-    frame.filterTraj.forEach((pt, idx) => {
-      const [px, py] = cieToPx(pt.x, pt.y);
-      if (idx === 0) ctx.moveTo(px, py);
-      else ctx.lineTo(px, py);
-    });
+    frame.filterTraj.forEach((pt, idx) => { const [px, py] = cieToPx(pt.x, pt.y); idx === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py); });
     ctx.stroke();
-
     ctx.fillStyle = "#0f172a";
     let accD = 0;
     for (let k = 1; k < frame.filterTraj.length - 1; k++) {
-      const d = Math.hypot(frame.filterTraj[k].x - frame.filterTraj[k - 1].x,
-                           frame.filterTraj[k].y - frame.filterTraj[k - 1].y);
-      accD += d;
+      accD += Math.hypot(frame.filterTraj[k].x - frame.filterTraj[k - 1].x, frame.filterTraj[k].y - frame.filterTraj[k - 1].y);
       if (accD >= 0.045) {
         accD = 0;
         const [px, py] = cieToPx(frame.filterTraj[k].x, frame.filterTraj[k].y);
-        ctx.beginPath();
-        ctx.arc(px, py, 2.2, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(px, py, 2.2, 0, Math.PI * 2); ctx.fill();
       }
     }
     ctx.restore();
 
-    // Illuminant White Point Marker
     const [wx, wy] = cieToPx(cache.whitePoint.x, cache.whitePoint.y);
     ctx.save();
-    ctx.fillStyle = "#ffffff";
-    ctx.strokeStyle = "#0f172a";
-    ctx.lineWidth = 1.8;
-    ctx.beginPath();
-    ctx.arc(wx, wy, 4.5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(wx - 7, wy); ctx.lineTo(wx + 7, wy);
-    ctx.moveTo(wx, wy - 7); ctx.lineTo(wx, wy + 7);
-    ctx.stroke();
+    ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.arc(wx, wy, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(wx - 7, wy); ctx.lineTo(wx + 7, wy); ctx.moveTo(wx, wy - 7); ctx.lineTo(wx, wy + 7); ctx.stroke();
     ctx.restore();
 
-    // 24 Live CC24 Positions
     lastCCScreen = new Array(frame.ccLive.length);
     const drawOrder = [];
-    for (let i = 0; i < frame.ccLive.length; i++) {
-      if (i !== state.selectedPatch && i !== state.hoveredPatch) drawOrder.push(i);
-    }
+    for (let i = 0; i < frame.ccLive.length; i++) if (i !== state.selectedPatch && i !== state.hoveredPatch) drawOrder.push(i);
     if (state.selectedPatch >= 0) drawOrder.push(state.selectedPatch);
     if (state.hoveredPatch >= 0 && state.hoveredPatch !== state.selectedPatch) drawOrder.push(state.hoveredPatch);
 
@@ -1805,261 +1517,220 @@ const SPECTRAL_DATA = {"wl":[360,365,370,375,380,385,390,395,400,405,410,415,420
       const p = frame.ccLive[i];
       const [px, py] = cieToPx(p.x, p.y);
       lastCCScreen[i] = { idx: i, px, py, patch: p };
-
-      const isSel = i === state.selectedPatch;
-      const isHov = i === state.hoveredPatch;
+      const isSel = i === state.selectedPatch, isHov = i === state.hoveredPatch;
       const rad = isSel ? 7.2 : (isHov ? 6.5 : 5.2);
-
       if (isSel || isHov) {
-        ctx.strokeStyle = "#2563eb";
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.arc(px, py, rad + 3.2, 0, Math.PI * 2);
-        ctx.stroke();
+        ctx.strokeStyle = "#2563eb"; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.arc(px, py, rad + 3.2, 0, Math.PI * 2); ctx.stroke();
       }
-
-      ctx.fillStyle = p.css;
-      ctx.strokeStyle = "#0f172a";
-      ctx.lineWidth = isSel ? 1.8 : 1.3;
-      ctx.beginPath();
-      ctx.arc(px, py, rad, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-
+      ctx.fillStyle = p.css; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = isSel ? 1.8 : 1.3;
+      ctx.beginPath(); ctx.arc(px, py, rad, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       if (isSel || isHov) {
-        const lbl = `#${p.id} ${p.name}`;
-        ctx.font = '700 10.5px -apple-system, BlinkMacSystemFont, sans-serif';
+        const lbl = "#" + p.id + " " + p.name;
+        ctx.font = "700 10.5px -apple-system, sans-serif";
         const tw = ctx.measureText(lbl).width;
         const lx = Math.min(pad.l + pw - tw - 8, px + 11);
         const ly = Math.max(pad.t + 16, py - 5);
         ctx.fillStyle = "rgba(255,255,255,0.92)";
         ctx.fillRect(lx - 3, ly - 12, tw + 6, 14);
         ctx.fillStyle = "#0f172a";
-        ctx.textAlign = "left";
-        ctx.textBaseline = "bottom";
+        ctx.textAlign = "left"; ctx.textBaseline = "bottom";
         ctx.fillText(lbl, lx, ly);
       }
     }
     ctx.restore();
 
-    // Active Filter Coordinate Marker
     const [fx, fy] = cieToPx(frame.filtRes.x, frame.filtRes.y);
     ctx.save();
-    ctx.strokeStyle = "#2563eb";
-    ctx.lineWidth = 2.2;
-    ctx.beginPath();
-    ctx.arc(fx, fy, 9.5, 0, Math.PI * 2);
-    ctx.stroke();
-
-    ctx.fillStyle = frame.filterCss;
-    ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(fx, fy, 5.8, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
+    ctx.strokeStyle = "#2563eb"; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.arc(fx, fy, 9.5, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = frame.filterCss; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(fx, fy, 5.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.restore();
   }
 
   const specGeo = { pad: { l: 40, r: 40, t: 14, b: 28 }, w: 500, h: 220 };
-  function wlToSpecX(lam) {
-    const pw = specGeo.w - specGeo.pad.l - specGeo.pad.r;
-    return specGeo.pad.l + ((lam - 360) / 470) * pw;
-  }
-  function specXToWl(px) {
-    const pw = specGeo.w - specGeo.pad.l - specGeo.pad.r;
-    return 360 + ((px - specGeo.pad.l) / pw) * 470;
-  }
+  const wlToSpecX = (lam) => specGeo.pad.l + ((lam - 360) / 470) * (specGeo.w - specGeo.pad.l - specGeo.pad.r);
+  const specXToWl = (px) => 360 + ((px - specGeo.pad.l) / (specGeo.w - specGeo.pad.l - specGeo.pad.r)) * 470;
 
   function drawSpectralPlot(frame) {
     const { ctx, w, h } = setupHiDPI(el.specCanvas, el.specContainer);
     specGeo.w = w; specGeo.h = h;
-    const pad = specGeo.pad;
-    const pw = w - pad.l - pad.r;
-    const ph = h - pad.t - pad.b;
+    const pad = specGeo.pad, pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
 
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, w, h);
 
     ctx.save();
-    ctx.strokeStyle = "#edf2f7";
-    ctx.lineWidth = 1;
-    ctx.font = '500 10px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.strokeStyle = "#edf2f7"; ctx.lineWidth = 1;
+    ctx.font = "500 10px -apple-system, sans-serif";
     ctx.fillStyle = "#64748b";
     for (let lam = 360; lam <= 830; lam += 40) {
       const px = wlToSpecX(lam);
-      ctx.beginPath();
-      ctx.moveTo(px, pad.t);
-      ctx.lineTo(px, pad.t + ph);
-      ctx.stroke();
-      ctx.textAlign = "center";
-      ctx.textBaseline = "top";
+      ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, pad.t + ph); ctx.stroke();
+      ctx.textAlign = "center"; ctx.textBaseline = "top";
       ctx.fillText(String(lam), px, pad.t + ph + 4);
     }
     for (const frac of [0, 0.25, 0.5, 0.75, 1.0]) {
       const py = pad.t + (1 - frac) * ph;
-      ctx.beginPath();
-      ctx.moveTo(pad.l, py);
-      ctx.lineTo(pad.l + pw, py);
-      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(pad.l + pw, py); ctx.stroke();
     }
-
-    ctx.textAlign = "right";
-    ctx.textBaseline = "middle";
+    ctx.textAlign = "right"; ctx.textBaseline = "middle";
     ctx.fillText("1.0", pad.l - 6, pad.t);
     ctx.fillText("0.5", pad.l - 6, pad.t + ph * 0.5);
     ctx.fillText("0", pad.l - 6, pad.t + ph);
-
-    ctx.textAlign = "left";
-    ctx.fillStyle = "#4f46e5";
+    ctx.textAlign = "left"; ctx.fillStyle = "#4f46e5";
     ctx.fillText("100%", pad.l + pw + 5, pad.t);
     ctx.fillText("50%", pad.l + pw + 5, pad.t + ph * 0.5);
     ctx.fillText("0%", pad.l + pw + 5, pad.t + ph);
-
-    ctx.fillStyle = "#475569";
-    ctx.font = '600 10px -apple-system, BlinkMacSystemFont, sans-serif';
-    ctx.textAlign = "center";
-    ctx.textBaseline = "bottom";
+    ctx.fillStyle = "#475569"; ctx.font = "600 10px -apple-system, sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "bottom";
     ctx.fillText("Wavelength λ (nm)", pad.l + pw * 0.5, h - 2);
     ctx.restore();
 
-    const illum = frame.illum;
-    const f = frame.filter;
-    const normMax = cache.maxUnfiltCMF || 1.0;
-
-    const channels = [
-      { arr: XBAR, stroke: "rgba(220, 38, 38, 0.28)", fill: "rgba(220, 38, 38, 0.14)", solid: "#dc2626" },
-      { arr: YBAR, stroke: "rgba(22, 163, 74, 0.28)", fill: "rgba(22, 163, 74, 0.14)", solid: "#16a34a" },
-      { arr: ZBAR, stroke: "rgba(37, 99, 235, 0.28)", fill: "rgba(37, 99, 235, 0.14)", solid: "#2563eb" }
-    ];
-
-    // Unfiltered dashed CMF outlines
-    ctx.save();
-    for (const ch of channels) {
-      ctx.strokeStyle = ch.stroke;
-      ctx.lineWidth = 1.1;
-      ctx.setLineDash([3, 3]);
-      ctx.beginPath();
-      for (let i = 0; i < N; i++) {
-        const px = wlToSpecX(WL[i]);
-        const py = pad.t + (1 - (illum[i] * ch.arr[i]) / normMax) * ph;
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-      }
-      ctx.stroke();
-    }
-    ctx.restore();
-
-    // Filtered Weighted Integrands
-    ctx.save();
-    for (const ch of channels) {
-      ctx.fillStyle = ch.fill;
-      ctx.beginPath();
-      ctx.moveTo(wlToSpecX(WL[0]), pad.t + ph);
-      for (let i = 0; i < N; i++) {
-        const px = wlToSpecX(WL[i]);
-        const py = pad.t + (1 - (illum[i] * f[i] * ch.arr[i]) / normMax) * ph;
-        ctx.lineTo(px, py);
-      }
-      ctx.lineTo(wlToSpecX(WL[N - 1]), pad.t + ph);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.strokeStyle = ch.solid;
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      for (let i = 0; i < N; i++) {
-        const px = wlToSpecX(WL[i]);
-        const py = pad.t + (1 - (illum[i] * f[i] * ch.arr[i]) / normMax) * ph;
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-      }
-      ctx.stroke();
-    }
-    ctx.restore();
-
-    // Selected CC24 Patch Reflectance R_i(lambda) + Filtered Patch Luminance Integrand
+    const illum = frame.illum, f = frame.filter;
     const activeIdx = state.hoveredPatch >= 0 ? state.hoveredPatch : state.selectedPatch;
-    if (activeIdx >= 0 && activeIdx < CC24.length) {
-      const refl = CC24[activeIdx].r;
-      ctx.save();
-      ctx.strokeStyle = "#9333ea";
-      ctx.lineWidth = 1.6;
-      ctx.setLineDash([5, 3]);
-      ctx.beginPath();
-      for (let i = 0; i < N; i++) {
-        const px = wlToSpecX(WL[i]);
-        const py = pad.t + (1 - refl[i]) * ph;
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-      }
-      ctx.stroke();
 
-      ctx.setLineDash([]);
-      ctx.strokeStyle = "#d97706";
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      for (let i = 0; i < N; i++) {
-        const px = wlToSpecX(WL[i]);
-        const py = pad.t + (1 - (illum[i] * f[i] * refl[i] * YBAR[i]) / normMax) * ph;
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
+    if (state.wrapSpace === "locus") {
+      const normMax = cache.maxUnfiltCMF || 1.0;
+      const chs = [
+        { arr: XBAR, st: "rgba(220,38,38,0.28)", fl: "rgba(220,38,38,0.14)", sol: "#dc2626" },
+        { arr: YBAR, st: "rgba(22,163,74,0.28)", fl: "rgba(22,163,74,0.14)", sol: "#16a34a" },
+        { arr: ZBAR, st: "rgba(37,99,235,0.28)", fl: "rgba(37,99,235,0.14)", sol: "#2563eb" }
+      ];
+      ctx.save();
+      for (const ch of chs) {
+        ctx.strokeStyle = ch.st; ctx.lineWidth = 1.1; ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        for (let i = 0; i < N; i++) {
+          const px = wlToSpecX(WL[i]), py = pad.t + (1 - (illum[i] * ch.arr[i]) / normMax) * ph;
+          i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+        }
+        ctx.stroke();
       }
-      ctx.stroke();
+      ctx.setLineDash([]);
+      for (const ch of chs) {
+        ctx.fillStyle = ch.fl;
+        ctx.beginPath();
+        ctx.moveTo(wlToSpecX(WL[0]), pad.t + ph);
+        for (let i = 0; i < N; i++) ctx.lineTo(wlToSpecX(WL[i]), pad.t + (1 - (illum[i] * f[i] * ch.arr[i]) / normMax) * ph);
+        ctx.lineTo(wlToSpecX(WL[N - 1]), pad.t + ph);
+        ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = ch.sol; ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        for (let i = 0; i < N; i++) {
+          const px = wlToSpecX(WL[i]), py = pad.t + (1 - (illum[i] * f[i] * ch.arr[i]) / normMax) * ph;
+          i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+      if (activeIdx >= 0) {
+        const refl = CC24[activeIdx].r;
+        ctx.strokeStyle = "#9333ea"; ctx.lineWidth = 1.6; ctx.setLineDash([5, 3]);
+        ctx.beginPath();
+        for (let i = 0; i < N; i++) {
+          const px = wlToSpecX(WL[i]), py = pad.t + (1 - refl[i]) * ph;
+          i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]); ctx.strokeStyle = "#d97706"; ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        for (let i = 0; i < N; i++) {
+          const px = wlToSpecX(WL[i]), py = pad.t + (1 - (illum[i] * f[i] * refl[i] * YBAR[i]) / normMax) * ph;
+          i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+    } else {
+      const normP = cache.maxBT709Spec || 1.0;
+      const scIll = cache.kUnfiltered / BT709_SPEC.kD65;
+      const prims = [
+        { arr: BT709_SPEC.PR, w0: cache.whiteLinUnit[0], wf: frame.fState.rgbW[0], st: "rgba(220,38,38,0.32)", fl: "rgba(220,38,38,0.14)", sol: "#dc2626" },
+        { arr: BT709_SPEC.PG, w0: cache.whiteLinUnit[1], wf: frame.fState.rgbW[1], st: "rgba(22,163,74,0.32)", fl: "rgba(22,163,74,0.14)", sol: "#16a34a" },
+        { arr: BT709_SPEC.PB, w0: cache.whiteLinUnit[2], wf: frame.fState.rgbW[2], st: "rgba(37,99,235,0.32)", fl: "rgba(37,99,235,0.14)", sol: "#2563eb" }
+      ];
+      ctx.save();
+      for (const pr of prims) {
+        ctx.strokeStyle = pr.st; ctx.lineWidth = 1.1; ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        for (let i = 0; i < N; i++) {
+          const px = wlToSpecX(WL[i]), py = pad.t + (1 - (scIll * pr.w0 * pr.arr[i]) / normP) * ph;
+          i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      for (const pr of prims) {
+        ctx.fillStyle = pr.fl;
+        ctx.beginPath();
+        ctx.moveTo(wlToSpecX(WL[0]), pad.t + ph);
+        for (let i = 0; i < N; i++) ctx.lineTo(wlToSpecX(WL[i]), pad.t + (1 - (scIll * pr.wf * pr.arr[i]) / normP) * ph);
+        ctx.lineTo(wlToSpecX(WL[N - 1]), pad.t + ph);
+        ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = pr.sol; ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        for (let i = 0; i < N; i++) {
+          const px = wlToSpecX(WL[i]), py = pad.t + (1 - (scIll * pr.wf * pr.arr[i]) / normP) * ph;
+          i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+      if (activeIdx >= 0) {
+        const [rb, gb, bb] = cache.cc24BT709RGB[activeIdx];
+        const [mr, mg, mb] = frame.fState.rgbMult;
+        ctx.strokeStyle = "#9333ea"; ctx.lineWidth = 1.6; ctx.setLineDash([5, 3]);
+        ctx.beginPath();
+        for (let i = 0; i < N; i++) {
+          const val = scIll * (rb * BT709_SPEC.PR[i] + gb * BT709_SPEC.PG[i] + bb * BT709_SPEC.PB[i]);
+          const px = wlToSpecX(WL[i]), py = pad.t + (1 - val / normP) * ph;
+          i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]); ctx.strokeStyle = "#d97706"; ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        for (let i = 0; i < N; i++) {
+          const val = scIll * (mr * rb * BT709_SPEC.PR[i] + mg * gb * BT709_SPEC.PG[i] + mb * bb * BT709_SPEC.PB[i]);
+          const px = wlToSpecX(WL[i]), py = pad.t + (1 - val / normP) * ph;
+          i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
       ctx.restore();
     }
 
-    // Filter Transmittance Envelope F(lambda)
     ctx.save();
-    ctx.fillStyle = "rgba(79, 70, 229, 0.09)";
+    ctx.fillStyle = "rgba(79, 70, 229, 0.08)";
     ctx.beginPath();
     ctx.moveTo(wlToSpecX(WL[0]), pad.t + ph);
-    for (let i = 0; i < N; i++) {
-      const px = wlToSpecX(WL[i]);
-      const py = pad.t + (1 - f[i]) * ph;
-      ctx.lineTo(px, py);
-    }
+    for (let i = 0; i < N; i++) ctx.lineTo(wlToSpecX(WL[i]), pad.t + (1 - f[i]) * ph);
     ctx.lineTo(wlToSpecX(WL[N - 1]), pad.t + ph);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.strokeStyle = "#4f46e5";
-    ctx.lineWidth = 2.2;
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "#4f46e5"; ctx.lineWidth = 2.1;
     ctx.beginPath();
     for (let i = 0; i < N; i++) {
-      const px = wlToSpecX(WL[i]);
-      const py = pad.t + (1 - f[i]) * ph;
-      if (i === 0) ctx.moveTo(px, py);
-      else ctx.lineTo(px, py);
+      const px = wlToSpecX(WL[i]), py = pad.t + (1 - f[i]) * ph;
+      i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
     }
     ctx.stroke();
 
     const cx = wlToSpecX(Math.min(830, state.lambda0));
-    ctx.strokeStyle = "rgba(79, 70, 229, 0.55)";
-    ctx.lineWidth = 1.2;
-    ctx.setLineDash([4, 3]);
-    ctx.beginPath();
-    ctx.moveTo(cx, pad.t);
-    ctx.lineTo(cx, pad.t + ph);
-    ctx.stroke();
+    ctx.strokeStyle = "rgba(79, 70, 229, 0.55)"; ctx.lineWidth = 1.2; ctx.setLineDash([4, 3]);
+    ctx.beginPath(); ctx.moveTo(cx, pad.t); ctx.lineTo(cx, pad.t + ph); ctx.stroke();
 
-    if (activeIdx >= 0 && activeIdx < CC24.length) {
+    if (activeIdx >= 0) {
       ctx.setLineDash([]);
-      ctx.font = '600 10px -apple-system, BlinkMacSystemFont, sans-serif';
-      const txt = `Patch #${CC24[activeIdx].id} ${CC24[activeIdx].name}`;
+      ctx.font = "600 10px -apple-system, sans-serif";
+      const txt = "Patch #" + CC24[activeIdx].id + " " + CC24[activeIdx].name;
       const tw = ctx.measureText(txt).width;
-      ctx.fillStyle = "rgba(255,255,255,0.88)";
+      ctx.fillStyle = "rgba(255,255,255,0.9)";
       ctx.fillRect(pad.l + pw - tw - 12, pad.t + 4, tw + 8, 15);
       ctx.fillStyle = "#7e22ce";
-      ctx.textAlign = "right";
-      ctx.textBaseline = "top";
+      ctx.textAlign = "right"; ctx.textBaseline = "top";
       ctx.fillText(txt, pad.l + pw - 8, pad.t + 6);
     }
-
-    ctx.strokeStyle = "#cbd5e1";
-    ctx.setLineDash([]);
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = "#cbd5e1"; ctx.setLineDash([]); ctx.lineWidth = 1;
     ctx.strokeRect(pad.l, pad.t, pw, ph);
     ctx.restore();
   }
@@ -2069,213 +1740,201 @@ const SPECTRAL_DATA = {"wl":[360,365,370,375,380,385,390,395,400,405,410,415,420
   function drawCCPlot(frame) {
     const { ctx, w, h } = setupHiDPI(el.ccPlotCanvas, el.ccPlotContainer);
     ccPlotGeo.w = w; ccPlotGeo.h = h;
-    const pad = ccPlotGeo.pad;
-    const pw = w - pad.l - pad.r;
-    const ph = h - pad.t - pad.b;
+    const pad = ccPlotGeo.pad, pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
 
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, w, h);
 
     ctx.save();
-    ctx.strokeStyle = "#edf2f7";
-    ctx.lineWidth = 1;
-    ctx.font = '500 9.5px -apple-system, BlinkMacSystemFont, sans-serif';
-    ctx.fillStyle = "#64748b";
+    ctx.strokeStyle = "#edf2f7"; ctx.lineWidth = 1;
+    ctx.font = "500 9.5px -apple-system, sans-serif"; ctx.fillStyle = "#64748b";
     for (const val of [0, 50, 100]) {
       const py = pad.t + (1 - val / 100) * ph;
-      ctx.beginPath();
-      ctx.moveTo(pad.l, py);
-      ctx.lineTo(pad.l + pw, py);
-      ctx.stroke();
-      ctx.textAlign = "right";
-      ctx.textBaseline = "middle";
+      ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(pad.l + pw, py); ctx.stroke();
+      ctx.textAlign = "right"; ctx.textBaseline = "middle";
       ctx.fillText(val + "%", pad.l - 4, py);
     }
-
-    ctx.fillStyle = "#0f766e";
-    ctx.textAlign = "left";
+    ctx.fillStyle = "#0f766e"; ctx.textAlign = "left";
     ctx.fillText("0.6", pad.l + pw + 3, pad.t);
     ctx.fillText("0.3", pad.l + pw + 3, pad.t + ph * 0.5);
     ctx.fillText("0.0", pad.l + pw + 3, pad.t + ph);
-
-    ctx.textAlign = "left";
-    ctx.textBaseline = "top";
-    ctx.fillStyle = "#334155";
-    ctx.font = '600 9.5px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.textAlign = "left"; ctx.textBaseline = "top"; ctx.fillStyle = "#334155";
+    ctx.font = "600 9.5px -apple-system, sans-serif";
     ctx.fillText("Luminance Y (%) vs Base", pad.l + 3, 3);
-    ctx.textAlign = "right";
-    ctx.fillStyle = "#0f766e";
+    ctx.textAlign = "right"; ctx.fillStyle = "#0f766e";
     ctx.fillText("Δxy", pad.l + pw - 3, 3);
     ctx.restore();
 
-    const barSlot = pw / 24;
-    const barW = Math.max(3.5, barSlot * 0.68);
+    const barSlot = pw / 24, barW = Math.max(3.5, barSlot * 0.68);
     lastBarGeo = [];
-
     ctx.save();
     for (let i = 0; i < 24; i++) {
-      const p = frame.ccLive[i];
-      const base = cache.unfilteredCC24[i];
-      const xCenter = pad.l + (i + 0.5) * barSlot;
-      const xLeft = xCenter - barW * 0.5;
-      const yFrac = Math.min(1.0, Math.max(0.0, p.Ypct / 100.0));
-      const barH = yFrac * ph;
-      const barTop = pad.t + ph - barH;
-
-      lastBarGeo.push({ idx: i, xLeft, xRight: xLeft + barW, xCenter });
-
+      const p = frame.ccLive[i], base = cache.unfilteredCC24[i];
+      const xc = pad.l + (i + 0.5) * barSlot, xl = xc - barW * 0.5;
+      const barH = Math.min(1, Math.max(0, p.Ypct / 100)) * ph, bt = pad.t + ph - barH;
+      lastBarGeo.push({ idx: i, xLeft: xl, xRight: xl + barW });
       const isSel = i === state.selectedPatch || i === state.hoveredPatch;
-      ctx.fillStyle = p.css;
-      ctx.fillRect(xLeft, barTop, barW, barH);
-      ctx.strokeStyle = isSel ? "#2563eb" : "rgba(15, 23, 42, 0.35)";
+      ctx.fillStyle = p.css; ctx.fillRect(xl, bt, barW, barH);
+      ctx.strokeStyle = isSel ? "#2563eb" : "rgba(15,23,42,0.35)";
       ctx.lineWidth = isSel ? 1.8 : 0.8;
-      ctx.strokeRect(xLeft, barTop, barW, Math.max(1, barH));
+      ctx.strokeRect(xl, bt, barW, Math.max(1, barH));
 
-      const baseY = pad.t + (1 - Math.min(1, base.Y / 100)) * ph;
-      ctx.strokeStyle = "rgba(15, 23, 42, 0.55)";
-      ctx.lineWidth = 1.3;
-      ctx.beginPath();
-      ctx.moveTo(xLeft - 1, baseY);
-      ctx.lineTo(xLeft + barW + 1, baseY);
-      ctx.stroke();
-
+      const by = pad.t + (1 - Math.min(1, base.Y / 100)) * ph;
+      ctx.strokeStyle = "rgba(15,23,42,0.55)"; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(xl - 1, by); ctx.lineTo(xl + barW + 1, by); ctx.stroke();
       if (i % 2 === 0 || isSel) {
         ctx.fillStyle = isSel ? "#2563eb" : "#64748b";
         ctx.font = (isSel ? "700 " : "500 ") + "8.5px ui-monospace, monospace";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "top";
-        ctx.fillText(String(p.id), xCenter, pad.t + ph + 4);
+        ctx.textAlign = "center"; ctx.textBaseline = "top";
+        ctx.fillText(String(p.id), xc, pad.t + ph + 4);
       }
     }
-
-    ctx.strokeStyle = "#0f766e";
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = "#0f766e"; ctx.lineWidth = 1.5;
     ctx.beginPath();
     for (let i = 0; i < 24; i++) {
-      const p = frame.ccLive[i];
-      const xCenter = pad.l + (i + 0.5) * barSlot;
-      const dyFrac = Math.min(1.0, p.deltaXY / 0.6);
-      const py = pad.t + (1 - dyFrac) * ph;
-      if (i === 0) ctx.moveTo(xCenter, py);
-      else ctx.lineTo(xCenter, py);
+      const xc = pad.l + (i + 0.5) * barSlot, py = pad.t + (1 - Math.min(1, frame.ccLive[i].deltaXY / 0.6)) * ph;
+      i === 0 ? ctx.moveTo(xc, py) : ctx.lineTo(xc, py);
     }
     ctx.stroke();
-
     ctx.fillStyle = "#0f766e";
     for (let i = 0; i < 24; i++) {
-      const p = frame.ccLive[i];
-      const xCenter = pad.l + (i + 0.5) * barSlot;
-      const py = pad.t + (1 - Math.min(1.0, p.deltaXY / 0.6)) * ph;
-      ctx.beginPath();
-      ctx.arc(xCenter, py, i === state.selectedPatch ? 3.0 : 2.0, 0, Math.PI * 2);
-      ctx.fill();
+      const xc = pad.l + (i + 0.5) * barSlot, py = pad.t + (1 - Math.min(1, frame.ccLive[i].deltaXY / 0.6)) * ph;
+      ctx.beginPath(); ctx.arc(xc, py, i === state.selectedPatch ? 3.0 : 2.0, 0, Math.PI * 2); ctx.fill();
     }
-
-    ctx.strokeStyle = "#cbd5e1";
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1;
     ctx.strokeRect(pad.l, pad.t, pw, ph);
     ctx.restore();
   }
 
   const swatchEls = [];
   function initCC24Grid() {
-    el.cc24Grid.innerHTML = "";
+    el.cc24Grid.textContent = "";
     CC24.forEach((p, idx) => {
       const div = document.createElement("div");
-      div.className = "cc-swatch";
-      div.title = `#${p.id} ${p.name}`;
-      div.innerHTML = `
-        <span class="cc-num">${p.id}</span>
-        <span class="cc-oog" style="display:none;" title="Outside sRGB Gamut">!</span>
-        <span class="cc-xy-mini">.00,.00</span>
-      `;
-      div.addEventListener("mouseenter", () => {
-        state.hoveredPatch = idx;
-        render();
-      });
-      div.addEventListener("mouseleave", () => {
-        state.hoveredPatch = -1;
-        render();
-      });
-      div.addEventListener("click", () => {
-        state.selectedPatch = idx;
-        render();
-      });
+      div.className = "swatch";
+      div.title = "#" + p.id + " " + p.name;
+
+      const sNum = document.createElement("span");
+      sNum.className = "snum";
+      sNum.textContent = String(p.id);
+
+      const sOog = document.createElement("span");
+      sOog.className = "soog";
+      sOog.textContent = "!";
+      sOog.title = "Outside sRGB Gamut";
+
+      const sXy = document.createElement("span");
+      sXy.className = "sxy";
+      sXy.textContent = ".00,.00";
+
+      div.appendChild(sNum);
+      div.appendChild(sOog);
+      div.appendChild(sXy);
+
+      div.addEventListener("mouseenter", () => { state.hoveredPatch = idx; render(); });
+      div.addEventListener("mouseleave", () => { state.hoveredPatch = -1; render(); });
+      div.addEventListener("click", () => { state.selectedPatch = idx; render(); });
       el.cc24Grid.appendChild(div);
       swatchEls.push(div);
     });
   }
 
+  function updateTableRows(frame) {
+    const tb = el.ccTableBody;
+    tb.textContent = "";
+    frame.ccLive.forEach((p, idx) => {
+      const tr = document.createElement("tr");
+      if (idx === state.selectedPatch) tr.className = "srow";
+      tr.dataset.idx = String(idx);
+
+      const addTd = (txt, cls) => {
+        const td = document.createElement("td");
+        if (cls) td.className = cls;
+        td.textContent = txt;
+        tr.appendChild(td);
+        return td;
+      };
+      addTd(String(p.id));
+      addTd(p.name, "nc");
+
+      const tdSw = document.createElement("td");
+      const dot = document.createElement("span");
+      dot.className = "dot";
+      dot.style.width = "13px";
+      dot.style.height = "13px";
+      dot.style.borderRadius = "3px";
+      dot.style.background = p.css;
+      tdSw.appendChild(dot);
+      tr.appendChild(tdSw);
+
+      addTd(p.x.toFixed(4));
+      addTd(p.y.toFixed(4));
+      addTd(p.Ypct.toFixed(1));
+      addTd(p.deltaXY.toFixed(3));
+      addTd("(" + p.r + "," + p.g + "," + p.b + ")");
+      const tdG = addTd(p.oog ? "Clipped" : "In sRGB");
+      tdG.style.color = p.oog ? "#b45309" : "#15803d";
+
+      tb.appendChild(tr);
+    });
+  }
+
   function updateUI(frame) {
-    const lDisplay = state.lambda0 >= 834.98 ? 360.0 : state.lambda0;
-    const inWrap = (lDisplay >= 775 || lDisplay <= 368) && state.uWidth < 995;
-    el.lambdaReadout.textContent = `${lDisplay.toFixed(inWrap ? 2 : 1)} nm`;
+    const lDisp = state.lambda0 >= 834.98 ? 360.0 : state.lambda0;
+    const inWrap = (lDisp >= 775 || lDisp <= 368) && state.uWidth < 995;
+    el.lambdaReadout.textContent = lDisp.toFixed(inWrap ? 2 : 1) + " nm";
     el.lambdaSwatch.style.background = frame.filterCss;
-    el.wrapTag.classList.toggle("visible", inWrap);
+    el.wrapTag.classList.toggle("vis", inWrap);
+
+    const isBT = state.wrapSpace === "bt709";
+    el.spacePill.textContent = isBT ? "BT.709 / sRGB" : "Spectral Locus";
+    el.spacePill.classList.toggle("bt709", isBT);
+    el.cieSub.textContent = isBT
+      ? "BT.709 hull wrapping · Emulated primary CC24 flights"
+      : "Locus wrapping · CC24 spectral trajectories";
+    el.specSub.textContent = isBT
+      ? "Emulated BT.709 Primaries P_R, P_G, P_B & Filter F(λ)"
+      : "I(λ)·F(λ)·[x̄, ȳ, z̄] across 360–830 nm (5 nm)";
 
     const wVal = sliderToWidth(frame.uNorm, state.shape);
-    if (!isFinite(wVal) || (state.shape === "square" && wVal >= PERIOD - 0.1) || state.uWidth >= 999) {
-      el.widthReadout.textContent = "All-Pass (Max)";
-    } else {
-      el.widthReadout.textContent = (state.shape === "gauss" ? "FWHM " : "Box ") + wVal.toFixed(1) + " nm";
-    }
-    el.densityReadout.textContent = `${frame.densityPct.toFixed(1)}%`;
+    el.widthReadout.textContent = (!isFinite(wVal) || (state.shape === "square" && wVal >= PERIOD - 0.1) || state.uWidth >= 999)
+      ? "All-Pass (Max)"
+      : (state.shape === "gauss" ? "FWHM " : "Box ") + wVal.toFixed(1) + " nm";
+    el.densityReadout.textContent = frame.densityPct.toFixed(1) + "%";
     el.shapeBadge.textContent = state.shape === "gauss" ? "Gaussian" : "Square Pulse";
 
     const opPct = Math.round(state.ccFlightOpacity * 100);
-    el.flightOpacityReadout.textContent = `${opPct}%`;
+    el.flightOpacityReadout.textContent = opPct + "%";
     el.flightOpacityRow.classList.toggle("muted", !state.layers.cc24Paths);
-    if (parseInt(el.sliderFlightOpacity.value, 10) !== opPct) {
-      el.sliderFlightOpacity.value = String(opPct);
-    }
+    if (parseInt(el.sliderFlightOpacity.value, 10) !== opPct) el.sliderFlightOpacity.value = String(opPct);
+    if (Math.abs(parseFloat(el.sliderLambda.value) - state.lambda0) > 0.015) el.sliderLambda.value = state.lambda0.toFixed(2);
+    if (parseInt(el.sliderWidth.value, 10) !== state.uWidth) el.sliderWidth.value = String(state.uWidth);
 
-    if (Math.abs(parseFloat(el.sliderLambda.value) - state.lambda0) > 0.015) {
-      el.sliderLambda.value = state.lambda0.toFixed(2);
-    }
-    if (parseInt(el.sliderWidth.value, 10) !== state.uWidth) {
-      el.sliderWidth.value = String(state.uWidth);
-    }
-
-    el.telFilterXY.textContent = `${frame.filtRes.x.toFixed(4)}, ${frame.filtRes.y.toFixed(4)}`;
+    el.telFilterXY.textContent = frame.filtRes.x.toFixed(4) + ", " + frame.filtRes.y.toFixed(4);
     const kDiv = cache.kUnfiltered;
-    el.telFilterXYZ.textContent = `${(frame.filtRes.X / kDiv * 100).toFixed(1)}, ${(frame.filtRes.Y / kDiv * 100).toFixed(1)}, ${(frame.filtRes.Z / kDiv * 100).toFixed(1)}`;
-    el.telTrans.textContent = `${(frame.trans * 100).toFixed(1)}%`;
-    el.telWhiteXY.textContent = `${cache.whitePoint.x.toFixed(4)}, ${cache.whitePoint.y.toFixed(4)}`;
+    el.telFilterXYZ.textContent = (frame.filtRes.X / kDiv * 100).toFixed(1) + ", " + (frame.filtRes.Y / kDiv * 100).toFixed(1) + ", " + (frame.filtRes.Z / kDiv * 100).toFixed(1);
+    el.telTrans.textContent = (frame.trans * 100).toFixed(1) + "%";
+    el.telWhiteXY.textContent = cache.whitePoint.x.toFixed(4) + ", " + cache.whitePoint.y.toFixed(4);
 
     frame.ccLive.forEach((p, idx) => {
       const box = swatchEls[idx];
       box.style.background = p.css;
       box.classList.toggle("selected", idx === state.selectedPatch);
       box.children[1].style.display = p.oog ? "flex" : "none";
-      box.children[2].textContent = `${p.x.toFixed(2).slice(1)},${p.y.toFixed(2).slice(1)}`;
+      box.children[2].textContent = p.x.toFixed(2).slice(1) + "," + p.y.toFixed(2).slice(1);
     });
 
-    const activeIdx = state.hoveredPatch >= 0 ? state.hoveredPatch : state.selectedPatch;
-    const ap = frame.ccLive[activeIdx];
+    const ap = frame.ccLive[state.hoveredPatch >= 0 ? state.hoveredPatch : state.selectedPatch];
     el.inspSwatch.style.background = ap.css;
-    el.inspTitle.textContent = `#${ap.id} ${ap.name}`;
+    el.inspTitle.textContent = "#" + ap.id + " " + ap.name;
     el.inspGamut.textContent = ap.oog ? "Out of sRGB" : "In sRGB";
     el.inspGamut.style.color = ap.oog ? "#b45309" : "#15803d";
-    el.inspXY.textContent = `${ap.x.toFixed(4)}, ${ap.y.toFixed(4)}`;
-    el.inspYDelta.textContent = `${ap.Ypct.toFixed(1)}% / ${ap.deltaXY.toFixed(3)}`;
-    el.inspRGB.textContent = `${ap.r}, ${ap.g}, ${ap.b}`;
+    el.inspXY.textContent = ap.x.toFixed(4) + ", " + ap.y.toFixed(4);
+    el.inspYDelta.textContent = ap.Ypct.toFixed(1) + "% / " + ap.deltaXY.toFixed(3);
+    el.inspRGB.textContent = ap.r + ", " + ap.g + ", " + ap.b;
 
-    if (state.ccView === "table") {
-      el.ccTableBody.innerHTML = frame.ccLive.map((p, idx) => `
-        <tr class="${idx === state.selectedPatch ? "selected-row" : ""}" data-idx="${idx}">
-          <td>${p.id}</td>
-          <td class="name-col">${p.name}</td>
-          <td><span class="swatch-dot" style="width:13px;height:13px;border-radius:3px;background:${p.css};"></span></td>
-          <td>${p.x.toFixed(4)}</td>
-          <td>${p.y.toFixed(4)}</td>
-          <td>${p.Ypct.toFixed(1)}</td>
-          <td>${p.deltaXY.toFixed(3)}</td>
-          <td>(${p.r},${p.g},${p.b})</td>
-          <td style="color:${p.oog ? "#b45309" : "#15803d"}">${p.oog ? "Clipped" : "In sRGB"}</td>
-        </tr>
-      `).join("");
-    }
+    if (state.ccView === "table") updateTableRows(frame);
   }
 
   function render() {
@@ -2286,24 +1945,12 @@ const SPECTRAL_DATA = {"wl":[360,365,370,375,380,385,390,395,400,405,410,415,420
     updateUI(frame);
   }
 
-  function clearPresetHighlight() {
-    document.querySelectorAll("[data-preset]").forEach(b => b.classList.remove("active"));
-  }
+  const clearPresets = () => document.querySelectorAll("[data-preset]").forEach(b => b.classList.remove("active"));
 
-  el.sliderLambda.addEventListener("input", (e) => {
-    clearPresetHighlight();
-    state.lambda0 = wrapMod(parseFloat(e.target.value));
-    render();
-  });
-
-  el.sliderWidth.addEventListener("input", (e) => {
-    clearPresetHighlight();
-    state.uWidth = parseInt(e.target.value, 10);
-    render();
-  });
-
+  el.sliderLambda.addEventListener("input", (e) => { clearPresets(); state.lambda0 = wrapMod(parseFloat(e.target.value)); render(); });
+  el.sliderWidth.addEventListener("input", (e) => { clearPresets(); state.uWidth = parseInt(e.target.value, 10); render(); });
   el.sliderFlightOpacity.addEventListener("input", (e) => {
-    state.ccFlightOpacity = parseInt(e.target.value, 10) / 100.0;
+    state.ccFlightOpacity = parseInt(e.target.value, 10) / 100;
     if (state.ccFlightOpacity > 0 && !state.layers.cc24Paths) {
       state.layers.cc24Paths = true;
       el.togCC24Paths.classList.add("on");
@@ -2311,84 +1958,62 @@ const SPECTRAL_DATA = {"wl":[360,365,370,375,380,385,390,395,400,405,410,415,420
     render();
   });
 
-  [el.btnGauss, el.btnSquare].forEach(btn => {
-    btn.addEventListener("click", () => {
-      state.shape = btn.dataset.shape;
-      el.btnGauss.classList.toggle("active", state.shape === "gauss");
-      el.btnSquare.classList.toggle("active", state.shape === "square");
-      render();
-    });
-  });
+  [el.btnSpaceLocus, el.btnSpaceBT709].forEach(b => b.addEventListener("click", () => {
+    state.wrapSpace = b.dataset.space;
+    el.btnSpaceLocus.classList.toggle("active", state.wrapSpace === "locus");
+    el.btnSpaceBT709.classList.toggle("active", state.wrapSpace === "bt709");
+    render();
+  }));
+  [el.btnGauss, el.btnSquare].forEach(b => b.addEventListener("click", () => {
+    state.shape = b.dataset.shape;
+    el.btnGauss.classList.toggle("active", state.shape === "gauss");
+    el.btnSquare.classList.toggle("active", state.shape === "square");
+    render();
+  }));
+  [el.btnD65, el.btnEqualE].forEach(b => b.addEventListener("click", () => {
+    state.illum = b.dataset.illum;
+    el.btnD65.classList.toggle("active", state.illum === "d65");
+    el.btnEqualE.classList.toggle("active", state.illum === "equalE");
+    render();
+  }));
 
-  [el.btnD65, el.btnEqualE].forEach(btn => {
-    btn.addEventListener("click", () => {
-      state.illum = btn.dataset.illum;
-      el.btnD65.classList.toggle("active", state.illum === "d65");
-      el.btnEqualE.classList.toggle("active", state.illum === "equalE");
-      render();
-    });
-  });
-
-  document.querySelectorAll("[data-dl]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      clearPresetHighlight();
-      state.lambda0 = wrapMod(state.lambda0 + parseFloat(btn.dataset.dl));
-      render();
-    });
-  });
-
+  document.querySelectorAll("[data-dl]").forEach(b => b.addEventListener("click", () => {
+    clearPresets(); state.lambda0 = wrapMod(state.lambda0 + parseFloat(b.dataset.dl)); render();
+  }));
   el.btnJumpPurple.addEventListener("click", () => {
-    clearPresetHighlight();
-    state.lambda0 = state.shape === "gauss" ? 816.5 : 817.28;
-    state.uWidth = 260;
+    clearPresets(); state.lambda0 = state.shape === "gauss" ? 816.5 : 817.28; state.uWidth = 260; render();
+  });
+  document.querySelectorAll("[data-u]").forEach(b => b.addEventListener("click", () => {
+    clearPresets(); state.uWidth = parseInt(b.dataset.u, 10); render();
+  }));
+
+  const wireLayer = (btn, prop) => btn.addEventListener("click", () => {
+    state.layers[prop] = !state.layers[prop];
+    btn.classList.toggle("on", state.layers[prop]);
     render();
   });
+  wireLayer(el.togMesh, "mesh");
+  wireLayer(el.togIsoLoop, "isoLoop");
+  wireLayer(el.togCC24Paths, "cc24Paths");
+  wireLayer(el.togSRGB, "srgb");
 
-  document.querySelectorAll("[data-u]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      clearPresetHighlight();
-      state.uWidth = parseInt(btn.dataset.u, 10);
-      render();
-    });
-  });
-
-  function wireLayerToggle(btn, prop) {
-    btn.addEventListener("click", () => {
-      state.layers[prop] = !state.layers[prop];
-      btn.classList.toggle("on", state.layers[prop]);
-      render();
-    });
-  }
-  wireLayerToggle(el.togMesh, "mesh");
-  wireLayerToggle(el.togIsoLoop, "isoLoop");
-  wireLayerToggle(el.togCC24Paths, "cc24Paths");
-  wireLayerToggle(el.togSRGB, "srgb");
-
-  [el.btnExpAuto, el.btnExpPhys].forEach(btn => {
-    btn.addEventListener("click", () => {
-      state.exposure = btn.dataset.exp;
-      el.btnExpAuto.classList.toggle("active", state.exposure === "auto");
-      el.btnExpPhys.classList.toggle("active", state.exposure === "phys");
-      render();
-    });
-  });
-
-  [el.btnViewChart, el.btnViewTable].forEach(btn => {
-    btn.addEventListener("click", () => {
-      state.ccView = btn.dataset.view;
-      el.btnViewChart.classList.toggle("active", state.ccView === "chart");
-      el.btnViewTable.classList.toggle("active", state.ccView === "table");
-      el.ccChartView.style.display = state.ccView === "chart" ? "block" : "none";
-      el.ccTableView.style.display = state.ccView === "table" ? "block" : "none";
-      render();
-    });
-  });
-
+  [el.btnExpAuto, el.btnExpPhys].forEach(b => b.addEventListener("click", () => {
+    state.exposure = b.dataset.exp;
+    el.btnExpAuto.classList.toggle("active", state.exposure === "auto");
+    el.btnExpPhys.classList.toggle("active", state.exposure === "phys");
+    render();
+  }));
+  [el.btnViewChart, el.btnViewTable].forEach(b => b.addEventListener("click", () => {
+    state.ccView = b.dataset.view;
+    el.btnViewChart.classList.toggle("active", state.ccView === "chart");
+    el.btnViewTable.classList.toggle("active", state.ccView === "table");
+    el.ccChartView.style.display = state.ccView === "chart" ? "block" : "none";
+    el.ccTableView.style.display = state.ccView === "table" ? "block" : "none";
+    render();
+  }));
   el.ccTableBody.addEventListener("click", (e) => {
     const tr = e.target.closest("tr");
-    if (!tr) return;
-    state.selectedPatch = parseInt(tr.dataset.idx, 10);
-    render();
+    if (tr) { state.selectedPatch = parseInt(tr.dataset.idx, 10); render(); }
   });
 
   const PRESETS = {
@@ -2398,192 +2023,125 @@ const SPECTRAL_DATA = {"wl":[360,365,370,375,380,385,390,395,400,405,410,415,420
     cyan:       { lambda0: 485.0, uWidth: 370 },
     purple:     { lambda0: 816.5, uWidth: 260 }
   };
-  document.querySelectorAll("[data-preset]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const key = btn.dataset.preset;
-      const p = PRESETS[key];
-      if (!p) return;
-      document.querySelectorAll("[data-preset]").forEach(b => b.classList.toggle("active", b === btn));
-      state.animLambda = false;
-      state.animWidth = false;
-      el.btnPlayLambda.classList.remove("playing");
-      el.btnPlayWidth.classList.remove("playing");
-      el.btnPlayLambda.textContent = "▶ Sweep λ₀";
-      el.btnPlayWidth.textContent = "▶ Sweep Width";
-      state.lambda0 = key === "purple" && state.shape === "square" ? 817.28 : p.lambda0;
-      state.uWidth = p.uWidth;
-      render();
-    });
-  });
+  document.querySelectorAll("[data-preset]").forEach(btn => btn.addEventListener("click", () => {
+    const key = btn.dataset.preset, p = PRESETS[key];
+    if (!p) return;
+    document.querySelectorAll("[data-preset]").forEach(b => b.classList.toggle("active", b === btn));
+    state.animLambda = false; state.animWidth = false;
+    el.btnPlayLambda.classList.remove("playing"); el.btnPlayWidth.classList.remove("playing");
+    el.btnPlayLambda.textContent = "▶ Sweep λ₀"; el.btnPlayWidth.textContent = "▶ Sweep Width";
+    state.lambda0 = key === "purple" && state.shape === "square" ? 817.28 : p.lambda0;
+    state.uWidth = p.uWidth;
+    render();
+  }));
 
-  let lastAnimT = 0;
-  let widthDir = -1;
+  let lastAnimT = 0, widthDir = -1;
   function animLoop(ts) {
     if (!lastAnimT) lastAnimT = ts;
     const dt = Math.min(0.05, (ts - lastAnimT) / 1000);
     lastAnimT = ts;
-    let changed = false;
+    let ch = false;
     if (state.animLambda) {
-      const inWrap = state.lambda0 >= 785 || state.lambda0 <= 370;
-      const spd = inWrap ? 12.0 : 48.0;
+      const spd = (state.lambda0 >= 785 || state.lambda0 <= 370) ? 12 : 48;
       state.lambda0 = wrapMod(state.lambda0 + spd * dt);
-      changed = true;
+      ch = true;
     }
     if (state.animWidth) {
       state.uWidth += widthDir * 240 * dt;
       if (state.uWidth <= 0) { state.uWidth = 0; widthDir = 1; }
       if (state.uWidth >= 1000) { state.uWidth = 1000; widthDir = -1; }
-      changed = true;
+      ch = true;
     }
-    if (changed) render();
+    if (ch) render();
     if (state.animLambda || state.animWidth) requestAnimationFrame(animLoop);
   }
-
   el.btnPlayLambda.addEventListener("click", () => {
-    clearPresetHighlight();
-    state.animLambda = !state.animLambda;
+    clearPresets(); state.animLambda = !state.animLambda;
     el.btnPlayLambda.classList.toggle("playing", state.animLambda);
     el.btnPlayLambda.textContent = state.animLambda ? "⏸ Pause λ₀" : "▶ Sweep λ₀";
     if (state.animLambda) { lastAnimT = 0; requestAnimationFrame(animLoop); }
   });
   el.btnPlayWidth.addEventListener("click", () => {
-    clearPresetHighlight();
-    state.animWidth = !state.animWidth;
+    clearPresets(); state.animWidth = !state.animWidth;
     el.btnPlayWidth.classList.toggle("playing", state.animWidth);
     el.btnPlayWidth.textContent = state.animWidth ? "⏸ Pause Width" : "▶ Sweep Width";
     if (state.animWidth) { lastAnimT = 0; requestAnimationFrame(animLoop); }
   });
 
-  let draggingCIE = false;
+  let dragCIE = false, dragSpec = false;
   el.cieCanvas.addEventListener("mousedown", (e) => {
-    const rect = el.cieCanvas.getBoundingClientRect();
-    const px = e.clientX - rect.left;
-    const py = e.clientY - rect.top;
+    const r = el.cieCanvas.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
     for (let i = lastCCScreen.length - 1; i >= 0; i--) {
-      const item = lastCCScreen[i];
-      if (item && Math.hypot(px - item.px, py - item.py) <= 9) {
-        state.selectedPatch = item.idx;
-        render();
-        return;
-      }
+      const it = lastCCScreen[i];
+      if (it && Math.hypot(px - it.px, py - it.py) <= 9) { state.selectedPatch = it.idx; render(); return; }
     }
-    clearPresetHighlight();
-    draggingCIE = true;
+    clearPresets(); dragCIE = true;
     const [cx, cy] = pxToCIE(px, py);
-    steerFromCIE(cx, cy, e.shiftKey);
-    render();
+    steerFromCIE(cx, cy, e.shiftKey); render();
   });
-
   window.addEventListener("mousemove", (e) => {
-    if (draggingCIE) {
-      const rect = el.cieCanvas.getBoundingClientRect();
-      const [cx, cy] = pxToCIE(e.clientX - rect.left, e.clientY - rect.top);
-      steerFromCIE(cx, cy, e.shiftKey);
+    if (dragCIE) {
+      const r = el.cieCanvas.getBoundingClientRect();
+      const [cx, cy] = pxToCIE(e.clientX - r.left, e.clientY - r.top);
+      steerFromCIE(cx, cy, e.shiftKey); render();
+    } else if (dragSpec) {
+      const r = el.specCanvas.getBoundingClientRect();
+      state.lambda0 = Math.max(360, Math.min(830, specXToWl(e.clientX - r.left)));
       render();
     }
   });
-  window.addEventListener("mouseup", () => {
-    draggingCIE = false;
-    draggingSpec = false;
-  });
+  window.addEventListener("mouseup", () => { dragCIE = false; dragSpec = false; });
 
   el.cieCanvas.addEventListener("mousemove", (e) => {
-    if (draggingCIE) {
-      el.cieTooltip.style.display = "none";
-      return;
-    }
-    const rect = el.cieCanvas.getBoundingClientRect();
-    const px = e.clientX - rect.left;
-    const py = e.clientY - rect.top;
+    if (dragCIE) { el.cieTooltip.style.display = "none"; return; }
+    const r = el.cieCanvas.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
     let found = -1;
     for (let i = lastCCScreen.length - 1; i >= 0; i--) {
-      if (lastCCScreen[i] && Math.hypot(px - lastCCScreen[i].px, py - lastCCScreen[i].py) <= 9) {
-        found = i;
-        break;
-      }
+      if (lastCCScreen[i] && Math.hypot(px - lastCCScreen[i].px, py - lastCCScreen[i].py) <= 9) { found = i; break; }
     }
-    if (found !== state.hoveredPatch) {
-      state.hoveredPatch = found;
-      render();
-    }
+    if (found !== state.hoveredPatch) { state.hoveredPatch = found; render(); }
     if (found >= 0) {
       const p = lastCCScreen[found].patch;
-      el.cieTooltip.innerHTML = `<strong>#${p.id} ${p.name}</strong><br>x=${p.x.toFixed(4)}, y=${p.y.toFixed(4)}, Y=${p.Ypct.toFixed(1)}%`;
-      el.cieTooltip.style.left = Math.min(rect.width - 170, px + 12) + "px";
-      el.cieTooltip.style.top = Math.max(8, py - 34) + "px";
+      el.cieTooltip.textContent = "#" + p.id + " " + p.name + " · (" + p.x.toFixed(4) + ", " + p.y.toFixed(4) + ") Y=" + p.Ypct.toFixed(1) + "%";
+      el.cieTooltip.style.left = Math.min(r.width - 210, px + 12) + "px";
+      el.cieTooltip.style.top = Math.max(8, py - 28) + "px";
       el.cieTooltip.style.display = "block";
-    } else {
-      el.cieTooltip.style.display = "none";
-    }
+    } else el.cieTooltip.style.display = "none";
   });
   el.cieCanvas.addEventListener("mouseleave", () => {
     el.cieTooltip.style.display = "none";
-    if (state.hoveredPatch >= 0) {
-      state.hoveredPatch = -1;
-      render();
-    }
+    if (state.hoveredPatch >= 0) { state.hoveredPatch = -1; render(); }
   });
 
-  let draggingSpec = false;
   el.specCanvas.addEventListener("mousedown", (e) => {
-    clearPresetHighlight();
-    draggingSpec = true;
-    const rect = el.specCanvas.getBoundingClientRect();
-    const lam = specXToWl(e.clientX - rect.left);
-    state.lambda0 = Math.max(360, Math.min(830, lam));
-    render();
-  });
-  window.addEventListener("mousemove", (e) => {
-    if (!draggingSpec) return;
-    const rect = el.specCanvas.getBoundingClientRect();
-    const lam = specXToWl(e.clientX - rect.left);
-    state.lambda0 = Math.max(360, Math.min(830, lam));
+    clearPresets(); dragSpec = true;
+    const r = el.specCanvas.getBoundingClientRect();
+    state.lambda0 = Math.max(360, Math.min(830, specXToWl(e.clientX - r.left)));
     render();
   });
 
   el.ccPlotCanvas.addEventListener("mousemove", (e) => {
-    const rect = el.ccPlotCanvas.getBoundingClientRect();
-    const px = e.clientX - rect.left;
+    const r = el.ccPlotCanvas.getBoundingClientRect(), px = e.clientX - r.left;
     let found = -1;
-    for (const b of lastBarGeo) {
-      if (px >= b.xLeft - 2 && px <= b.xRight + 2) { found = b.idx; break; }
-    }
-    if (found !== state.hoveredPatch) {
-      state.hoveredPatch = found;
-      render();
-    }
+    for (const b of lastBarGeo) if (px >= b.xLeft - 2 && px <= b.xRight + 2) { found = b.idx; break; }
+    if (found !== state.hoveredPatch) { state.hoveredPatch = found; render(); }
     if (found >= 0) {
-      const p = CC24[found];
-      el.ccPlotTooltip.textContent = `#${p.id} ${p.name}`;
-      el.ccPlotTooltip.style.left = Math.min(rect.width - 130, px + 8) + "px";
+      el.ccPlotTooltip.textContent = "#" + CC24[found].id + " " + CC24[found].name;
+      el.ccPlotTooltip.style.left = Math.min(r.width - 130, px + 8) + "px";
       el.ccPlotTooltip.style.top = "8px";
       el.ccPlotTooltip.style.display = "block";
-    } else {
-      el.ccPlotTooltip.style.display = "none";
-    }
+    } else el.ccPlotTooltip.style.display = "none";
   });
   el.ccPlotCanvas.addEventListener("mouseleave", () => {
     el.ccPlotTooltip.style.display = "none";
-    if (state.hoveredPatch >= 0) {
-      state.hoveredPatch = -1;
-      render();
-    }
+    if (state.hoveredPatch >= 0) { state.hoveredPatch = -1; render(); }
   });
   el.ccPlotCanvas.addEventListener("click", (e) => {
-    const rect = el.ccPlotCanvas.getBoundingClientRect();
-    const px = e.clientX - rect.left;
-    for (const b of lastBarGeo) {
-      if (px >= b.xLeft - 2 && px <= b.xRight + 2) {
-        state.selectedPatch = b.idx;
-        render();
-        break;
-      }
-    }
+    const r = el.ccPlotCanvas.getBoundingClientRect(), px = e.clientX - r.left;
+    for (const b of lastBarGeo) if (px >= b.xLeft - 2 && px <= b.xRight + 2) { state.selectedPatch = b.idx; render(); break; }
   });
 
-  const ro = new ResizeObserver(() => {
-    render();
-  });
+  const ro = new ResizeObserver(() => render());
   ro.observe(el.cieContainer);
   ro.observe(el.specContainer);
   ro.observe(el.ccPlotContainer);

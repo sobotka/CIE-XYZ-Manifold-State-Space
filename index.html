@@ -6,17 +6,20 @@
 <title>Visual Sensory State-Space Manifold Explorer</title>
 <style>
   :root {
-    --bg: #f3f6fa;
+    --bg: #f1f5f9;
     --surface: #ffffff;
     --subtle: #f8fafc;
     --border: #dde4ee;
+    --divider: #e9eff6;
     --text: #0f172a;
     --sec: #475569;
     --muted: #64748b;
     --accent: #2563eb;
+    --indigo: #4f46e5;
+    --teal: #0f766e;
     --soft: #eff6ff;
     --accent-bd: #bfdbfe;
-    --shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    --shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
   }
   * { box-sizing: border-box; }
   html, body {
@@ -25,21 +28,21 @@
     background: var(--bg);
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-    font-size: 13px;
-    line-height: 1.4;
+    font-size: 12.5px;
+    line-height: 1.35;
   }
   .app {
-    max-width: 1600px;
+    max-width: 1640px;
     margin: 0 auto;
-    padding: 10px 14px 16px;
+    padding: 8px 12px 12px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
   }
   .header, .card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 10px;
     box-shadow: var(--shadow);
   }
   .header {
@@ -47,136 +50,160 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px 16px;
-    padding: 9px 14px;
+    gap: 6px 14px;
+    padding: 7px 12px;
   }
-  .header h1 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
-  .header p { margin: 1px 0 0; font-size: 11.5px; color: var(--muted); }
-  .presets { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
-  .presets span { font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-right: 2px; }
+  .header-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+  .header h1 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -0.02em; }
+  .header p { margin: 0; font-size: 11px; color: var(--muted); }
+  .presets { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .presets span { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-right: 2px; }
   .chip {
     border: 1px solid var(--border);
     background: var(--subtle);
     color: var(--sec);
-    padding: 4px 9px;
+    padding: 3px 8px;
     border-radius: 999px;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 600;
     cursor: pointer;
+    transition: background 0.12s, border-color 0.12s, color 0.12s;
   }
   .chip:hover { border-color: var(--accent); color: var(--accent); background: var(--soft); }
   .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
   .layout {
     display: grid;
-    grid-template-columns: 350px minmax(0, 1fr);
-    gap: 12px;
+    grid-template-columns: 292px minmax(0, 1fr);
+    gap: 9px;
     align-items: start;
   }
   .controls {
     position: sticky;
-    top: 10px;
-    max-height: calc(100vh - 20px);
+    top: 8px;
+    max-height: calc(100vh - 16px);
     overflow-y: auto;
-    padding: 10px 12px;
+    padding: 9px 10px;
     display: flex;
     flex-direction: column;
     gap: 8px;
   }
-  .plots {
+  .csec {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-top: 7px;
+    border-top: 1px solid var(--divider);
+  }
+  .csec.first { padding-top: 0; border-top: none; }
+  .csec-hd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .csec-t {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--sec);
+  }
+
+  .plots-grid {
     display: grid;
-    grid-template-columns: minmax(420px, 1.05fr) minmax(420px, 1fr);
-    gap: 11px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
     align-items: stretch;
   }
-  .stack { display: flex; flex-direction: column; gap: 11px; }
-  .card { padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+  .card {
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .card.expanded { grid-column: 1 / -1; }
   .card-hd {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid #edf1f7;
+    gap: 5px 8px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--divider);
   }
-  .card-title { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; }
+  .card-title { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; }
   .badge {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 19px;
-    height: 19px;
-    border-radius: 6px;
+    width: 17px;
+    height: 17px;
+    border-radius: 5px;
     background: var(--soft);
     color: var(--accent);
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 700;
     border: 1px solid var(--accent-bd);
     flex-shrink: 0;
   }
-  .sub { font-size: 11px; color: var(--muted); font-weight: 500; }
-  .mode-pill {
-    font-size: 10px;
-    font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 999px;
-    background: var(--soft);
-    color: #1d4ed8;
-    border: 1px solid var(--accent-bd);
-  }
-  .mode-pill.bt709 { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
+  .sub { font-size: 10.5px; color: var(--muted); font-weight: 500; }
+  .hd-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 
-  .cbox {
-    background: var(--subtle);
-    border: 1px solid #e5ebf3;
-    border-radius: 9px;
-    padding: 8px 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .cbox-hd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px; }
-  .cbox-t { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--sec); }
   .pill {
     font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     font-variant-numeric: tabular-nums;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 600;
-    padding: 2px 6px;
+    padding: 1.5px 6px;
     border-radius: 5px;
-    background: #fff;
+    background: var(--subtle);
     border: 1px solid var(--border);
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
   }
   .dot {
-    width: 9px;
-    height: 9px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     border: 1px solid rgba(15, 23, 42, 0.25);
     display: inline-block;
+    flex-shrink: 0;
   }
-  .seg-row { display: flex; align-items: center; gap: 7px; }
-  .seg-lbl { font-size: 11px; font-weight: 600; color: var(--muted); min-width: 68px; }
+  .wrap-tag {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 999px;
+    background: #fdf2f8;
+    color: #be185d;
+    border: 1px solid #fbcfe8;
+    display: none;
+  }
+  .wrap-tag.vis { display: inline-block; }
+
+  .seg-row { display: flex; align-items: center; gap: 6px; }
+  .seg-lbl { font-size: 10.5px; font-weight: 600; color: var(--muted); width: 58px; flex-shrink: 0; }
   .seg {
     display: inline-flex;
     background: #e9eef5;
     padding: 2px;
-    border-radius: 7px;
+    border-radius: 6px;
     border: 1px solid #dce4ef;
     flex: 1;
   }
+  .seg.compact { flex: none; }
   .seg button {
     flex: 1;
     border: none;
     background: transparent;
     color: var(--sec);
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 600;
-    padding: 4px 6px;
-    border-radius: 5px;
+    padding: 2.5px 6px;
+    border-radius: 4px;
     cursor: pointer;
     white-space: nowrap;
   }
@@ -186,119 +213,135 @@
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
   }
 
-  .swrap { display: flex; flex-direction: column; gap: 4px; }
+  .swrap { display: flex; flex-direction: column; gap: 3px; }
   input[type="range"] {
     -webkit-appearance: none;
     appearance: none;
     width: 100%;
-    height: 6px;
+    height: 5px;
     border-radius: 999px;
     background: #dbe3ee;
     outline: none;
     cursor: pointer;
+    margin: 2px 0;
   }
   input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    width: 15px;
-    height: 15px;
+    width: 13px;
+    height: 13px;
     border-radius: 50%;
     background: #fff;
     border: 2.5px solid var(--accent);
-    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.24);
     cursor: pointer;
   }
   input[type="range"]::-moz-range-thumb {
-    width: 15px;
-    height: 15px;
+    width: 13px;
+    height: 13px;
     border-radius: 50%;
     background: #fff;
     border: 2.5px solid var(--accent);
-    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.24);
     cursor: pointer;
   }
   .sbar {
-    height: 7px;
+    height: 5px;
     border-radius: 999px;
     border: 1px solid rgba(15, 23, 42, 0.12);
     background: linear-gradient(90deg,#5b0096 0%,#4b00cc 7%,#0037ff 15%,#00b7ff 24%,#00e064 34%,#88f200 42%,#ffe100 48%,#ff7b00 54%,#ff1500 63%,#c40000 84%,#9a0036 93%,#780082 97%,#5b0096 100%);
   }
-  .ticks { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .mini-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px; }
-  .mini-btns { display: flex; flex-wrap: wrap; gap: 3px; }
+  .ticks { display: flex; justify-content: space-between; font-size: 9.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .mini-row { display: flex; align-items: center; justify-content: space-between; gap: 3px; flex-wrap: wrap; }
+  .mini-btns { display: flex; flex-wrap: wrap; gap: 2.5px; flex: 1; }
   .mbtn {
     border: 1px solid var(--border);
     background: #fff;
     color: var(--sec);
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 600;
-    padding: 3px 6px;
+    padding: 2.5px 5px;
     border-radius: 5px;
     cursor: pointer;
     font-variant-numeric: tabular-nums;
+    line-height: 1.2;
   }
   .mbtn:hover { border-color: var(--accent); color: var(--accent); background: var(--soft); }
+  .mbtn.active { background: var(--soft); border-color: var(--accent-bd); color: var(--accent); }
   .mbtn.playing { background: #dc2626; border-color: #dc2626; color: #fff; }
-  .lpills { display: flex; flex-wrap: wrap; gap: 4px; }
+
+  .lpills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
   .tpill {
     border: 1px solid var(--border);
-    background: #fff;
+    background: var(--subtle);
     color: var(--muted);
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 600;
-    padding: 3px 8px;
-    border-radius: 999px;
+    padding: 3.5px 6px;
+    border-radius: 6px;
     cursor: pointer;
+    text-align: center;
   }
   .tpill.on { background: var(--soft); border-color: var(--accent-bd); color: var(--accent); }
-  .op-row { display: flex; flex-direction: column; gap: 4px; padding-top: 2px; }
-  .op-row.muted { opacity: 0.5; }
-  .wrap-tag {
-    font-size: 10px;
-    font-weight: 700;
-    padding: 1px 6px;
-    border-radius: 999px;
-    background: #fdf2f8;
-    color: #be185d;
-    border: 1px solid #fbcfe8;
-    display: none;
-  }
-  .wrap-tag.vis { display: inline-block; }
+  .op-row { display: flex; align-items: center; gap: 7px; padding-top: 2px; }
+  .op-row.muted { opacity: 0.45; }
+  .op-row span.olbl { font-size: 10px; font-weight: 600; color: var(--muted); white-space: nowrap; }
 
   .cframe {
     position: relative;
     width: 100%;
     background: #fff;
-    border: 1px solid #e6ecf4;
-    border-radius: 9px;
+    border: 1px solid #e5ebf3;
+    border-radius: 8px;
     overflow: hidden;
+    user-select: none;
   }
-  .cie-card { display: flex; flex-direction: column; }
-  .cie-frame { flex: 1; min-height: 490px; }
-  .spec-frame { height: 220px; }
-  .cc-plot-frame { height: 176px; }
+  .manifold-frame { height: clamp(320px, 41vh, 430px); }
+  .card.expanded .manifold-frame { height: clamp(420px, 56vh, 620px); }
+  .spec-frame { height: clamp(180px, 23vh, 225px); }
+  .cc-plot-frame { height: 156px; }
   canvas { display: block; width: 100%; height: 100%; }
+  #macCanvas { cursor: grab; }
+  #macCanvas.panning { cursor: grabbing; }
+  #macCanvas.steering, #cieCanvas { cursor: crosshair; }
+
   .chint {
     position: absolute;
-    bottom: 7px;
-    right: 9px;
-    background: rgba(255, 255, 255, 0.92);
+    bottom: 6px;
+    right: 7px;
+    background: rgba(255, 255, 255, 0.9);
     border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 2px 7px;
-    font-size: 10px;
+    border-radius: 5px;
+    padding: 1.5px 6px;
+    font-size: 9.5px;
     color: var(--muted);
     pointer-events: none;
+  }
+  .chud {
+    position: absolute;
+    top: 6px;
+    left: 7px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 2px 7px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 10px;
+    color: var(--sec);
+    pointer-events: none;
+    display: flex;
+    gap: 8px;
   }
   .tip {
     position: absolute;
     pointer-events: none;
-    background: rgba(15, 23, 42, 0.93);
+    background: rgba(15, 23, 42, 0.94);
     color: #f8fafc;
-    padding: 5px 8px;
-    border-radius: 6px;
-    font-size: 11px;
-    line-height: 1.35;
+    padding: 4px 7px;
+    border-radius: 5px;
+    font-size: 10.5px;
+    line-height: 1.3;
     white-space: nowrap;
     box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
     display: none;
@@ -308,72 +351,72 @@
   .legend {
     display: flex;
     flex-wrap: wrap;
-    gap: 5px 10px;
-    padding: 5px 9px;
+    gap: 4px 9px;
+    padding: 4px 8px;
     background: var(--subtle);
     border: 1px solid #e7edf5;
-    border-radius: 8px;
-    font-size: 10.5px;
+    border-radius: 6px;
+    font-size: 10px;
     color: var(--sec);
   }
   .litem { display: inline-flex; align-items: center; gap: 4px; }
-  .lline { width: 13px; height: 3px; border-radius: 2px; display: inline-block; }
-  .ldash { width: 13px; height: 0; border-top: 2px dashed; display: inline-block; }
-  .ldot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; border: 1.5px solid #0f172a; }
+  .lline { width: 12px; height: 2.5px; border-radius: 2px; display: inline-block; }
+  .ldash { width: 12px; height: 0; border-top: 2px dashed; display: inline-block; }
+  .ldot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; border: 1.5px solid #0f172a; }
 
-  .tel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-  .mbox { background: var(--subtle); border: 1px solid #e6ecf4; border-radius: 7px; padding: 5px 8px; }
-  .mlbl { font-size: 9.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; }
-  .mval { font-family: ui-monospace, monospace; font-variant-numeric: tabular-nums; font-size: 11.5px; font-weight: 700; margin-top: 1px; }
+  .tel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+  .mbox { background: var(--subtle); border: 1px solid #e6ecf4; border-radius: 6px; padding: 4px 7px; }
+  .mlbl { font-size: 9px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+  .mval { font-family: ui-monospace, monospace; font-variant-numeric: tabular-nums; font-size: 10.5px; font-weight: 700; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   .cc24-layout {
     display: grid;
-    grid-template-columns: minmax(210px, 0.96fr) minmax(220px, 1.08fr);
-    gap: 10px;
+    grid-template-columns: minmax(195px, 0.92fr) minmax(215px, 1.12fr);
+    gap: 8px;
     align-items: start;
   }
   .cc24-grid {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
-    gap: 5px;
-    padding: 7px;
+    gap: 4px;
+    padding: 5px;
     background: #eef2f7;
     border: 1px solid #d7e0eb;
-    border-radius: 9px;
+    border-radius: 8px;
   }
   .swatch {
     position: relative;
-    aspect-ratio: 1 / 0.94;
+    aspect-ratio: 1 / 0.92;
     border-radius: 4px;
     border: 1px solid rgba(15, 23, 42, 0.24);
     cursor: pointer;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 2px 3px;
+    padding: 2px;
     overflow: hidden;
   }
-  .swatch:hover { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(15, 23, 42, 0.18); z-index: 2; }
-  .swatch.selected { outline: 2.5px solid var(--accent); outline-offset: 1px; z-index: 3; }
+  .swatch:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18); z-index: 2; }
+  .swatch.selected { outline: 2px solid var(--accent); outline-offset: 1px; z-index: 3; }
   .snum {
-    font-size: 8.5px;
+    font-size: 8px;
     font-weight: 700;
     line-height: 1;
-    padding: 1px 2.5px;
-    border-radius: 3px;
+    padding: 1px 2px;
+    border-radius: 2.5px;
     align-self: flex-start;
-    background: rgba(255, 255, 255, 0.78);
+    background: rgba(255, 255, 255, 0.8);
   }
   .soog {
     position: absolute;
     top: 2px;
     right: 2px;
-    font-size: 8px;
+    font-size: 7.5px;
     font-weight: 800;
-    width: 11px;
-    height: 11px;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
-    background: rgba(15, 23, 42, 0.78);
+    background: rgba(15, 23, 42, 0.8);
     color: #fbbf24;
     display: none;
     align-items: center;
@@ -384,9 +427,9 @@
     font-size: 7.5px;
     font-weight: 600;
     line-height: 1.05;
-    padding: 1px;
-    border-radius: 2.5px;
-    background: rgba(255, 255, 255, 0.8);
+    padding: 0.5px 1px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.82);
     text-align: center;
     white-space: nowrap;
     overflow: hidden;
@@ -395,21 +438,29 @@
   .insp {
     background: var(--subtle);
     border: 1px solid #e6ecf4;
-    border-radius: 8px;
-    padding: 7px 9px;
+    border-radius: 7px;
+    padding: 6px 8px;
     display: flex;
     flex-direction: column;
-    gap: 5px;
-    margin-top: 7px;
+    gap: 4px;
+    margin-top: 6px;
   }
   .insp-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-  .insp-name { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 12px; }
-  .insp-sw { width: 16px; height: 16px; border-radius: 4px; border: 1px solid rgba(15, 23, 42, 0.25); }
-  .insp-m { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; font-family: ui-monospace, monospace; font-size: 10.5px; color: var(--sec); }
-  .insp-m div strong { display: block; font-family: sans-serif; font-size: 9.5px; color: var(--muted); font-weight: 600; }
+  .insp-name { display: flex; align-items: center; gap: 5px; font-weight: 700; font-size: 11px; }
+  .insp-sw { width: 14px; height: 14px; border-radius: 3px; border: 1px solid rgba(15, 23, 42, 0.25); flex-shrink: 0; }
+  .insp-m {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3px 8px;
+    font-family: ui-monospace, monospace;
+    font-size: 10px;
+    color: var(--sec);
+  }
+  .insp-m div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .insp-m div strong { font-family: sans-serif; font-size: 9.5px; color: var(--muted); font-weight: 600; margin-right: 4px; }
 
-  .twrap { max-height: 278px; overflow: auto; border: 1px solid var(--border); border-radius: 9px; }
-  table.cct { width: 100%; border-collapse: collapse; font-size: 11px; font-variant-numeric: tabular-nums; }
+  .twrap { max-height: 245px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; }
+  table.cct { width: 100%; border-collapse: collapse; font-size: 10.5px; font-variant-numeric: tabular-nums; }
   table.cct th {
     position: sticky;
     top: 0;
@@ -417,21 +468,22 @@
     color: var(--sec);
     font-weight: 700;
     text-align: left;
-    padding: 5px 7px;
+    padding: 4px 6px;
     border-bottom: 1px solid var(--border);
+    z-index: 1;
   }
-  table.cct td { padding: 4px 7px; border-bottom: 1px solid #eef2f7; font-family: ui-monospace, monospace; }
+  table.cct td { padding: 3.5px 6px; border-bottom: 1px solid #eef2f7; font-family: ui-monospace, monospace; }
   table.cct td.nc { font-family: inherit; font-weight: 600; }
   table.cct tr { cursor: pointer; }
   table.cct tr:hover { background: #f8fafc; }
   table.cct tr.srow { background: var(--soft); }
 
-  @media (max-width: 1240px) {
-    .layout { grid-template-columns: 325px minmax(0, 1fr); }
-    .plots { grid-template-columns: 1fr; }
-    .cie-frame { min-height: 440px; }
+  @media (max-width: 1180px) {
+    .layout { grid-template-columns: 274px minmax(0, 1fr); }
+    .plots-grid { grid-template-columns: 1fr; }
+    .manifold-frame { height: 370px; }
   }
-  @media (max-width: 860px) {
+  @media (max-width: 820px) {
     .layout { grid-template-columns: 1fr; }
     .controls { position: static; max-height: none; }
     .cc24-layout { grid-template-columns: 1fr; }
@@ -442,111 +494,103 @@
 <body>
 <div class="app">
   <header class="header">
-    <div>
+    <div class="header-title">
       <h1>Visual Sensory State-Space Manifold Explorer</h1>
-      <p>CIE 1931 xy projective geometry · Wraparound bandpass filtration (360–830 nm at 5 nm) · Emulated BT.709 spectra &amp; CC24</p>
+      <p>CIE 1931 xy · MacAdam 1938 Interstitial (d/y) · Bandpass Filtration (360–830 nm)</p>
     </div>
     <div class="presets">
       <span>Presets:</span>
       <button class="chip" data-preset="unfiltered">Full Spectrum</button>
-      <button class="chip active" data-preset="green">Emerald 520 nm</button>
-      <button class="chip" data-preset="amber">Amber 590 nm</button>
-      <button class="chip" data-preset="cyan">Cyan 485 nm</button>
+      <button class="chip active" data-preset="green">Emerald 520</button>
+      <button class="chip" data-preset="amber">Amber 590</button>
+      <button class="chip" data-preset="cyan">Cyan 485</button>
       <button class="chip" data-preset="purple">Purple Wrap</button>
     </div>
   </header>
 
   <div class="layout">
     <aside class="controls card" aria-label="Interactive Controls">
-      <div class="card-hd">
-        <div class="card-title"><span class="badge">1</span><span>Filter &amp; Space Controls</span></div>
-        <span class="mode-pill" id="spacePill">Spectral Locus</span>
-      </div>
-
-      <div class="cbox">
-        <div class="cbox-hd">
-          <span class="cbox-t">Working Space &amp; Profile</span>
-          <span class="pill" id="shapeBadge">Gaussian</span>
-        </div>
-        <div class="seg-row">
-          <span class="seg-lbl">Wrap Space</span>
-          <div class="seg">
-            <button id="btnSpaceLocus" class="active" data-space="locus">Spectral Locus</button>
-            <button id="btnSpaceBT709" data-space="bt709">BT.709 / sRGB</button>
+      <div class="csec first">
+        <div class="csec-hd">
+          <span class="csec-t">Space &amp; Filter</span>
+          <div style="display:flex;gap:3px;">
+            <button class="mbtn" id="btnPlayLambda" title="Animate Central Wavelength">▶ λ₀</button>
+            <button class="mbtn" id="btnPlayWidth" title="Animate Filter Width">▶ Width</button>
           </div>
         </div>
         <div class="seg-row">
-          <span class="seg-lbl">Filter Shape</span>
+          <span class="seg-lbl">Space</span>
+          <div class="seg">
+            <button id="btnSpaceLocus" class="active" data-space="locus">Locus</button>
+            <button id="btnSpaceBT709" data-space="bt709">BT.709</button>
+          </div>
+        </div>
+        <div class="seg-row">
+          <span class="seg-lbl">Profile</span>
           <div class="seg">
             <button id="btnGauss" class="active" data-shape="gauss">Gaussian</button>
-            <button id="btnSquare" data-shape="square">Square Pulse</button>
+            <button id="btnSquare" data-shape="square">Square</button>
           </div>
         </div>
         <div class="seg-row">
-          <span class="seg-lbl">Illuminant</span>
+          <span class="seg-lbl">Light</span>
           <div class="seg">
             <button id="btnD65" class="active" data-illum="d65">CIE D65</button>
-            <button id="btnEqualE" data-illum="equalE">Equal-Energy E</button>
-          </div>
-        </div>
-        <div class="mini-row">
-          <span class="seg-lbl" style="min-width:auto;">Animate:</span>
-          <div class="mini-btns">
-            <button class="mbtn" id="btnPlayLambda">▶ Sweep λ₀</button>
-            <button class="mbtn" id="btnPlayWidth">▶ Sweep Width</button>
+            <button id="btnEqualE" data-illum="equalE">Equal-E</button>
           </div>
         </div>
       </div>
 
-      <div class="cbox">
-        <div class="cbox-hd">
-          <span class="cbox-t">Central Wavelength (λ₀)</span>
+      <div class="csec">
+        <div class="csec-hd">
+          <span class="csec-t">Wavelength (λ₀)</span>
           <div style="display:flex;align-items:center;gap:4px;">
-            <span class="wrap-tag" id="wrapTag">↻ Wrap Purple</span>
+            <span class="wrap-tag" id="wrapTag">↻ Wrap</span>
             <span class="pill"><span class="dot" id="lambdaSwatch"></span><span id="lambdaReadout">520.0 nm</span></span>
           </div>
         </div>
         <div class="swrap">
           <input type="range" id="sliderLambda" min="360" max="835" step="0.02" value="520" />
           <div class="sbar"></div>
-          <div class="ticks"><span>360</span><span>480</span><span>600</span><span>720</span><span>835 (↻360)</span></div>
+          <div class="ticks"><span>360</span><span>480</span><span>600</span><span>720</span><span>835↻</span></div>
         </div>
         <div class="mini-row">
           <div class="mini-btns">
             <button class="mbtn" data-dl="-5">−5</button>
-            <button class="mbtn" data-dl="-0.5">−0.5</button>
+            <button class="mbtn" data-dl="-0.5">−.5</button>
             <button class="mbtn" data-dl="-0.05">−.05</button>
             <button class="mbtn" data-dl="0.05">+.05</button>
-            <button class="mbtn" data-dl="0.5">+0.5</button>
+            <button class="mbtn" data-dl="0.5">+.5</button>
             <button class="mbtn" data-dl="5">+5</button>
           </div>
-          <button class="mbtn" id="btnJumpPurple">Purple Wrap</button>
+          <button class="mbtn" id="btnJumpPurple">Purple</button>
         </div>
       </div>
 
-      <div class="cbox">
-        <div class="cbox-hd">
-          <span class="cbox-t">Filter Width &amp; Density</span>
+      <div class="csec">
+        <div class="csec-hd">
+          <span class="csec-t">Width &amp; Density</span>
           <div style="display:flex;align-items:center;gap:4px;">
             <span class="pill" id="widthReadout">FWHM 48.0 nm</span>
             <span class="pill" id="densityReadout">89.2%</span>
           </div>
         </div>
         <div class="swrap">
-          <input type="range" id="sliderWidth" min="0" max="1000" step="1" value="440" />
-          <div class="ticks"><span>Min (3 nm)</span><span>Narrow</span><span>Med</span><span>Broad</span><span>Max (Full)</span></div>
+          <input type="range" id="sliderWidth" min="0" max="2000" step="1" value="440" />
+          <div class="ticks"><span>3 nm</span><span>Med</span><span>Max</span><span>Notch</span><span>Comp</span></div>
         </div>
         <div class="mini-btns" style="justify-content:space-between;">
           <button class="mbtn" data-u="0">3 nm</button>
           <button class="mbtn" data-u="300">20 nm</button>
-          <button class="mbtn" data-u="480">65 nm</button>
           <button class="mbtn" data-u="660">180 nm</button>
           <button class="mbtn" data-u="1000">Max</button>
+          <button class="mbtn" data-u="1450">Notch</button>
+          <button class="mbtn" data-u="2000">Comp</button>
         </div>
       </div>
 
-      <div class="cbox">
-        <div class="cbox-hd"><span class="cbox-t">Manifold Layers &amp; CC24 Flights</span></div>
+      <div class="csec">
+        <div class="csec-hd"><span class="csec-t">Manifold Layers</span></div>
         <div class="lpills">
           <button class="tpill on" id="togMesh">Manifold Mesh</button>
           <button class="tpill on" id="togIsoLoop">Iso-Width Loop</button>
@@ -554,119 +598,155 @@
           <button class="tpill on" id="togSRGB">BT.709 Hull</button>
         </div>
         <div class="op-row" id="flightOpacityRow">
-          <div class="cbox-hd">
-            <span class="seg-lbl" style="min-width:auto;">CC24 Flights Opacity</span>
-            <span class="pill" id="flightOpacityReadout">35%</span>
-          </div>
+          <span class="olbl">Flights α</span>
           <input type="range" id="sliderFlightOpacity" min="0" max="100" step="1" value="35" />
-          <div class="ticks"><span>0% (Hidden)</span><span>50%</span><span>100% (Solid)</span></div>
+          <span class="pill" id="flightOpacityReadout">35%</span>
         </div>
       </div>
     </aside>
 
-    <main class="plots">
-      <section class="card cie-card">
+    <main class="plots-grid">
+      <section class="card" id="cardCIE">
         <div class="card-hd">
-          <div class="card-title"><span class="badge">2</span><span>CIE 1931 xy State-Space Manifold</span></div>
-          <span class="sub" id="cieSub">Locus wrapping · CC24 spectral trajectories</span>
+          <div class="card-title"><span class="badge">1</span><span>CIE 1931 xy Manifold</span></div>
+          <div class="hd-tools">
+            <span class="sub" id="cieSub">Locus wrap</span>
+            <button class="mbtn" id="btnExpandCIE" title="Expand / Restore">⤢</button>
+          </div>
         </div>
-        <div class="cframe cie-frame" id="cieContainer">
+        <div class="cframe manifold-frame" id="cieContainer">
           <canvas id="cieCanvas"></canvas>
           <div class="tip" id="cieTooltip"></div>
-          <div class="chint">Drag to steer (λ₀, width) · Shift+drag locks width · Click patch to inspect</div>
+          <div class="chint">Drag steer · Shift+drag lock width · Click patch</div>
         </div>
         <div class="legend">
-          <span class="litem"><span class="lline" style="background:#0f172a;"></span>Filter Curve (Max→Min)</span>
-          <span class="litem"><span class="ldash" style="border-color:#4f46e5;"></span>Iso-Width Loop</span>
-          <span class="litem"><span class="ldot" style="background:#2563eb;"></span>Filter Coord</span>
-          <span class="litem"><span class="ldot" style="background:#16a34a;"></span>CC24 Live</span>
-          <span class="litem"><span class="ldash" style="border-color:#0f766e;"></span>BT.709 Hull</span>
+          <span class="litem"><span class="lline" style="background:#0f172a;"></span>Filter Path</span>
+          <span class="litem"><span class="ldash" style="border-color:#4f46e5;"></span>Iso-Width</span>
+          <span class="litem"><span class="ldot" style="background:#2563eb;"></span>Filter</span>
+          <span class="litem"><span class="ldot" style="background:#16a34a;"></span>CC24</span>
+          <span class="litem"><span class="ldash" style="border-color:#0f766e;"></span>BT.709</span>
         </div>
       </section>
 
-      <div class="stack">
-        <section class="card">
-          <div class="card-hd">
-            <div class="card-title"><span class="badge">3</span><span>Spectral Calculation &amp; Emulated Primaries</span></div>
-            <span class="sub" id="specSub">I(λ)·F(λ)·[x̄, ȳ, z̄] (360–830 nm, 5 nm)</span>
+      <section class="card" id="cardMac">
+        <div class="card-hd">
+          <div class="card-title"><span class="badge">2</span><span>MacAdam 1938 Interstitial</span></div>
+          <div class="hd-tools">
+            <div class="seg compact" title="Frame of Reference (stimuli_frame_of_reference)">
+              <button id="btnMacRefIllum" class="active" data-macref="illum">Ref: Illum</button>
+              <button id="btnMacRefFilter" data-macref="filter">Ref: Filter</button>
+            </div>
+            <div style="display:flex;gap:2.5px;">
+              <button class="mbtn" data-fit="cc24" title="Fit Live CC24 Swatches">CC24</button>
+              <button class="mbtn active" data-fit="bt709" title="Fit BT.709 Triangle & Origin">709</button>
+              <button class="mbtn" data-fit="locus" title="Fit Entire Spectral Locus">Locus</button>
+              <button class="mbtn" id="btnMacZoomOut" title="Zoom Out">−</button>
+              <button class="mbtn" id="btnMacZoomIn" title="Zoom In">+</button>
+              <button class="mbtn" id="btnExpandMac" title="Expand / Restore">⤢</button>
+            </div>
           </div>
-          <div class="cframe spec-frame" id="specContainer">
-            <canvas id="specCanvas"></canvas>
-            <div class="tip" id="specTooltip"></div>
-            <div class="chint">Drag horizontally to scrub λ₀</div>
-          </div>
-          <div class="legend">
-            <span class="litem"><span class="lline" style="background:#4f46e5;"></span>Filter F(λ)</span>
-            <span class="litem"><span class="lline" style="background:#dc2626;"></span>I·x̄ / P_R</span>
-            <span class="litem"><span class="lline" style="background:#16a34a;"></span>I·ȳ / P_G</span>
-            <span class="litem"><span class="lline" style="background:#2563eb;"></span>I·z̄ / P_B</span>
-            <span class="litem"><span class="ldash" style="border-color:#9333ea;"></span>Patch Spectrum</span>
-            <span class="litem"><span class="lline" style="background:#d97706;"></span>Patch Filtered</span>
-          </div>
-          <div class="tel">
-            <div class="mbox"><div class="mlbl">Filter (x, y)</div><div class="mval" id="telFilterXY">0.0000, 0.0000</div></div>
-            <div class="mbox"><div class="mlbl">Integrated XYZ</div><div class="mval" id="telFilterXYZ">0.0, 0.0, 0.0</div></div>
-            <div class="mbox"><div class="mlbl">Transmittance τ</div><div class="mval" id="telTrans">100.0%</div></div>
-            <div class="mbox"><div class="mlbl">White Point</div><div class="mval" id="telWhiteXY">0.3127, 0.3290</div></div>
-          </div>
-        </section>
+        </div>
+        <div class="cframe manifold-frame" id="macContainer">
+          <canvas id="macCanvas"></canvas>
+          <div class="chud" id="macHud">M=(0.00, 0.00) · m=d/y=0.000</div>
+          <div class="tip" id="macTooltip"></div>
+          <div class="chint">Scroll zoom · Drag pan · Dbl-click reset · Shift+drag steer</div>
+        </div>
+        <div class="legend">
+          <span class="litem"><span class="ldash" style="border-color:#4f46e5;"></span>Constant Moment m = d(xy, ref) / y</span>
+          <span class="litem"><span class="ldash" style="border-color:#0f766e;"></span>Complementary Axis (L₁/L₂ = m₂/m₁)</span>
+          <span class="litem"><span class="ldot" style="background:#fff;"></span>Ref Origin (0,0)</span>
+        </div>
+      </section>
 
-        <section class="card">
-          <div class="card-hd">
-            <div class="card-title"><span class="badge">4</span><span>CC24 Values from Spectral Integration</span></div>
-            <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;">
-              <div class="seg" style="flex:none;">
-                <button id="btnExpAuto" class="active" data-exp="auto">Auto-Expose</button>
-                <button id="btnExpPhys" data-exp="phys">Physical Atten.</button>
+      <section class="card">
+        <div class="card-hd">
+          <div class="card-title"><span class="badge">3</span><span>Spectral Calculation &amp; Primaries</span></div>
+          <span class="sub" id="specSub">I(λ)·F(λ)·[x̄, ȳ, z̄] (360–830 nm)</span>
+        </div>
+        <div class="cframe spec-frame" id="specContainer">
+          <canvas id="specCanvas"></canvas>
+          <div class="tip" id="specTooltip"></div>
+          <div class="chint">Drag horizontally to scrub λ₀</div>
+        </div>
+        <div class="legend">
+          <span class="litem"><span class="lline" style="background:#4f46e5;"></span>Filter F(λ)</span>
+          <span class="litem"><span class="lline" style="background:#dc2626;"></span>x̄ / P_R</span>
+          <span class="litem"><span class="lline" style="background:#16a34a;"></span>ȳ / P_G</span>
+          <span class="litem"><span class="lline" style="background:#2563eb;"></span>z̄ / P_B</span>
+          <span class="litem"><span class="ldash" style="border-color:#9333ea;"></span>Patch R(λ)</span>
+          <span class="litem"><span class="lline" style="background:#d97706;"></span>Filtered</span>
+        </div>
+        <div class="tel">
+          <div class="mbox"><div class="mlbl">Filter (x, y)</div><div class="mval" id="telFilterXY">0.0000, 0.0000</div></div>
+          <div class="mbox"><div class="mlbl">XYZ (%)</div><div class="mval" id="telFilterXYZ">0.0, 0.0, 0.0</div></div>
+          <div class="mbox"><div class="mlbl">Transmittance τ</div><div class="mval" id="telTrans">100.0%</div></div>
+          <div class="mbox"><div class="mlbl">White Point</div><div class="mval" id="telWhiteXY">0.3127, 0.3290</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-hd">
+          <div class="card-title"><span class="badge">4</span><span>CC24 Swatches &amp; MacAdam Moments</span></div>
+          <div class="hd-tools">
+            <div class="seg compact">
+              <button id="btnExpAuto" class="active" data-exp="auto">Auto</button>
+              <button id="btnExpPhys" data-exp="phys">Physical</button>
+            </div>
+            <div class="seg compact">
+              <button id="btnMetricMoment" class="active" data-metric="moment">m (d/y)</button>
+              <button id="btnMetricDelta" data-metric="delta">Δxy</button>
+            </div>
+            <div class="seg compact">
+              <button id="btnViewChart" class="active" data-view="chart">Chart</button>
+              <button id="btnViewTable" data-view="table">Table</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="ccChartView">
+          <div class="cc24-layout">
+            <div>
+              <div class="cc24-grid" id="cc24Grid"></div>
+              <div style="display:flex;justify-content:space-between;margin-top:4px;font-size:10px;color:var(--muted);">
+                <span>Click patch to inspect</span>
+                <span><strong style="color:#d97706;">!</strong> = Out of sRGB</span>
               </div>
-              <div class="seg" style="flex:none;">
-                <button id="btnViewChart" class="active" data-view="chart">Chart + Plot</button>
-                <button id="btnViewTable" data-view="table">Data Table</button>
+            </div>
+            <div>
+              <div class="cframe cc-plot-frame" id="ccPlotContainer">
+                <canvas id="ccPlotCanvas"></canvas>
+                <div class="tip" id="ccPlotTooltip"></div>
+              </div>
+              <div class="insp">
+                <div class="insp-top">
+                  <div class="insp-name"><span class="insp-sw" id="inspSwatch"></span><span id="inspTitle">#9 Moderate Red</span></div>
+                  <span class="pill" id="inspGamut">In sRGB</span>
+                </div>
+                <div class="insp-m">
+                  <div><strong>xy</strong><span id="inspXY">0.0000, 0.0000</span></div>
+                  <div><strong>m (d/y)</strong><span id="inspMoment">0.000</span></div>
+                  <div><strong>Y / Δxy</strong><span id="inspYDelta">0.0% / 0.000</span></div>
+                  <div><strong>Comp</strong><span id="inspComp">—</span></div>
+                  <div><strong>sRGB</strong><span id="inspRGB">0, 0, 0</span></div>
+                  <div><strong>L / L'</strong><span id="inspLumRatio">—</span></div>
+                </div>
               </div>
             </div>
           </div>
+        </div>
 
-          <div id="ccChartView">
-            <div class="cc24-layout">
-              <div>
-                <div class="cc24-grid" id="cc24Grid"></div>
-                <div style="display:flex;justify-content:space-between;margin-top:5px;font-size:10.5px;color:var(--muted);">
-                  <span>Click patch to inspect</span>
-                  <span><strong style="color:#d97706;">!</strong> = Out of sRGB</span>
-                </div>
-              </div>
-              <div>
-                <div class="cframe cc-plot-frame" id="ccPlotContainer">
-                  <canvas id="ccPlotCanvas"></canvas>
-                  <div class="tip" id="ccPlotTooltip"></div>
-                </div>
-                <div class="insp">
-                  <div class="insp-top">
-                    <div class="insp-name"><span class="insp-sw" id="inspSwatch"></span><span id="inspTitle">#9 Moderate Red</span></div>
-                    <span class="pill" id="inspGamut">In sRGB</span>
-                  </div>
-                  <div class="insp-m">
-                    <div><strong>Filtered (x, y)</strong><span id="inspXY">0.0000, 0.0000</span></div>
-                    <div><strong>Y (%) / Δxy</strong><span id="inspYDelta">0.0% / 0.000</span></div>
-                    <div><strong>sRGB (8-bit)</strong><span id="inspRGB">0, 0, 0</span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
+        <div id="ccTableView" style="display:none;">
+          <div class="twrap">
+            <table class="cct">
+              <thead>
+                <tr><th>#</th><th>Patch</th><th>Sw</th><th>x</th><th>y</th><th>Y%</th><th>m (d/y)</th><th>Δxy</th><th>sRGB</th><th>Gamut</th></tr>
+              </thead>
+              <tbody id="ccTableBody"></tbody>
+            </table>
           </div>
-
-          <div id="ccTableView" style="display:none;">
-            <div class="twrap">
-              <table class="cct">
-                <thead>
-                  <tr><th>#</th><th>Patch</th><th>Swatch</th><th>x</th><th>y</th><th>Y (%)</th><th>Δxy</th><th>sRGB</th><th>Gamut</th></tr>
-                </thead>
-                <tbody id="ccTableBody"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </main>
   </div>
 </div>
@@ -677,7 +757,7 @@
 
   const parseVec = (s) => s.trim().split(/\s+/).map(Number);
 
-  // CIE 1931 2-deg Observer (ciexyz31_1.csv resampled at 5 nm increments: 360..830 nm, 95 pts)
+  // CIE 1931 2-deg Observer (360..830 nm at 5 nm increments, 95 pts)
   const WL = [];
   for (let w = 360; w <= 830; w += 5) WL.push(w);
   const N = WL.length;
@@ -781,7 +861,7 @@
     }
     const es = (d0, d1) => {
       if (d0 === 0) return 0;
-      let t = 1.5 * d0 - 0.5 * d1;
+      const t = 1.5 * d0 - 0.5 * d1;
       if (t * d0 <= 0) return 0;
       return Math.abs(t) > 3 * Math.abs(d0) ? 3 * d0 : t;
     };
@@ -823,7 +903,6 @@
     return { wl: w, x: XBAR[i] / s, y: YBAR[i] / s };
   });
 
-  // Synthesize exact non-negative emulated BT.709 / sRGB primary spectra PR, PG, PB
   function buildBT709PrimarySpectra() {
     let kD65 = 0;
     for (let i = 0; i < N; i++) kD65 += D65[i] * YBAR[i];
@@ -856,15 +935,12 @@
       }
     }
     const PR = new Float64Array(N), PG = new Float64Array(N), PB = new Float64Array(N);
-    let maxWhiteSpec = 0;
     for (let i = 0; i < N; i++) {
       PR[i] = Math.max(0, A[0][0] * basis[0][i] + A[1][0] * basis[1][i] + A[2][0] * basis[2][i]);
       PG[i] = Math.max(0, A[0][1] * basis[0][i] + A[1][1] * basis[1][i] + A[2][1] * basis[2][i]);
       PB[i] = Math.max(0, A[0][2] * basis[0][i] + A[1][2] * basis[1][i] + A[2][2] * basis[2][i]);
-      const ws = PR[i] + PG[i] + PB[i];
-      if (ws > maxWhiteSpec) maxWhiteSpec = ws;
     }
-    return { PR, PG, PB, kD65, maxWhiteSpec };
+    return { PR, PG, PB, kD65 };
   }
   const BT709_SPEC = buildBT709PrimarySpectra();
 
@@ -872,6 +948,8 @@
     wrapSpace: "locus",
     shape: "gauss",
     illum: "d65",
+    macRef: "illum",
+    ccMetric: "moment",
     lambda0: 520.0,
     uWidth: 440,
     ccFlightOpacity: 0.35,
@@ -879,9 +957,19 @@
     hoveredPatch: -1,
     exposure: "auto",
     ccView: "chart",
+    expandedPanel: null,
     layers: { mesh: true, isoLoop: true, cc24Paths: true, srgb: true },
     animLambda: false,
     animWidth: false
+  };
+
+  const macView = {
+    cx: -0.8,
+    cy: -2.0,
+    pxPerUnit: 55,
+    initialized: false,
+    lastFit: "bt709",
+    cursor: null
   };
 
   const cache = {
@@ -889,6 +977,7 @@
     meshCurves: [],
     isoMeshLoops: [],
     invGrid: null,
+    invGridComp: null,
     unfilteredCC24: [],
     cc24BT709RGB: [],
     whitePoint: { x: 0.3127, y: 0.3290, X: 0, Y: 0, Z: 0 },
@@ -910,8 +999,6 @@
     wrapTag: $("wrapTag"),
     widthReadout: $("widthReadout"),
     densityReadout: $("densityReadout"),
-    shapeBadge: $("shapeBadge"),
-    spacePill: $("spacePill"),
     cieSub: $("cieSub"),
     specSub: $("specSub"),
     btnSpaceLocus: $("btnSpaceLocus"),
@@ -920,6 +1007,14 @@
     btnSquare: $("btnSquare"),
     btnD65: $("btnD65"),
     btnEqualE: $("btnEqualE"),
+    btnMacRefIllum: $("btnMacRefIllum"),
+    btnMacRefFilter: $("btnMacRefFilter"),
+    btnMacZoomIn: $("btnMacZoomIn"),
+    btnMacZoomOut: $("btnMacZoomOut"),
+    btnExpandCIE: $("btnExpandCIE"),
+    btnExpandMac: $("btnExpandMac"),
+    cardCIE: $("cardCIE"),
+    cardMac: $("cardMac"),
     btnPlayLambda: $("btnPlayLambda"),
     btnPlayWidth: $("btnPlayWidth"),
     btnJumpPurple: $("btnJumpPurple"),
@@ -930,6 +1025,10 @@
     cieCanvas: $("cieCanvas"),
     cieContainer: $("cieContainer"),
     cieTooltip: $("cieTooltip"),
+    macCanvas: $("macCanvas"),
+    macContainer: $("macContainer"),
+    macTooltip: $("macTooltip"),
+    macHud: $("macHud"),
     specCanvas: $("specCanvas"),
     specContainer: $("specContainer"),
     specTooltip: $("specTooltip"),
@@ -946,14 +1045,19 @@
     ccTableView: $("ccTableView"),
     btnExpAuto: $("btnExpAuto"),
     btnExpPhys: $("btnExpPhys"),
+    btnMetricMoment: $("btnMetricMoment"),
+    btnMetricDelta: $("btnMetricDelta"),
     btnViewChart: $("btnViewChart"),
     btnViewTable: $("btnViewTable"),
     inspSwatch: $("inspSwatch"),
     inspTitle: $("inspTitle"),
     inspGamut: $("inspGamut"),
     inspXY: $("inspXY"),
+    inspMoment: $("inspMoment"),
     inspYDelta: $("inspYDelta"),
-    inspRGB: $("inspRGB")
+    inspComp: $("inspComp"),
+    inspRGB: $("inspRGB"),
+    inspLumRatio: $("inspLumRatio")
   };
 
   const getIllum = () => (state.illum === "d65" ? D65 : EQUAL_E);
@@ -963,17 +1067,66 @@
     return d > PERIOD * 0.5 ? PERIOD - d : d;
   };
   const sliderToWidth = (u, sh) => {
-    if (u >= 0.999) return sh === "gauss" ? Infinity : PERIOD;
-    return sh === "gauss" ? 3.0 * Math.exp(6.3 * u) : 3.0 + (PERIOD - 3.0) * Math.pow(u, 2.1);
+    if (u >= 0.999 && u <= 1.001) return sh === "gauss" ? Infinity : PERIOD;
+    if (u > 1.001) {
+      const t = Math.min(1.0, u - 1.0);
+      if (sh === "square") return (PERIOD - 3.0) * Math.pow(t, 2.1);
+      return sliderToWidth(1.0 - t, "gauss");
+    }
+    if (sh === "gauss") {
+      const wBase = 3.0 * Math.exp(6.3 * u);
+      return u > 0.92 ? wBase / Math.max(1e-4, 1.0 - Math.pow((u - 0.92) / 0.08, 2)) : wBase;
+    }
+    return 3.0 + (PERIOD - 3.0) * Math.pow(u, 2.1);
   };
 
   function evalFilter(lam0, u, sh, out) {
     const f = out || new Float64Array(N);
-    if (u >= 0.999) { f.fill(1.0); return f; }
+    if (u >= 0.999 && u <= 1.001) { f.fill(1.0); return f; }
+    if (u > 1.001) {
+      if (sh === "gauss") {
+        const sigOpp = sliderToWidth(u, "gauss") / 2.354820045;
+        if (!isFinite(sigOpp)) { f.fill(1.0); return f; }
+        const kappa = Math.pow(PERIOD / (2.0 * Math.PI * sigOpp), 2);
+        const w2p = (2.0 * Math.PI) / PERIOD;
+        for (let i = 0; i < N; i++) {
+          const d = wrapDist(WL[i], lam0);
+          f[i] = Math.exp(-kappa * (1.0 + Math.cos(w2p * d)));
+        }
+        return f;
+      }
+      const hw = 0.5 * sliderToWidth(u, "square");
+      for (let i = 0; i < N; i++) {
+        const d = wrapDist(WL[i], lam0);
+        let ov = Math.max(0, Math.min(hw, d + 2.5) - Math.max(-hw, d - 2.5)) / 5.0;
+        const d2 = PERIOD - d;
+        ov += Math.max(0, Math.min(hw, d2 + 2.5) - Math.max(-hw, d2 - 2.5)) / 5.0;
+        f[i] = Math.max(0.0, 1.0 - (ov > 1 ? 1 : ov));
+      }
+      return f;
+    }
     if (sh === "gauss") {
       const sig = sliderToWidth(u, "gauss") / 2.354820045;
-      const k = 0.5 / (sig * sig);
-      for (let i = 0; i < N; i++) { const d = wrapDist(WL[i], lam0); f[i] = Math.exp(-d * d * k); }
+      if (sig <= 0.4 * PERIOD) {
+        const k = 0.5 / (sig * sig);
+        const inv0 = 1.0 / (1.0 + 2.0 * Math.exp(-PERIOD * PERIOD * k) + 2.0 * Math.exp(-4.0 * PERIOD * PERIOD * k));
+        for (let i = 0; i < N; i++) {
+          const d = wrapDist(WL[i], lam0);
+          const v = Math.exp(-d * d * k) +
+            Math.exp(-(PERIOD - d) * (PERIOD - d) * k) + Math.exp(-(PERIOD + d) * (PERIOD + d) * k) +
+            Math.exp(-(2.0 * PERIOD - d) * (2.0 * PERIOD - d) * k) + Math.exp(-(2.0 * PERIOD + d) * (2.0 * PERIOD + d) * k);
+          f[i] = v * inv0;
+        }
+      } else {
+        const c = 2.0 * Math.pow((Math.PI * sig) / PERIOD, 2);
+        const w2p = (2.0 * Math.PI) / PERIOD;
+        const w1 = 2.0 * Math.exp(-c), w2 = 2.0 * Math.exp(-4.0 * c), w3 = 2.0 * Math.exp(-9.0 * c), w4 = 2.0 * Math.exp(-16.0 * c);
+        const inv0 = 1.0 / (1.0 + w1 + w2 + w3 + w4);
+        for (let i = 0; i < N; i++) {
+          const th = w2p * wrapDist(WL[i], lam0);
+          f[i] = (1.0 + w1 * Math.cos(th) + w2 * Math.cos(2.0 * th) + w3 * Math.cos(3.0 * th) + w4 * Math.cos(4.0 * th)) * inv0;
+        }
+      }
     } else {
       const hw = 0.5 * sliderToWidth(u, "square");
       if (hw >= PERIOD * 0.5) { f.fill(1.0); return f; }
@@ -1038,6 +1191,36 @@
     return bestS;
   }
 
+  function findComplementaryBoundary(px, py, rx, ry, poly) {
+    const vx = rx - px, vy = ry - py;
+    if (Math.hypot(vx, vy) < 1e-7) return null;
+    let bestS = Infinity, bestSeg = -1, bestAl = 0;
+    const m = poly.length;
+    for (let i = 0; i < m; i++) {
+      const a = poly[i], b = poly[(i + 1) % m];
+      const ex = b.x - a.x, ey = b.y - a.y;
+      const denom = vx * ey - vy * ex;
+      if (Math.abs(denom) < 1e-13) continue;
+      const dx = a.x - rx, dy = a.y - ry;
+      const s = (dx * ey - dy * ex) / denom;
+      const al = (dx * vy - dy * vx) / denom;
+      if (s > 1e-9 && al >= -1e-6 && al <= 1 + 1e-6 && s < bestS) {
+        bestS = s; bestSeg = i; bestAl = Math.max(0, Math.min(1, al));
+      }
+    }
+    if (bestSeg < 0 || !isFinite(bestS)) return null;
+    const cx = rx + bestS * vx, cy = ry + bestS * vy;
+    const mc = Math.hypot(cx - rx, cy - ry) / Math.max(1e-6, cy);
+    let label = "";
+    if (poly === LOCUS_XY) {
+      if (bestSeg === m - 1) label = "Purple";
+      else label = (poly[bestSeg].wl + bestAl * (poly[bestSeg + 1].wl - poly[bestSeg].wl)).toFixed(1) + " nm";
+    } else {
+      label = ["RG Edge", "GB Edge", "BR Edge"][bestSeg] || "BT.709";
+    }
+    return { x: cx, y: cy, mc, label };
+  }
+
   function integrateSpec(illum, filt, refl) {
     let X = 0, Y = 0, Z = 0;
     for (let i = 0; i < N; i++) {
@@ -1099,6 +1282,13 @@
     return { X, Y, Z, x: s > 1e-18 ? X / s : fSt.res.x, y: s > 1e-18 ? Y / s : fSt.res.y };
   }
 
+  function needSubdiv(p1, p2) {
+    const dxy = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+    if (dxy > 0.008) return true;
+    const ym = Math.max(0.025, Math.min(p1.y, p2.y));
+    return dxy / ym > 0.24;
+  }
+
   function computeIsoLoop(u, sh, illum) {
     const fBuf = new Float64Array(N);
     const ev = (l0) => { const st = evalFilterState(l0, u, sh, illum, fBuf); return { lam: l0, x: st.res.x, y: st.res.y }; };
@@ -1109,7 +1299,7 @@
       const stk = [[coarse[i], coarse[i + 1], 0]];
       while (stk.length) {
         const [p1, p2, dp] = stk.pop();
-        if (Math.hypot(p2.x - p1.x, p2.y - p1.y) > 0.008 && dp < 16) {
+        if (needSubdiv(p1, p2) && dp < 12) {
           const pm = ev(0.5 * (p1.lam + p2.lam));
           stk.push([pm, p2, dp + 1], [p1, pm, dp + 1]);
         } else out.push(p1);
@@ -1127,16 +1317,16 @@
       const pRes = evalPatchState(patchIdx, fSt, illum, fBuf);
       return { u, x: pRes.x, y: pRes.y };
     };
-    const steps = adaptive ? 32 : 26;
+    const steps = adaptive ? 60 : 40;
     const coarse = [];
-    for (let s = 0; s <= steps; s++) coarse.push(ev(1 - s / steps));
+    for (let s = 0; s <= steps; s++) coarse.push(ev(2.0 * (1 - s / steps)));
     if (!adaptive) return coarse;
     const out = [];
     for (let i = 0; i < coarse.length - 1; i++) {
       const stk = [[coarse[i], coarse[i + 1], 0]];
       while (stk.length) {
         const [p1, p2, dp] = stk.pop();
-        if (Math.hypot(p2.x - p1.x, p2.y - p1.y) > 0.008 && dp < 12) {
+        if (needSubdiv(p1, p2) && dp < 10) {
           const pm = ev(0.5 * (p1.u + p2.u));
           stk.push([pm, p2, dp + 1], [p1, pm, dp + 1]);
         } else out.push(p1);
@@ -1197,14 +1387,19 @@
     for (let l = 760; l <= 812; l += 2) lams.push(l);
     for (let l = 812.5; l <= 834.9; l += 0.25) lams.push(l);
     const inv = [];
+    const invComp = [];
     for (let ui = 0; ui <= 25; ui++) {
       const u = ui / 25;
+      const uc = 1.0 + ui / 25;
       for (let li = 0; li < lams.length; li++) {
         const fSt = evalFilterState(lams[li], u, state.shape, illum, fBuf);
         inv.push({ lam: lams[li], u, x: fSt.res.x, y: fSt.res.y });
+        const fSc = evalFilterState(lams[li], uc, state.shape, illum, fBuf);
+        invComp.push({ lam: lams[li], u: uc, x: fSc.res.x, y: fSc.res.y });
       }
     }
     cache.invGrid = inv;
+    cache.invGridComp = invComp;
   }
 
   function steerFromCIE(tx, ty, lockWidth) {
@@ -1221,8 +1416,10 @@
       state.lambda0 = wrapMod(bestL);
       return;
     }
+    const inComp = state.uWidth > 1000;
+    const inv = inComp ? cache.invGridComp : cache.invGrid;
+    const uMin = inComp ? 1.0 : 0.0, uMax = inComp ? 2.0 : 1.0;
     let bestD = Infinity, bestL = state.lambda0, bestU = state.uWidth / 1000;
-    const inv = cache.invGrid;
     for (let i = 0; i < inv.length; i++) {
       const d = (inv[i].x - tx) ** 2 + (inv[i].y - ty) ** 2;
       if (d < bestD) { bestD = d; bestL = inv[i].lam; bestU = inv[i].u; }
@@ -1231,7 +1428,7 @@
     for (let it = 0; it < 12; it++) {
       for (const [cl, cu] of [
         [bestL - stepL, bestU], [bestL + stepL, bestU],
-        [bestL, Math.max(0, bestU - stepU)], [bestL, Math.min(1, bestU + stepU)]
+        [bestL, Math.max(uMin, bestU - stepU)], [bestL, Math.min(uMax, bestU + stepU)]
       ]) {
         const fSt = evalFilterState(cl, cu, state.shape, illum, fBuf);
         const d = (fSt.res.x - tx) ** 2 + (fSt.res.y - ty) ** 2;
@@ -1241,8 +1438,24 @@
       stepU *= 0.55;
     }
     state.lambda0 = wrapMod(bestL);
-    state.uWidth = Math.round(Math.max(0, Math.min(1, bestU)) * 1000);
+    state.uWidth = Math.round(Math.max(uMin, Math.min(uMax, bestU)) * 1000);
   }
+
+  // MacAdam 1938 Interstitial Coordinate Transform:
+  // M_x = (x - x_ref) / y, M_y = (y - y_ref) / y
+  // ||M|| = distance(xy, ref_xy) / y
+  const xyToMac = (x, y, ref) => {
+    const sy = Math.max(1e-6, y);
+    const mx = (x - ref.x) / sy;
+    const my = (y - ref.y) / sy;
+    return { mx, my, m: Math.hypot(mx, my) };
+  };
+  const macToXY = (mx, my, ref) => {
+    const myC = Math.min(0.95, my);
+    const y = ref.y / (1.0 - myC);
+    const x = ref.x + mx * y;
+    return { x, y };
+  };
 
   function computeFrame() {
     ensureCache();
@@ -1254,10 +1467,15 @@
     const kFilt = filtRes.Y;
     const trans = kFilt / cache.kUnfiltered;
 
+    const refPt = state.macRef === "filter"
+      ? { x: filtRes.x, y: filtRes.y }
+      : { x: cache.whitePoint.x, y: cache.whitePoint.y };
+
     const idealWhiteLin = xyzToLin(filtRes.X / Math.max(1e-12, kFilt), 1.0, filtRes.Z / Math.max(1e-12, kFilt));
     const maxW = Math.max(1.0, idealWhiteLin[0], idealWhiteLin[1], idealWhiteLin[2]);
     const scaleAuto = 1.0 / (Math.max(1e-12, kFilt) * maxW);
     const scale = state.exposure === "auto" ? scaleAuto : (1.0 / cache.kUnfiltered);
+    const boundaryPoly = state.wrapSpace === "bt709" ? SRGB_TRI : LOCUS_XY;
 
     const ccLive = CC24.map((patch, idx) => {
       const res = evalPatchState(idx, fState, illum, filter);
@@ -1265,11 +1483,17 @@
       const oog = lin[0] < -0.002 || lin[1] < -0.002 || lin[2] < -0.002 || lin[0] > 1.002 || lin[1] > 1.002 || lin[2] > 1.002;
       const cssObj = linToCSS(lin);
       const base = cache.unfilteredCC24[idx];
+      const mac = xyToMac(res.x, res.y, refPt);
+      const comp = mac.m > 1e-4 ? findComplementaryBoundary(res.x, res.y, refPt.x, refPt.y, boundaryPoly) : null;
       return {
         id: patch.id,
         name: patch.name,
         x: res.x,
         y: res.y,
+        mx: mac.mx,
+        my: mac.my,
+        moment: mac.m,
+        comp,
         Ypct: (res.Y / (state.exposure === "auto" ? Math.max(1e-12, kFilt) : cache.kUnfiltered)) * 100,
         deltaXY: Math.hypot(res.x - base.x, res.y - base.y),
         oog,
@@ -1290,7 +1514,7 @@
     let fMean = 0;
     for (let i = 0; i < N; i++) fMean += filter[i];
     return {
-      illum, uNorm, filter, fState, filtRes, trans, ccLive,
+      illum, uNorm, filter, fState, filtRes, refPt, trans, ccLive,
       filterTraj, isoLoop, ccPaths, filterCss, densityPct: (1 - fMean / N) * 100
     };
   }
@@ -1298,8 +1522,8 @@
   function setupHiDPI(canvas, box) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = box.getBoundingClientRect();
-    const w = Math.max(200, Math.round(rect.width));
-    const h = Math.max(150, Math.round(rect.height));
+    const w = Math.max(180, Math.round(rect.width));
+    const h = Math.max(140, Math.round(rect.height));
     if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
@@ -1309,15 +1533,10 @@
     return { ctx, w, h };
   }
 
-  const cieGeo = { pad: { l: 44, r: 16, t: 16, b: 36 }, w: 500, h: 480, xMax: 0.85, yMax: 0.90 };
-  const cieToPx = (x, y) => [
-    cieGeo.pad.l + (x / cieGeo.xMax) * (cieGeo.w - cieGeo.pad.l - cieGeo.pad.r),
-    cieGeo.pad.t + (1 - y / cieGeo.yMax) * (cieGeo.h - cieGeo.pad.t - cieGeo.pad.b)
-  ];
-  const pxToCIE = (px, py) => [
-    ((px - cieGeo.pad.l) / (cieGeo.w - cieGeo.pad.l - cieGeo.pad.r)) * cieGeo.xMax,
-    (1 - (py - cieGeo.pad.t) / (cieGeo.h - cieGeo.pad.t - cieGeo.pad.b)) * cieGeo.yMax
-  ];
+  // ---- Panel 1: CIE 1931 xy Manifold (Isotropic 1:1) ----
+  const cieGeo = { pad: { l: 40, r: 12, t: 12, b: 30 }, w: 500, h: 380, ox: 40, oy: 340, scale: 350 };
+  const cieToPx = (x, y) => [cieGeo.ox + x * cieGeo.scale, cieGeo.oy - y * cieGeo.scale];
+  const pxToCIE = (px, py) => [(px - cieGeo.ox) / cieGeo.scale, (cieGeo.oy - py) / cieGeo.scale];
 
   let lastCCScreen = [];
 
@@ -1325,42 +1544,38 @@
     const { ctx, w, h } = setupHiDPI(el.cieCanvas, el.cieContainer);
     cieGeo.w = w; cieGeo.h = h;
     const pad = cieGeo.pad, pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+    const sc = Math.min(pw / 0.86, ph / 0.90);
+    cieGeo.scale = sc;
+    cieGeo.ox = pad.l + (pw - 0.82 * sc) * 0.5;
+    cieGeo.oy = pad.t + ph - (ph - 0.88 * sc) * 0.5;
 
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, w, h);
 
     ctx.save();
-    ctx.strokeStyle = "rgba(148, 163, 184, 0.28)";
+    ctx.beginPath();
+    ctx.rect(pad.l, pad.t, pw, ph);
+    ctx.clip();
+
+    // Grid inside clip
+    const [xMin] = pxToCIE(pad.l, pad.t);
+    const [xMax] = pxToCIE(pad.l + pw, pad.t);
+    const [, yMax] = pxToCIE(pad.l, pad.t);
+    const [, yMin] = pxToCIE(pad.l, pad.t + ph);
+
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
     ctx.lineWidth = 1;
-    ctx.font = "500 10.5px -apple-system, BlinkMacSystemFont, sans-serif";
-    ctx.fillStyle = "#64748b";
-    for (let g = 0; g <= 0.801; g += 0.1) {
-      const [px] = cieToPx(g, 0);
+    for (let gx = Math.ceil(xMin * 10) / 10; gx <= xMax + 1e-6; gx += 0.1) {
+      const [px] = cieToPx(gx, 0);
       ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, pad.t + ph); ctx.stroke();
-      ctx.textAlign = "center"; ctx.textBaseline = "top";
-      ctx.fillText(g.toFixed(1), px, pad.t + ph + 6);
-      const [, py] = cieToPx(0, g);
-      ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(pad.l + pw, py); ctx.stroke();
-      ctx.textAlign = "right"; ctx.textBaseline = "middle";
-      ctx.fillText(g.toFixed(1), pad.l - 7, py);
     }
-    ctx.strokeStyle = "#cbd5e1";
-    ctx.strokeRect(pad.l, pad.t, pw, ph);
-    ctx.fillStyle = "#334155";
-    ctx.font = "700 11.5px -apple-system, BlinkMacSystemFont, sans-serif";
-    ctx.textAlign = "center"; ctx.textBaseline = "bottom";
-    ctx.fillText("CIE x", pad.l + pw * 0.5, h - 3);
-    ctx.save();
-    ctx.translate(13, pad.t + ph * 0.5);
-    ctx.rotate(-Math.PI / 2);
-    ctx.textBaseline = "top";
-    ctx.fillText("CIE y", 0, 0);
-    ctx.restore();
-    ctx.restore();
+    for (let gy = Math.ceil(yMin * 10) / 10; gy <= yMax + 1e-6; gy += 0.1) {
+      const [, py] = cieToPx(0, gy);
+      ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(pad.l + pw, py); ctx.stroke();
+    }
 
     if (state.layers.mesh) {
-      ctx.save();
       ctx.strokeStyle = "rgba(100, 116, 139, 0.22)";
       ctx.lineWidth = 1;
       for (const curve of cache.meshCurves) {
@@ -1375,80 +1590,68 @@
         ctx.closePath();
         ctx.stroke();
       }
-      ctx.restore();
+      ctx.setLineDash([]);
     }
 
     if (state.layers.srgb || state.wrapSpace === "bt709") {
-      ctx.save();
-      ctx.strokeStyle = state.wrapSpace === "bt709" ? "#0f766e" : "rgba(100, 116, 139, 0.68)";
-      ctx.lineWidth = state.wrapSpace === "bt709" ? 2.0 : 1.3;
+      ctx.strokeStyle = state.wrapSpace === "bt709" ? "#0f766e" : "rgba(100, 116, 139, 0.65)";
+      ctx.lineWidth = state.wrapSpace === "bt709" ? 1.9 : 1.2;
       ctx.setLineDash(state.wrapSpace === "bt709" ? [] : [5, 4]);
       ctx.beginPath();
       SRGB_TRI.forEach((pt, idx) => { const [px, py] = cieToPx(pt.x, pt.y); idx === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py); });
       ctx.closePath();
       ctx.stroke();
+      ctx.setLineDash([]);
       if (state.wrapSpace === "bt709") {
-        const lbls = ["R (0.64,0.33)", "G (0.30,0.60)", "B (0.15,0.06)"];
-        const offs = [[8, 6], [0, -10], [-8, 12]];
-        ctx.font = "600 9.5px -apple-system, sans-serif";
+        const lbls = ["R", "G", "B"];
+        const offs = [[8, 3], [0, -9], [-9, 9]];
+        ctx.font = "700 9.5px -apple-system, sans-serif";
         ctx.fillStyle = "#0f766e";
         SRGB_TRI.forEach((pt, idx) => {
           const [px, py] = cieToPx(pt.x, pt.y);
-          ctx.beginPath(); ctx.arc(px, py, 3, 0, Math.PI * 2); ctx.fill();
-          ctx.textAlign = idx === 0 ? "left" : (idx === 1 ? "center" : "right");
+          ctx.beginPath(); ctx.arc(px, py, 2.8, 0, Math.PI * 2); ctx.fill();
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
           ctx.fillText(lbls[idx], px + offs[idx][0], py + offs[idx][1]);
         });
       }
-      ctx.restore();
     }
 
-    ctx.save();
+    // Spectral locus
     ctx.strokeStyle = state.wrapSpace === "bt709" ? "#64748b" : "#1e293b";
-    ctx.lineWidth = state.wrapSpace === "bt709" ? 1.5 : 2.0;
+    ctx.lineWidth = state.wrapSpace === "bt709" ? 1.4 : 1.9;
     ctx.beginPath();
     LOCUS_XY.forEach((pt, idx) => { const [px, py] = cieToPx(pt.x, pt.y); idx === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py); });
     ctx.closePath();
     ctx.stroke();
 
     const lblSpecs = [
-      [380,-16,8],[460,-18,2],[480,-20,-2],[500,-20,-4],[520,0,-11],
-      [540,16,-8],[560,18,-6],[580,18,-4],[600,18,-2],[620,16,2],[700,16,8]
+      [380,-15,8],[460,-16,2],[480,-17,-2],[500,-17,-4],[520,0,-10],
+      [540,14,-7],[560,15,-5],[580,15,-3],[600,15,-1],[620,14,3],[700,15,7]
     ];
-    ctx.font = "600 10px -apple-system, sans-serif";
+    ctx.font = "600 9.5px -apple-system, sans-serif";
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
     for (const [wl, dx, dy] of lblSpecs) {
       const p = LOCUS_XY[(wl - 360) / 5];
       if (!p) continue;
       const [px, py] = cieToPx(p.x, p.y);
       ctx.fillStyle = "#334155";
-      ctx.beginPath(); ctx.arc(px, py, 2.2, 0, Math.PI * 2); ctx.fill();
-      ctx.fillText(wl === 700 ? "700–830" : String(wl), px + dx, py + dy);
+      ctx.beginPath(); ctx.arc(px, py, 2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillText(wl === 700 ? "700" : String(wl), px + dx, py + dy);
     }
-
-    const [pRX, pRY] = cieToPx(0.7347, 0.2653), [pVX, pVY] = cieToPx(0.1741, 0.0050);
-    ctx.save();
-    ctx.translate((pRX + pVX) * 0.5, (pRY + pVY) * 0.5);
-    ctx.rotate(Math.atan2(pRY - pVY, pRX - pVX));
-    ctx.fillStyle = "#64748b";
-    ctx.font = "600 10px -apple-system, sans-serif";
-    ctx.fillText("Line of Purples (830 ↔ 360 nm)", 0, 12);
-    ctx.restore();
-    ctx.restore();
 
     if (frame.ccPaths && state.ccFlightOpacity > 0) {
       const op = state.ccFlightOpacity;
-      ctx.save();
       for (let i = 0; i < 24; i++) {
         if (i === state.selectedPatch || i === state.hoveredPatch) continue;
         ctx.strokeStyle = "rgba(71, 85, 105, " + op.toFixed(3) + ")";
-        ctx.lineWidth = 1.05;
+        ctx.lineWidth = 1.0;
         ctx.beginPath();
         frame.ccPaths[i].forEach((pt, j) => { const [px, py] = cieToPx(pt.x, pt.y); j === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py); });
         ctx.stroke();
         const base = cache.unfilteredCC24[i];
         const [bx, by] = cieToPx(base.x, base.y);
         ctx.fillStyle = "rgba(100, 116, 139, " + Math.min(1, op * 1.25).toFixed(3) + ")";
-        ctx.beginPath(); ctx.arc(bx, by, 2.2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(bx, by, 2, 0, Math.PI * 2); ctx.fill();
       }
       const act = [];
       if (state.selectedPatch >= 0) act.push(state.selectedPatch);
@@ -1456,55 +1659,39 @@
       for (const i of act) {
         const selOp = Math.min(1.0, Math.max(op, op * 1.45 + 0.15));
         ctx.strokeStyle = "rgba(37, 99, 235, " + selOp.toFixed(3) + ")";
-        ctx.lineWidth = 2.2;
+        ctx.lineWidth = 2.0;
         ctx.beginPath();
         frame.ccPaths[i].forEach((pt, j) => { const [px, py] = cieToPx(pt.x, pt.y); j === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py); });
         ctx.stroke();
         const base = cache.unfilteredCC24[i];
         const [bx, by] = cieToPx(base.x, base.y);
         ctx.fillStyle = "rgba(37, 99, 235, " + selOp.toFixed(3) + ")";
-        ctx.beginPath(); ctx.arc(bx, by, 3.3, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(bx, by, 3, 0, Math.PI * 2); ctx.fill();
       }
-      ctx.restore();
     }
 
-    if (frame.isoLoop && state.uWidth < 999) {
-      ctx.save();
+    if (frame.isoLoop && (state.uWidth < 999 || state.uWidth > 1001)) {
       ctx.strokeStyle = "#4f46e5";
-      ctx.lineWidth = 1.8;
-      ctx.setLineDash([6, 4]);
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([5, 4]);
       ctx.beginPath();
       frame.isoLoop.forEach((pt, idx) => { const [px, py] = cieToPx(pt.x, pt.y); idx === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py); });
       ctx.closePath();
       ctx.stroke();
-      ctx.restore();
+      ctx.setLineDash([]);
     }
 
-    ctx.save();
     ctx.strokeStyle = "#0f172a";
-    ctx.lineWidth = 2.8;
+    ctx.lineWidth = 2.5;
     ctx.lineCap = "round"; ctx.lineJoin = "round";
     ctx.beginPath();
     frame.filterTraj.forEach((pt, idx) => { const [px, py] = cieToPx(pt.x, pt.y); idx === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py); });
     ctx.stroke();
-    ctx.fillStyle = "#0f172a";
-    let accD = 0;
-    for (let k = 1; k < frame.filterTraj.length - 1; k++) {
-      accD += Math.hypot(frame.filterTraj[k].x - frame.filterTraj[k - 1].x, frame.filterTraj[k].y - frame.filterTraj[k - 1].y);
-      if (accD >= 0.045) {
-        accD = 0;
-        const [px, py] = cieToPx(frame.filterTraj[k].x, frame.filterTraj[k].y);
-        ctx.beginPath(); ctx.arc(px, py, 2.2, 0, Math.PI * 2); ctx.fill();
-      }
-    }
-    ctx.restore();
 
     const [wx, wy] = cieToPx(cache.whitePoint.x, cache.whitePoint.y);
-    ctx.save();
-    ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.8;
-    ctx.beginPath(); ctx.arc(wx, wy, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(wx - 7, wy); ctx.lineTo(wx + 7, wy); ctx.moveTo(wx, wy - 7); ctx.lineTo(wx, wy + 7); ctx.stroke();
-    ctx.restore();
+    ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(wx, wy, 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(wx - 6, wy); ctx.lineTo(wx + 6, wy); ctx.moveTo(wx, wy - 6); ctx.lineTo(wx, wy + 6); ctx.stroke();
 
     lastCCScreen = new Array(frame.ccLive.length);
     const drawOrder = [];
@@ -1512,44 +1699,434 @@
     if (state.selectedPatch >= 0) drawOrder.push(state.selectedPatch);
     if (state.hoveredPatch >= 0 && state.hoveredPatch !== state.selectedPatch) drawOrder.push(state.hoveredPatch);
 
-    ctx.save();
     for (const i of drawOrder) {
       const p = frame.ccLive[i];
       const [px, py] = cieToPx(p.x, p.y);
       lastCCScreen[i] = { idx: i, px, py, patch: p };
       const isSel = i === state.selectedPatch, isHov = i === state.hoveredPatch;
-      const rad = isSel ? 7.2 : (isHov ? 6.5 : 5.2);
+      const rad = isSel ? 6.4 : (isHov ? 5.8 : 4.7);
       if (isSel || isHov) {
-        ctx.strokeStyle = "#2563eb"; ctx.lineWidth = 2.2;
-        ctx.beginPath(); ctx.arc(px, py, rad + 3.2, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = "#2563eb"; ctx.lineWidth = 2.0;
+        ctx.beginPath(); ctx.arc(px, py, rad + 2.8, 0, Math.PI * 2); ctx.stroke();
       }
-      ctx.fillStyle = p.css; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = isSel ? 1.8 : 1.3;
+      ctx.fillStyle = p.css; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = isSel ? 1.6 : 1.2;
       ctx.beginPath(); ctx.arc(px, py, rad, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       if (isSel || isHov) {
         const lbl = "#" + p.id + " " + p.name;
-        ctx.font = "700 10.5px -apple-system, sans-serif";
+        ctx.font = "700 10px -apple-system, sans-serif";
         const tw = ctx.measureText(lbl).width;
-        const lx = Math.min(pad.l + pw - tw - 8, px + 11);
-        const ly = Math.max(pad.t + 16, py - 5);
+        const lx = Math.min(pad.l + pw - tw - 6, px + 9);
+        const ly = Math.max(pad.t + 15, py - 5);
         ctx.fillStyle = "rgba(255,255,255,0.92)";
-        ctx.fillRect(lx - 3, ly - 12, tw + 6, 14);
+        ctx.fillRect(lx - 3, ly - 11, tw + 6, 13);
         ctx.fillStyle = "#0f172a";
         ctx.textAlign = "left"; ctx.textBaseline = "bottom";
         ctx.fillText(lbl, lx, ly);
       }
     }
-    ctx.restore();
 
     const [fx, fy] = cieToPx(frame.filtRes.x, frame.filtRes.y);
+    ctx.strokeStyle = "#2563eb"; ctx.lineWidth = 2.0;
+    ctx.beginPath(); ctx.arc(fx, fy, 8.5, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = frame.filterCss; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.arc(fx, fy, 5.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    ctx.restore();
+
+    // Axis border & ticks outside clip
     ctx.save();
-    ctx.strokeStyle = "#2563eb"; ctx.lineWidth = 2.2;
-    ctx.beginPath(); ctx.arc(fx, fy, 9.5, 0, Math.PI * 2); ctx.stroke();
-    ctx.fillStyle = frame.filterCss; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(fx, fy, 5.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1;
+    ctx.strokeRect(pad.l, pad.t, pw, ph);
+    ctx.font = "500 10px -apple-system, sans-serif";
+    ctx.fillStyle = "#64748b";
+    for (let gx = 0; gx <= 0.801; gx += 0.1) {
+      const [px] = cieToPx(gx, 0);
+      if (px >= pad.l - 2 && px <= pad.l + pw + 2) {
+        ctx.textAlign = "center"; ctx.textBaseline = "top";
+        ctx.fillText(gx.toFixed(1), px, pad.t + ph + 4);
+      }
+    }
+    for (let gy = 0; gy <= 0.901; gy += 0.1) {
+      const [, py] = cieToPx(0, gy);
+      if (py >= pad.t - 2 && py <= pad.t + ph + 2) {
+        ctx.textAlign = "right"; ctx.textBaseline = "middle";
+        ctx.fillText(gy.toFixed(1), pad.l - 5, py);
+      }
+    }
+    ctx.fillStyle = "#334155"; ctx.font = "700 10.5px -apple-system, sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+    ctx.fillText("CIE x", pad.l + pw * 0.5, h - 2);
+    ctx.save();
+    ctx.translate(11, pad.t + ph * 0.5);
+    ctx.rotate(-Math.PI / 2);
+    ctx.textBaseline = "top";
+    ctx.fillText("CIE y", 0, 0);
+    ctx.restore();
     ctx.restore();
   }
 
-  const specGeo = { pad: { l: 40, r: 40, t: 14, b: 28 }, w: 500, h: 220 };
+  // ---- Panel 2: MacAdam 1938 Interstitial State Space (with Zoom & Pan) ----
+  const macGeo = { pad: { l: 42, r: 12, t: 12, b: 30 }, w: 500, h: 380 };
+  const macToPx = (mx, my) => {
+    const cxP = macGeo.pad.l + (macGeo.w - macGeo.pad.l - macGeo.pad.r) * 0.5;
+    const cyP = macGeo.pad.t + (macGeo.h - macGeo.pad.t - macGeo.pad.b) * 0.5;
+    return [cxP + (mx - macView.cx) * macView.pxPerUnit, cyP - (my - macView.cy) * macView.pxPerUnit];
+  };
+  const pxToMac = (px, py) => {
+    const cxP = macGeo.pad.l + (macGeo.w - macGeo.pad.l - macGeo.pad.r) * 0.5;
+    const cyP = macGeo.pad.t + (macGeo.h - macGeo.pad.t - macGeo.pad.b) * 0.5;
+    return [macView.cx + (px - cxP) / macView.pxPerUnit, macView.cy - (py - cyP) / macView.pxPerUnit];
+  };
+
+  function niceStep(rawStep) {
+    const p = Math.pow(10, Math.floor(Math.log10(Math.max(1e-6, rawStep))));
+    const f = rawStep / p;
+    if (f <= 1.5) return 1 * p;
+    if (f <= 3.5) return 2 * p;
+    if (f <= 7.5) return 5 * p;
+    return 10 * p;
+  }
+
+  function fitMacView(mode, frame) {
+    const rect = el.macContainer.getBoundingClientRect();
+    const w = Math.max(240, rect.width || 500);
+    const h = Math.max(200, rect.height || 380);
+    const pw = w - macGeo.pad.l - macGeo.pad.r;
+    const ph = h - macGeo.pad.t - macGeo.pad.b;
+    const ref = frame ? frame.refPt : cache.whitePoint;
+
+    let minX = 0, maxX = 0, minY = 0, maxY = 0;
+    const include = (x, y) => {
+      if (x < minX) minX = x; if (x > maxX) maxX = x;
+      if (y < minY) minY = y; if (y > maxY) maxY = y;
+    };
+
+    if (mode === "cc24" && frame) {
+      include(0, 0);
+      for (const p of frame.ccLive) include(p.mx, p.my);
+      const fm = xyToMac(frame.filtRes.x, frame.filtRes.y, ref);
+      if (fm.m < 25) include(fm.mx, fm.my);
+    } else if (mode === "locus") {
+      for (const pt of LOCUS_XY) {
+        const m = xyToMac(pt.x, pt.y, ref);
+        include(m.mx, m.my);
+      }
+    } else {
+      include(0, 0);
+      for (const pt of SRGB_TRI) {
+        const m = xyToMac(pt.x, pt.y, ref);
+        include(m.mx, m.my);
+      }
+      if (frame) {
+        for (const p of frame.ccLive) {
+          if (p.m < 18) include(p.mx, p.my);
+        }
+      }
+    }
+
+    const spanX = Math.max(0.25, maxX - minX);
+    const spanY = Math.max(0.25, maxY - minY);
+    macView.cx = 0.5 * (minX + maxX);
+    macView.cy = 0.5 * (minY + maxY);
+    macView.pxPerUnit = Math.max(1.2, Math.min(12000, Math.min(pw / (spanX * 1.2), ph / (spanY * 1.2))));
+    macView.initialized = true;
+    macView.lastFit = mode;
+
+    document.querySelectorAll("[data-fit]").forEach(b => b.classList.toggle("active", b.dataset.fit === mode));
+  }
+
+  function zoomMacAt(px, py, factor) {
+    const [mxBefore, myBefore] = pxToMac(px, py);
+    macView.pxPerUnit = Math.max(1.2, Math.min(12000, macView.pxPerUnit * factor));
+    const cxP = macGeo.pad.l + (macGeo.w - macGeo.pad.l - macGeo.pad.r) * 0.5;
+    const cyP = macGeo.pad.t + (macGeo.h - macGeo.pad.t - macGeo.pad.b) * 0.5;
+    macView.cx = mxBefore - (px - cxP) / macView.pxPerUnit;
+    macView.cy = myBefore + (py - cyP) / macView.pxPerUnit;
+    document.querySelectorAll("[data-fit]").forEach(b => b.classList.remove("active"));
+  }
+
+  let lastMacCCScreen = [];
+
+  function drawMacPlot(frame) {
+    const { ctx, w, h } = setupHiDPI(el.macCanvas, el.macContainer);
+    macGeo.w = w; macGeo.h = h;
+    if (!macView.initialized) fitMacView(macView.lastFit, frame);
+
+    const pad = macGeo.pad, pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+    const ref = frame.refPt;
+
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, w, h);
+
+    const [mxMin, myMax] = pxToMac(pad.l, pad.t);
+    const [mxMax, myMin] = pxToMac(pad.l + pw, pad.t + ph);
+    const gStep = niceStep(65 / macView.pxPerUnit);
+    const fmtTick = (v) => Math.abs(v) < 1e-9 ? "0" : (gStep < 0.1 ? v.toFixed(2) : (gStep < 1 ? v.toFixed(1) : v.toFixed(0)));
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(pad.l, pad.t, pw, ph);
+    ctx.clip();
+
+    // Cartesian interstitial grid
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.24)";
+    ctx.lineWidth = 1;
+    for (let gx = Math.ceil(mxMin / gStep) * gStep; gx <= mxMax + 1e-9; gx += gStep) {
+      const [px] = macToPx(gx, 0);
+      ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, pad.t + ph); ctx.stroke();
+    }
+    for (let gy = Math.ceil(myMin / gStep) * gStep; gy <= myMax + 1e-9; gy += gStep) {
+      const [, py] = macToPx(0, gy);
+      ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(pad.l + pw, py); ctx.stroke();
+    }
+
+    // Zero axes through frame of reference
+    const [oxPx, oyPx] = macToPx(0, 0);
+    ctx.strokeStyle = "rgba(15, 23, 42, 0.18)";
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.moveTo(oxPx, pad.t); ctx.lineTo(oxPx, pad.t + ph);
+    ctx.moveTo(pad.l, oyPx); ctx.lineTo(pad.l + pw, oyPx);
+    ctx.stroke();
+
+    // Constant MacAdam moment m = d(xy, ref) / y concentric circles
+    const corners = [
+      Math.hypot(mxMin, myMin), Math.hypot(mxMin, myMax),
+      Math.hypot(mxMax, myMin), Math.hypot(mxMax, myMax)
+    ];
+    const maxR = Math.max(...corners);
+    const minR = (mxMin <= 0 && mxMax >= 0 && myMin <= 0 && myMax >= 0) ? 0 :
+      Math.hypot(Math.max(mxMin, Math.min(0, mxMax)), Math.max(myMin, Math.min(0, myMax)));
+    const rStep = niceStep(85 / macView.pxPerUnit);
+    ctx.save();
+    ctx.strokeStyle = "rgba(79, 70, 229, 0.18)";
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4, 4]);
+    ctx.font = "600 9px ui-monospace, monospace";
+    ctx.fillStyle = "rgba(79, 70, 229, 0.72)";
+    const startR = Math.max(rStep, Math.floor(minR / rStep) * rStep);
+    for (let r = startR, cnt = 0; r <= maxR + rStep && cnt < 22; r += rStep, cnt++) {
+      const rPx = r * macView.pxPerUnit;
+      if (rPx < 14) continue;
+      ctx.beginPath();
+      ctx.arc(oxPx, oyPx, rPx, 0, Math.PI * 2);
+      ctx.stroke();
+      const lx = oxPx + rPx * 0.7071;
+      const ly = oyPx - rPx * 0.7071;
+      if (lx >= pad.l + 12 && lx <= pad.l + pw - 36 && ly >= pad.t + 10 && ly <= pad.t + ph - 10) {
+        ctx.fillText("m=" + fmtTick(r), lx + 3, ly - 3);
+      }
+    }
+    ctx.restore();
+
+    // Horizon line y -> 0 corresponds to M_y = (0 - y_ref)/y -> -infty, and projective infinity y_ref / (1 - M_y) = +infty at M_y = 1
+    const [, hPy] = macToPx(0, 1.0);
+    if (hPy >= pad.t && hPy <= pad.t + ph) {
+      ctx.save();
+      ctx.strokeStyle = "rgba(220, 38, 38, 0.28)";
+      ctx.setLineDash([2, 3]);
+      ctx.beginPath(); ctx.moveTo(pad.l, hPy); ctx.lineTo(pad.l + pw, hPy); ctx.stroke();
+      ctx.font = "600 8.5px -apple-system, sans-serif";
+      ctx.fillStyle = "rgba(220, 38, 38, 0.65)";
+      ctx.textAlign = "right"; ctx.textBaseline = "bottom";
+      ctx.fillText("y → ∞ horizon (M_y = 1)", pad.l + pw - 5, hPy - 2);
+      ctx.restore();
+    }
+
+    const drawXYPoly = (pts, close, stroke, width, dash) => {
+      ctx.save();
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = width;
+      if (dash && dash.length) ctx.setLineDash(dash);
+      ctx.beginPath();
+      pts.forEach((pt, idx) => {
+        const m = xyToMac(pt.x, pt.y, ref);
+        const [px, py] = macToPx(m.mx, m.my);
+        idx === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      });
+      if (close) ctx.closePath();
+      ctx.stroke();
+      ctx.restore();
+    };
+
+    if (state.layers.mesh) {
+      for (const curve of cache.meshCurves) drawXYPoly(curve, false, "rgba(100, 116, 139, 0.20)", 1, null);
+      for (const loop of cache.isoMeshLoops) drawXYPoly(loop, true, "rgba(100, 116, 139, 0.20)", 1, [2, 3]);
+    }
+
+    if (state.layers.srgb || state.wrapSpace === "bt709") {
+      drawXYPoly(SRGB_TRI, true, state.wrapSpace === "bt709" ? "#0f766e" : "rgba(100, 116, 139, 0.62)", state.wrapSpace === "bt709" ? 1.8 : 1.2, state.wrapSpace === "bt709" ? [] : [5, 4]);
+      if (state.wrapSpace === "bt709") {
+        const lbls = ["R", "G", "B"];
+        ctx.font = "700 9.5px -apple-system, sans-serif";
+        ctx.fillStyle = "#0f766e";
+        SRGB_TRI.forEach((pt, idx) => {
+          const m = xyToMac(pt.x, pt.y, ref);
+          const [px, py] = macToPx(m.mx, m.my);
+          ctx.beginPath(); ctx.arc(px, py, 2.8, 0, Math.PI * 2); ctx.fill();
+          ctx.textAlign = "left"; ctx.textBaseline = "bottom";
+          ctx.fillText(lbls[idx], px + 4, py - 3);
+        });
+      }
+    }
+
+    // Spectral Locus in MacAdam space
+    drawXYPoly(LOCUS_XY, true, state.wrapSpace === "bt709" ? "#64748b" : "#1e293b", state.wrapSpace === "bt709" ? 1.3 : 1.8, null);
+
+    // Wavelength tick labels (collision-free across zoom levels)
+    const wls = [380, 410, 430, 450, 470, 480, 490, 500, 520, 540, 560, 580, 600, 620, 700];
+    const placed = [];
+    ctx.font = "600 9px -apple-system, sans-serif";
+    ctx.fillStyle = "#475569";
+    for (const wl of wls) {
+      const p = LOCUS_XY[(wl - 360) / 5];
+      if (!p) continue;
+      const m = xyToMac(p.x, p.y, ref);
+      const [px, py] = macToPx(m.mx, m.my);
+      if (px < pad.l + 8 || px > pad.l + pw - 24 || py < pad.t + 8 || py > pad.t + ph - 8) continue;
+      let tooClose = false;
+      for (const q of placed) {
+        if (Math.hypot(px - q[0], py - q[1]) < 28) { tooClose = true; break; }
+      }
+      if (tooClose) continue;
+      placed.push([px, py]);
+      ctx.beginPath(); ctx.arc(px, py, 2, 0, Math.PI * 2); ctx.fill();
+      ctx.textAlign = "left"; ctx.textBaseline = "bottom";
+      ctx.fillText(String(wl), px + 4, py - 2);
+    }
+
+    // CC24 Spectral Flights in MacAdam space
+    if (frame.ccPaths && state.ccFlightOpacity > 0) {
+      const op = state.ccFlightOpacity;
+      for (let i = 0; i < 24; i++) {
+        if (i === state.selectedPatch || i === state.hoveredPatch) continue;
+        drawXYPoly(frame.ccPaths[i], false, "rgba(71, 85, 105, " + op.toFixed(3) + ")", 1.0, null);
+      }
+      const act = [];
+      if (state.selectedPatch >= 0) act.push(state.selectedPatch);
+      if (state.hoveredPatch >= 0 && state.hoveredPatch !== state.selectedPatch) act.push(state.hoveredPatch);
+      for (const i of act) {
+        const selOp = Math.min(1.0, Math.max(op, op * 1.45 + 0.15));
+        drawXYPoly(frame.ccPaths[i], false, "rgba(37, 99, 235, " + selOp.toFixed(3) + ")", 2.0, null);
+      }
+    }
+
+    // Iso-width loop & current filter trajectory
+    if (frame.isoLoop && (state.uWidth < 999 || state.uWidth > 1001)) {
+      drawXYPoly(frame.isoLoop, true, "#4f46e5", 1.6, [5, 4]);
+    }
+    drawXYPoly(frame.filterTraj, false, "#0f172a", 2.4, null);
+
+    // Selected / Hovered Patch Complementary Axis through Origin (MacAdam 1938 Collinearity!)
+    const activeIdx = state.hoveredPatch >= 0 ? state.hoveredPatch : state.selectedPatch;
+    if (activeIdx >= 0) {
+      const ap = frame.ccLive[activeIdx];
+      const [apx, apy] = macToPx(ap.mx, ap.my);
+      ctx.save();
+      ctx.strokeStyle = "rgba(15, 118, 110, 0.72)";
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([5, 3]);
+      ctx.beginPath();
+      ctx.moveTo(apx, apy);
+      ctx.lineTo(oxPx, oyPx);
+      if (ap.comp) {
+        const cm = xyToMac(ap.comp.x, ap.comp.y, ref);
+        const [cpx, cpy] = macToPx(cm.mx, cm.my);
+        ctx.lineTo(cpx, cpy);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#0f766e";
+        ctx.beginPath(); ctx.arc(cpx, cpy, 3.6, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Origin Reference Marker (0,0)
+    ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(oxPx, oyPx, 4.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(oxPx - 6, oyPx); ctx.lineTo(oxPx + 6, oyPx); ctx.moveTo(oxPx, oyPx - 6); ctx.lineTo(oxPx, oyPx + 6); ctx.stroke();
+
+    // CC24 Swatches
+    lastMacCCScreen = new Array(frame.ccLive.length);
+    const drawOrder = [];
+    for (let i = 0; i < frame.ccLive.length; i++) if (i !== state.selectedPatch && i !== state.hoveredPatch) drawOrder.push(i);
+    if (state.selectedPatch >= 0) drawOrder.push(state.selectedPatch);
+    if (state.hoveredPatch >= 0 && state.hoveredPatch !== state.selectedPatch) drawOrder.push(state.hoveredPatch);
+
+    for (const i of drawOrder) {
+      const p = frame.ccLive[i];
+      const [px, py] = macToPx(p.mx, p.my);
+      lastMacCCScreen[i] = { idx: i, px, py, patch: p };
+      const isSel = i === state.selectedPatch, isHov = i === state.hoveredPatch;
+      const rad = isSel ? 6.4 : (isHov ? 5.8 : 4.7);
+      if (isSel || isHov) {
+        ctx.strokeStyle = "#2563eb"; ctx.lineWidth = 2.0;
+        ctx.beginPath(); ctx.arc(px, py, rad + 2.8, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.fillStyle = p.css; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = isSel ? 1.6 : 1.2;
+      ctx.beginPath(); ctx.arc(px, py, rad, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      if (isSel || isHov) {
+        const lbl = "#" + p.id + " m=" + p.moment.toFixed(2);
+        ctx.font = "700 10px -apple-system, sans-serif";
+        const tw = ctx.measureText(lbl).width;
+        const lx = Math.max(pad.l + 4, Math.min(pad.l + pw - tw - 6, px + 9));
+        const ly = Math.max(pad.t + 15, Math.min(pad.t + ph - 4, py - 5));
+        ctx.fillStyle = "rgba(255,255,255,0.92)";
+        ctx.fillRect(lx - 3, ly - 11, tw + 6, 13);
+        ctx.fillStyle = "#0f172a";
+        ctx.textAlign = "left"; ctx.textBaseline = "bottom";
+        ctx.fillText(lbl, lx, ly);
+      }
+    }
+
+    // Filter white point marker in MacAdam space (when Ref: Illum, shows where filter sits)
+    const fm = xyToMac(frame.filtRes.x, frame.filtRes.y, ref);
+    const [fx, fy] = macToPx(fm.mx, fm.my);
+    ctx.strokeStyle = "#2563eb"; ctx.lineWidth = 2.0;
+    ctx.beginPath(); ctx.arc(fx, fy, 8.2, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = frame.filterCss; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.arc(fx, fy, 5.0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    ctx.restore();
+
+    // Axis Frame & Ticks
+    ctx.save();
+    ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1;
+    ctx.strokeRect(pad.l, pad.t, pw, ph);
+    ctx.font = "500 9.5px ui-monospace, monospace";
+    ctx.fillStyle = "#64748b";
+    for (let gx = Math.ceil(mxMin / gStep) * gStep; gx <= mxMax + 1e-9; gx += gStep) {
+      const [px] = macToPx(gx, 0);
+      if (px >= pad.l + 10 && px <= pad.l + pw - 10) {
+        ctx.textAlign = "center"; ctx.textBaseline = "top";
+        ctx.fillText(fmtTick(gx), px, pad.t + ph + 4);
+      }
+    }
+    for (let gy = Math.ceil(myMin / gStep) * gStep; gy <= myMax + 1e-9; gy += gStep) {
+      const [, py] = macToPx(0, gy);
+      if (py >= pad.t + 6 && py <= pad.t + ph - 6) {
+        ctx.textAlign = "right"; ctx.textBaseline = "middle";
+        ctx.fillText(fmtTick(gy), pad.l - 5, py);
+      }
+    }
+    ctx.font = "700 10px -apple-system, sans-serif";
+    ctx.fillStyle = "#334155";
+    ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+    ctx.fillText("(x − x_ref) / y", pad.l + pw * 0.5, h - 2);
+    ctx.save();
+    ctx.translate(10, pad.t + ph * 0.5);
+    ctx.rotate(-Math.PI / 2);
+    ctx.textBaseline = "top";
+    ctx.fillText("(y − y_ref) / y", 0, 0);
+    ctx.restore();
+    ctx.restore();
+  }
+
+  // ---- Panel 3: Spectral Calculation Plot ----
+  const specGeo = { pad: { l: 38, r: 38, t: 12, b: 26 }, w: 500, h: 200 };
   const wlToSpecX = (lam) => specGeo.pad.l + ((lam - 360) / 470) * (specGeo.w - specGeo.pad.l - specGeo.pad.r);
   const specXToWl = (px) => 360 + ((px - specGeo.pad.l) / (specGeo.w - specGeo.pad.l - specGeo.pad.r)) * 470;
 
@@ -1564,7 +2141,7 @@
 
     ctx.save();
     ctx.strokeStyle = "#edf2f7"; ctx.lineWidth = 1;
-    ctx.font = "500 10px -apple-system, sans-serif";
+    ctx.font = "500 9.5px -apple-system, sans-serif";
     ctx.fillStyle = "#64748b";
     for (let lam = 360; lam <= 830; lam += 40) {
       const px = wlToSpecX(lam);
@@ -1577,14 +2154,14 @@
       ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(pad.l + pw, py); ctx.stroke();
     }
     ctx.textAlign = "right"; ctx.textBaseline = "middle";
-    ctx.fillText("1.0", pad.l - 6, pad.t);
-    ctx.fillText("0.5", pad.l - 6, pad.t + ph * 0.5);
-    ctx.fillText("0", pad.l - 6, pad.t + ph);
+    ctx.fillText("1.0", pad.l - 5, pad.t);
+    ctx.fillText("0.5", pad.l - 5, pad.t + ph * 0.5);
+    ctx.fillText("0", pad.l - 5, pad.t + ph);
     ctx.textAlign = "left"; ctx.fillStyle = "#4f46e5";
-    ctx.fillText("100%", pad.l + pw + 5, pad.t);
-    ctx.fillText("50%", pad.l + pw + 5, pad.t + ph * 0.5);
-    ctx.fillText("0%", pad.l + pw + 5, pad.t + ph);
-    ctx.fillStyle = "#475569"; ctx.font = "600 10px -apple-system, sans-serif";
+    ctx.fillText("100%", pad.l + pw + 4, pad.t);
+    ctx.fillText("50%", pad.l + pw + 4, pad.t + ph * 0.5);
+    ctx.fillText("0%", pad.l + pw + 4, pad.t + ph);
+    ctx.fillStyle = "#475569"; ctx.font = "600 9.5px -apple-system, sans-serif";
     ctx.textAlign = "center"; ctx.textBaseline = "bottom";
     ctx.fillText("Wavelength λ (nm)", pad.l + pw * 0.5, h - 2);
     ctx.restore();
@@ -1601,7 +2178,7 @@
       ];
       ctx.save();
       for (const ch of chs) {
-        ctx.strokeStyle = ch.st; ctx.lineWidth = 1.1; ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = ch.st; ctx.lineWidth = 1.0; ctx.setLineDash([3, 3]);
         ctx.beginPath();
         for (let i = 0; i < N; i++) {
           const px = wlToSpecX(WL[i]), py = pad.t + (1 - (illum[i] * ch.arr[i]) / normMax) * ph;
@@ -1617,7 +2194,7 @@
         for (let i = 0; i < N; i++) ctx.lineTo(wlToSpecX(WL[i]), pad.t + (1 - (illum[i] * f[i] * ch.arr[i]) / normMax) * ph);
         ctx.lineTo(wlToSpecX(WL[N - 1]), pad.t + ph);
         ctx.closePath(); ctx.fill();
-        ctx.strokeStyle = ch.sol; ctx.lineWidth = 1.6;
+        ctx.strokeStyle = ch.sol; ctx.lineWidth = 1.5;
         ctx.beginPath();
         for (let i = 0; i < N; i++) {
           const px = wlToSpecX(WL[i]), py = pad.t + (1 - (illum[i] * f[i] * ch.arr[i]) / normMax) * ph;
@@ -1627,14 +2204,14 @@
       }
       if (activeIdx >= 0) {
         const refl = CC24[activeIdx].r;
-        ctx.strokeStyle = "#9333ea"; ctx.lineWidth = 1.6; ctx.setLineDash([5, 3]);
+        ctx.strokeStyle = "#9333ea"; ctx.lineWidth = 1.5; ctx.setLineDash([5, 3]);
         ctx.beginPath();
         for (let i = 0; i < N; i++) {
           const px = wlToSpecX(WL[i]), py = pad.t + (1 - refl[i]) * ph;
           i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
         }
         ctx.stroke();
-        ctx.setLineDash([]); ctx.strokeStyle = "#d97706"; ctx.lineWidth = 1.5;
+        ctx.setLineDash([]); ctx.strokeStyle = "#d97706"; ctx.lineWidth = 1.4;
         ctx.beginPath();
         for (let i = 0; i < N; i++) {
           const px = wlToSpecX(WL[i]), py = pad.t + (1 - (illum[i] * f[i] * refl[i] * YBAR[i]) / normMax) * ph;
@@ -1653,7 +2230,7 @@
       ];
       ctx.save();
       for (const pr of prims) {
-        ctx.strokeStyle = pr.st; ctx.lineWidth = 1.1; ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = pr.st; ctx.lineWidth = 1.0; ctx.setLineDash([3, 3]);
         ctx.beginPath();
         for (let i = 0; i < N; i++) {
           const px = wlToSpecX(WL[i]), py = pad.t + (1 - (scIll * pr.w0 * pr.arr[i]) / normP) * ph;
@@ -1669,7 +2246,7 @@
         for (let i = 0; i < N; i++) ctx.lineTo(wlToSpecX(WL[i]), pad.t + (1 - (scIll * pr.wf * pr.arr[i]) / normP) * ph);
         ctx.lineTo(wlToSpecX(WL[N - 1]), pad.t + ph);
         ctx.closePath(); ctx.fill();
-        ctx.strokeStyle = pr.sol; ctx.lineWidth = 1.6;
+        ctx.strokeStyle = pr.sol; ctx.lineWidth = 1.5;
         ctx.beginPath();
         for (let i = 0; i < N; i++) {
           const px = wlToSpecX(WL[i]), py = pad.t + (1 - (scIll * pr.wf * pr.arr[i]) / normP) * ph;
@@ -1680,7 +2257,7 @@
       if (activeIdx >= 0) {
         const [rb, gb, bb] = cache.cc24BT709RGB[activeIdx];
         const [mr, mg, mb] = frame.fState.rgbMult;
-        ctx.strokeStyle = "#9333ea"; ctx.lineWidth = 1.6; ctx.setLineDash([5, 3]);
+        ctx.strokeStyle = "#9333ea"; ctx.lineWidth = 1.5; ctx.setLineDash([5, 3]);
         ctx.beginPath();
         for (let i = 0; i < N; i++) {
           const val = scIll * (rb * BT709_SPEC.PR[i] + gb * BT709_SPEC.PG[i] + bb * BT709_SPEC.PB[i]);
@@ -1688,7 +2265,7 @@
           i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
         }
         ctx.stroke();
-        ctx.setLineDash([]); ctx.strokeStyle = "#d97706"; ctx.lineWidth = 1.6;
+        ctx.setLineDash([]); ctx.strokeStyle = "#d97706"; ctx.lineWidth = 1.5;
         ctx.beginPath();
         for (let i = 0; i < N; i++) {
           const val = scIll * (mr * rb * BT709_SPEC.PR[i] + mg * gb * BT709_SPEC.PG[i] + mb * bb * BT709_SPEC.PB[i]);
@@ -1707,7 +2284,7 @@
     for (let i = 0; i < N; i++) ctx.lineTo(wlToSpecX(WL[i]), pad.t + (1 - f[i]) * ph);
     ctx.lineTo(wlToSpecX(WL[N - 1]), pad.t + ph);
     ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = "#4f46e5"; ctx.lineWidth = 2.1;
+    ctx.strokeStyle = "#4f46e5"; ctx.lineWidth = 2.0;
     ctx.beginPath();
     for (let i = 0; i < N; i++) {
       const px = wlToSpecX(WL[i]), py = pad.t + (1 - f[i]) * ph;
@@ -1716,26 +2293,27 @@
     ctx.stroke();
 
     const cx = wlToSpecX(Math.min(830, state.lambda0));
-    ctx.strokeStyle = "rgba(79, 70, 229, 0.55)"; ctx.lineWidth = 1.2; ctx.setLineDash([4, 3]);
+    ctx.strokeStyle = "rgba(79, 70, 229, 0.55)"; ctx.lineWidth = 1.1; ctx.setLineDash([4, 3]);
     ctx.beginPath(); ctx.moveTo(cx, pad.t); ctx.lineTo(cx, pad.t + ph); ctx.stroke();
 
     if (activeIdx >= 0) {
       ctx.setLineDash([]);
-      ctx.font = "600 10px -apple-system, sans-serif";
-      const txt = "Patch #" + CC24[activeIdx].id + " " + CC24[activeIdx].name;
+      ctx.font = "600 9.5px -apple-system, sans-serif";
+      const txt = "#" + CC24[activeIdx].id + " " + CC24[activeIdx].name;
       const tw = ctx.measureText(txt).width;
       ctx.fillStyle = "rgba(255,255,255,0.9)";
-      ctx.fillRect(pad.l + pw - tw - 12, pad.t + 4, tw + 8, 15);
+      ctx.fillRect(pad.l + pw - tw - 11, pad.t + 3, tw + 7, 14);
       ctx.fillStyle = "#7e22ce";
       ctx.textAlign = "right"; ctx.textBaseline = "top";
-      ctx.fillText(txt, pad.l + pw - 8, pad.t + 6);
+      ctx.fillText(txt, pad.l + pw - 7, pad.t + 5);
     }
     ctx.strokeStyle = "#cbd5e1"; ctx.setLineDash([]); ctx.lineWidth = 1;
     ctx.strokeRect(pad.l, pad.t, pw, ph);
     ctx.restore();
   }
 
-  const ccPlotGeo = { pad: { l: 34, r: 30, t: 18, b: 24 }, w: 280, h: 176 };
+  // ---- Panel 4: CC24 Bar & Metric Plot ----
+  const ccPlotGeo = { pad: { l: 32, r: 32, t: 17, b: 21 }, w: 280, h: 156 };
   let lastBarGeo = [];
   function drawCCPlot(frame) {
     const { ctx, w, h } = setupHiDPI(el.ccPlotCanvas, el.ccPlotContainer);
@@ -1746,27 +2324,37 @@
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, w, h);
 
+    const isMom = state.ccMetric === "moment";
+    let maxVal = 0.6;
+    if (isMom) {
+      let mx = 0.5;
+      for (const p of frame.ccLive) if (p.moment > mx) mx = p.moment;
+      maxVal = niceStep(mx * 1.12);
+      if (maxVal < mx) maxVal *= 1.5;
+    }
+
     ctx.save();
     ctx.strokeStyle = "#edf2f7"; ctx.lineWidth = 1;
-    ctx.font = "500 9.5px -apple-system, sans-serif"; ctx.fillStyle = "#64748b";
+    ctx.font = "500 9px -apple-system, sans-serif"; ctx.fillStyle = "#64748b";
     for (const val of [0, 50, 100]) {
       const py = pad.t + (1 - val / 100) * ph;
       ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(pad.l + pw, py); ctx.stroke();
       ctx.textAlign = "right"; ctx.textBaseline = "middle";
       ctx.fillText(val + "%", pad.l - 4, py);
     }
-    ctx.fillStyle = "#0f766e"; ctx.textAlign = "left";
-    ctx.fillText("0.6", pad.l + pw + 3, pad.t);
-    ctx.fillText("0.3", pad.l + pw + 3, pad.t + ph * 0.5);
-    ctx.fillText("0.0", pad.l + pw + 3, pad.t + ph);
+    const fmtR = (v) => maxVal >= 10 ? v.toFixed(0) : (maxVal >= 1 ? v.toFixed(1) : v.toFixed(2));
+    ctx.fillStyle = isMom ? "#4f46e5" : "#0f766e"; ctx.textAlign = "left";
+    ctx.fillText(fmtR(maxVal), pad.l + pw + 3, pad.t);
+    ctx.fillText(fmtR(maxVal * 0.5), pad.l + pw + 3, pad.t + ph * 0.5);
+    ctx.fillText("0", pad.l + pw + 3, pad.t + ph);
     ctx.textAlign = "left"; ctx.textBaseline = "top"; ctx.fillStyle = "#334155";
-    ctx.font = "600 9.5px -apple-system, sans-serif";
-    ctx.fillText("Luminance Y (%) vs Base", pad.l + 3, 3);
-    ctx.textAlign = "right"; ctx.fillStyle = "#0f766e";
-    ctx.fillText("Δxy", pad.l + pw - 3, 3);
+    ctx.font = "600 9px -apple-system, sans-serif";
+    ctx.fillText("Luminance Y (%) vs Base", pad.l + 2, 2);
+    ctx.textAlign = "right"; ctx.fillStyle = isMom ? "#4f46e5" : "#0f766e";
+    ctx.fillText(isMom ? "m = d/y" : "Δxy", pad.l + pw - 2, 2);
     ctx.restore();
 
-    const barSlot = pw / 24, barW = Math.max(3.5, barSlot * 0.68);
+    const barSlot = pw / 24, barW = Math.max(3.2, barSlot * 0.68);
     lastBarGeo = [];
     ctx.save();
     for (let i = 0; i < 24; i++) {
@@ -1777,30 +2365,33 @@
       const isSel = i === state.selectedPatch || i === state.hoveredPatch;
       ctx.fillStyle = p.css; ctx.fillRect(xl, bt, barW, barH);
       ctx.strokeStyle = isSel ? "#2563eb" : "rgba(15,23,42,0.35)";
-      ctx.lineWidth = isSel ? 1.8 : 0.8;
+      ctx.lineWidth = isSel ? 1.7 : 0.8;
       ctx.strokeRect(xl, bt, barW, Math.max(1, barH));
 
       const by = pad.t + (1 - Math.min(1, base.Y / 100)) * ph;
-      ctx.strokeStyle = "rgba(15,23,42,0.55)"; ctx.lineWidth = 1.3;
+      ctx.strokeStyle = "rgba(15,23,42,0.55)"; ctx.lineWidth = 1.2;
       ctx.beginPath(); ctx.moveTo(xl - 1, by); ctx.lineTo(xl + barW + 1, by); ctx.stroke();
       if (i % 2 === 0 || isSel) {
         ctx.fillStyle = isSel ? "#2563eb" : "#64748b";
-        ctx.font = (isSel ? "700 " : "500 ") + "8.5px ui-monospace, monospace";
+        ctx.font = (isSel ? "700 " : "500 ") + "8px ui-monospace, monospace";
         ctx.textAlign = "center"; ctx.textBaseline = "top";
-        ctx.fillText(String(p.id), xc, pad.t + ph + 4);
+        ctx.fillText(String(p.id), xc, pad.t + ph + 3);
       }
     }
-    ctx.strokeStyle = "#0f766e"; ctx.lineWidth = 1.5;
+    const lineCol = isMom ? "#4f46e5" : "#0f766e";
+    ctx.strokeStyle = lineCol; ctx.lineWidth = 1.5;
     ctx.beginPath();
     for (let i = 0; i < 24; i++) {
-      const xc = pad.l + (i + 0.5) * barSlot, py = pad.t + (1 - Math.min(1, frame.ccLive[i].deltaXY / 0.6)) * ph;
+      const val = isMom ? frame.ccLive[i].moment : frame.ccLive[i].deltaXY;
+      const xc = pad.l + (i + 0.5) * barSlot, py = pad.t + (1 - Math.min(1, val / maxVal)) * ph;
       i === 0 ? ctx.moveTo(xc, py) : ctx.lineTo(xc, py);
     }
     ctx.stroke();
-    ctx.fillStyle = "#0f766e";
+    ctx.fillStyle = lineCol;
     for (let i = 0; i < 24; i++) {
-      const xc = pad.l + (i + 0.5) * barSlot, py = pad.t + (1 - Math.min(1, frame.ccLive[i].deltaXY / 0.6)) * ph;
-      ctx.beginPath(); ctx.arc(xc, py, i === state.selectedPatch ? 3.0 : 2.0, 0, Math.PI * 2); ctx.fill();
+      const val = isMom ? frame.ccLive[i].moment : frame.ccLive[i].deltaXY;
+      const xc = pad.l + (i + 0.5) * barSlot, py = pad.t + (1 - Math.min(1, val / maxVal)) * ph;
+      ctx.beginPath(); ctx.arc(xc, py, i === state.selectedPatch ? 2.8 : 1.9, 0, Math.PI * 2); ctx.fill();
     }
     ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1;
     ctx.strokeRect(pad.l, pad.t, pw, ph);
@@ -1826,7 +2417,7 @@
 
       const sXy = document.createElement("span");
       sXy.className = "sxy";
-      sXy.textContent = ".00,.00";
+      sXy.textContent = "m 0.00";
 
       div.appendChild(sNum);
       div.appendChild(sOog);
@@ -1861,8 +2452,8 @@
       const tdSw = document.createElement("td");
       const dot = document.createElement("span");
       dot.className = "dot";
-      dot.style.width = "13px";
-      dot.style.height = "13px";
+      dot.style.width = "12px";
+      dot.style.height = "12px";
       dot.style.borderRadius = "3px";
       dot.style.background = p.css;
       tdSw.appendChild(dot);
@@ -1871,9 +2462,10 @@
       addTd(p.x.toFixed(4));
       addTd(p.y.toFixed(4));
       addTd(p.Ypct.toFixed(1));
+      addTd(p.moment.toFixed(3));
       addTd(p.deltaXY.toFixed(3));
-      addTd("(" + p.r + "," + p.g + "," + p.b + ")");
-      const tdG = addTd(p.oog ? "Clipped" : "In sRGB");
+      addTd(p.r + "," + p.g + "," + p.b);
+      const tdG = addTd(p.oog ? "Clip" : "sRGB");
       tdG.style.color = p.oog ? "#b45309" : "#15803d";
 
       tb.appendChild(tr);
@@ -1882,27 +2474,30 @@
 
   function updateUI(frame) {
     const lDisp = state.lambda0 >= 834.98 ? 360.0 : state.lambda0;
-    const inWrap = (lDisp >= 775 || lDisp <= 368) && state.uWidth < 995;
+    const inWrap = (lDisp >= 775 || lDisp <= 368) && (state.uWidth < 995 || state.uWidth > 1005);
     el.lambdaReadout.textContent = lDisp.toFixed(inWrap ? 2 : 1) + " nm";
     el.lambdaSwatch.style.background = frame.filterCss;
     el.wrapTag.classList.toggle("vis", inWrap);
 
     const isBT = state.wrapSpace === "bt709";
-    el.spacePill.textContent = isBT ? "BT.709 / sRGB" : "Spectral Locus";
-    el.spacePill.classList.toggle("bt709", isBT);
-    el.cieSub.textContent = isBT
-      ? "BT.709 hull wrapping · Emulated primary CC24 flights"
-      : "Locus wrapping · CC24 spectral trajectories";
+    el.cieSub.textContent = isBT ? "BT.709 hull wrap" : "Locus wrap";
     el.specSub.textContent = isBT
-      ? "Emulated BT.709 Primaries P_R, P_G, P_B & Filter F(λ)"
-      : "I(λ)·F(λ)·[x̄, ȳ, z̄] across 360–830 nm (5 nm)";
+      ? "Emulated BT.709 P_R, P_G, P_B & Filter F(λ)"
+      : "I(λ)·F(λ)·[x̄, ȳ, z̄] (360–830 nm, 5 nm)";
 
     const wVal = sliderToWidth(frame.uNorm, state.shape);
-    el.widthReadout.textContent = (!isFinite(wVal) || (state.shape === "square" && wVal >= PERIOD - 0.1) || state.uWidth >= 999)
-      ? "All-Pass (Max)"
-      : (state.shape === "gauss" ? "FWHM " : "Box ") + wVal.toFixed(1) + " nm";
+    if (state.uWidth >= 999 && state.uWidth <= 1001) {
+      el.widthReadout.textContent = "All-Pass (Flat)";
+    } else if (state.uWidth > 1001) {
+      if (state.uWidth >= 1999) {
+        el.widthReadout.textContent = state.shape === "gauss" ? "Comp Peak" : "Comp Narrow";
+      } else {
+        el.widthReadout.textContent = (state.shape === "gauss" ? "Comp " : "Notch ") + wVal.toFixed(1) + " nm";
+      }
+    } else {
+      el.widthReadout.textContent = (state.shape === "gauss" ? "FWHM " : "Box ") + wVal.toFixed(1) + " nm";
+    }
     el.densityReadout.textContent = frame.densityPct.toFixed(1) + "%";
-    el.shapeBadge.textContent = state.shape === "gauss" ? "Gaussian" : "Square Pulse";
 
     const opPct = Math.round(state.ccFlightOpacity * 100);
     el.flightOpacityReadout.textContent = opPct + "%";
@@ -1922,24 +2517,50 @@
       box.style.background = p.css;
       box.classList.toggle("selected", idx === state.selectedPatch);
       box.children[1].style.display = p.oog ? "flex" : "none";
-      box.children[2].textContent = p.x.toFixed(2).slice(1) + "," + p.y.toFixed(2).slice(1);
+      box.children[2].textContent = state.ccMetric === "moment"
+        ? (p.moment < 10 ? p.moment.toFixed(2) : p.moment.toFixed(1))
+        : (p.x.toFixed(2).slice(1) + "," + p.y.toFixed(2).slice(1));
     });
 
     const ap = frame.ccLive[state.hoveredPatch >= 0 ? state.hoveredPatch : state.selectedPatch];
     el.inspSwatch.style.background = ap.css;
     el.inspTitle.textContent = "#" + ap.id + " " + ap.name;
-    el.inspGamut.textContent = ap.oog ? "Out of sRGB" : "In sRGB";
+    el.inspGamut.textContent = ap.oog ? "Out sRGB" : "In sRGB";
     el.inspGamut.style.color = ap.oog ? "#b45309" : "#15803d";
     el.inspXY.textContent = ap.x.toFixed(4) + ", " + ap.y.toFixed(4);
+    el.inspMoment.textContent = ap.moment.toFixed(4);
     el.inspYDelta.textContent = ap.Ypct.toFixed(1) + "% / " + ap.deltaXY.toFixed(3);
     el.inspRGB.textContent = ap.r + ", " + ap.g + ", " + ap.b;
+    if (ap.comp) {
+      el.inspComp.textContent = ap.comp.label;
+      const ratio = ap.moment > 1e-5 ? ap.comp.mc / ap.moment : 0;
+      el.inspLumRatio.textContent = ratio > 999 ? ">999:1" : (ratio.toFixed(2) + ":1");
+    } else {
+      el.inspComp.textContent = "Achromatic";
+      el.inspLumRatio.textContent = "—";
+    }
+
+    // Update MacAdam HUD
+    const zoomFactor = (macView.pxPerUnit / 55).toFixed(2);
+    if (macView.cursor) {
+      el.macHud.textContent =
+        "M=(" + macView.cursor.mx.toFixed(2) + ", " + macView.cursor.my.toFixed(2) +
+        ") · m=" + macView.cursor.m.toFixed(3) + " · " + zoomFactor + "×";
+    } else {
+      el.macHud.textContent =
+        "#" + ap.id + " M=(" + ap.mx.toFixed(2) + ", " + ap.my.toFixed(2) +
+        ") · m=" + ap.moment.toFixed(3) + " · " + zoomFactor + "×";
+    }
 
     if (state.ccView === "table") updateTableRows(frame);
   }
 
+  let latestFrame = null;
   function render() {
     const frame = computeFrame();
+    latestFrame = frame;
     drawCIEPlot(frame);
+    drawMacPlot(frame);
     drawSpectralPlot(frame);
     if (state.ccView === "chart") drawCCPlot(frame);
     updateUI(frame);
@@ -1976,6 +2597,36 @@
     el.btnEqualE.classList.toggle("active", state.illum === "equalE");
     render();
   }));
+  [el.btnMacRefIllum, el.btnMacRefFilter].forEach(b => b.addEventListener("click", () => {
+    state.macRef = b.dataset.macref;
+    el.btnMacRefIllum.classList.toggle("active", state.macRef === "illum");
+    el.btnMacRefFilter.classList.toggle("active", state.macRef === "filter");
+    render();
+  }));
+
+  document.querySelectorAll("[data-fit]").forEach(b => b.addEventListener("click", () => {
+    fitMacView(b.dataset.fit, latestFrame);
+    render();
+  }));
+  el.btnMacZoomIn.addEventListener("click", () => {
+    zoomMacAt(macGeo.w * 0.5, macGeo.h * 0.5, 1.45);
+    render();
+  });
+  el.btnMacZoomOut.addEventListener("click", () => {
+    zoomMacAt(macGeo.w * 0.5, macGeo.h * 0.5, 1 / 1.45);
+    render();
+  });
+
+  const toggleExpand = (which) => {
+    state.expandedPanel = state.expandedPanel === which ? null : which;
+    el.cardCIE.classList.toggle("expanded", state.expandedPanel === "cie");
+    el.cardMac.classList.toggle("expanded", state.expandedPanel === "mac");
+    el.btnExpandCIE.classList.toggle("active", state.expandedPanel === "cie");
+    el.btnExpandMac.classList.toggle("active", state.expandedPanel === "mac");
+    requestAnimationFrame(() => render());
+  };
+  el.btnExpandCIE.addEventListener("click", () => toggleExpand("cie"));
+  el.btnExpandMac.addEventListener("click", () => toggleExpand("mac"));
 
   document.querySelectorAll("[data-dl]").forEach(b => b.addEventListener("click", () => {
     clearPresets(); state.lambda0 = wrapMod(state.lambda0 + parseFloat(b.dataset.dl)); render();
@@ -2001,6 +2652,12 @@
     state.exposure = b.dataset.exp;
     el.btnExpAuto.classList.toggle("active", state.exposure === "auto");
     el.btnExpPhys.classList.toggle("active", state.exposure === "phys");
+    render();
+  }));
+  [el.btnMetricMoment, el.btnMetricDelta].forEach(b => b.addEventListener("click", () => {
+    state.ccMetric = b.dataset.metric;
+    el.btnMetricMoment.classList.toggle("active", state.ccMetric === "moment");
+    el.btnMetricDelta.classList.toggle("active", state.ccMetric === "delta");
     render();
   }));
   [el.btnViewChart, el.btnViewTable].forEach(b => b.addEventListener("click", () => {
@@ -2029,14 +2686,15 @@
     document.querySelectorAll("[data-preset]").forEach(b => b.classList.toggle("active", b === btn));
     state.animLambda = false; state.animWidth = false;
     el.btnPlayLambda.classList.remove("playing"); el.btnPlayWidth.classList.remove("playing");
-    el.btnPlayLambda.textContent = "▶ Sweep λ₀"; el.btnPlayWidth.textContent = "▶ Sweep Width";
+    el.btnPlayLambda.textContent = "▶ λ₀"; el.btnPlayWidth.textContent = "▶ Width";
     state.lambda0 = key === "purple" && state.shape === "square" ? 817.28 : p.lambda0;
     state.uWidth = p.uWidth;
     render();
   }));
 
-  let lastAnimT = 0, widthDir = -1;
+  let lastAnimT = 0, widthDir = -1, animRafId = 0;
   function animLoop(ts) {
+    if (!state.animLambda && !state.animWidth) { animRafId = 0; return; }
     if (!lastAnimT) lastAnimT = ts;
     const dt = Math.min(0.05, (ts - lastAnimT) / 1000);
     lastAnimT = ts;
@@ -2047,29 +2705,39 @@
       ch = true;
     }
     if (state.animWidth) {
-      state.uWidth += widthDir * 240 * dt;
+      state.uWidth += widthDir * 360 * dt;
       if (state.uWidth <= 0) { state.uWidth = 0; widthDir = 1; }
-      if (state.uWidth >= 1000) { state.uWidth = 1000; widthDir = -1; }
+      if (state.uWidth >= 2000) { state.uWidth = 2000; widthDir = -1; }
       ch = true;
     }
     if (ch) render();
-    if (state.animLambda || state.animWidth) requestAnimationFrame(animLoop);
+    animRafId = requestAnimationFrame(animLoop);
   }
+  const ensureAnim = () => {
+    if ((state.animLambda || state.animWidth) && !animRafId) {
+      lastAnimT = 0;
+      animRafId = requestAnimationFrame(animLoop);
+    }
+  };
   el.btnPlayLambda.addEventListener("click", () => {
     clearPresets(); state.animLambda = !state.animLambda;
     el.btnPlayLambda.classList.toggle("playing", state.animLambda);
-    el.btnPlayLambda.textContent = state.animLambda ? "⏸ Pause λ₀" : "▶ Sweep λ₀";
-    if (state.animLambda) { lastAnimT = 0; requestAnimationFrame(animLoop); }
+    el.btnPlayLambda.textContent = state.animLambda ? "⏸ λ₀" : "▶ λ₀";
+    ensureAnim();
   });
   el.btnPlayWidth.addEventListener("click", () => {
     clearPresets(); state.animWidth = !state.animWidth;
     el.btnPlayWidth.classList.toggle("playing", state.animWidth);
-    el.btnPlayWidth.textContent = state.animWidth ? "⏸ Pause Width" : "▶ Sweep Width";
-    if (state.animWidth) { lastAnimT = 0; requestAnimationFrame(animLoop); }
+    el.btnPlayWidth.textContent = state.animWidth ? "⏸ Width" : "▶ Width";
+    ensureAnim();
   });
 
+  // ---- Interactive Canvas Handlers ----
   let dragCIE = false, dragSpec = false;
+  let dragMacPan = null, dragMacSteer = false;
+
   el.cieCanvas.addEventListener("mousedown", (e) => {
+    if (e.button !== 0) return;
     const r = el.cieCanvas.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
     for (let i = lastCCScreen.length - 1; i >= 0; i--) {
       const it = lastCCScreen[i];
@@ -2079,18 +2747,95 @@
     const [cx, cy] = pxToCIE(px, py);
     steerFromCIE(cx, cy, e.shiftKey); render();
   });
+
+  el.macCanvas.addEventListener("mousedown", (e) => {
+    if (e.button !== 0) return;
+    const r = el.macCanvas.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+    if (e.shiftKey) {
+      clearPresets(); dragMacSteer = true;
+      el.macCanvas.classList.add("steering");
+      const [mx, my] = pxToMac(px, py);
+      const ref = latestFrame ? latestFrame.refPt : cache.whitePoint;
+      const xy = macToXY(mx, my, ref);
+      steerFromCIE(xy.x, xy.y, false);
+      render();
+      return;
+    }
+    let hitPatch = -1;
+    for (let i = lastMacCCScreen.length - 1; i >= 0; i--) {
+      const it = lastMacCCScreen[i];
+      if (it && Math.hypot(px - it.px, py - it.py) <= 9) { hitPatch = it.idx; break; }
+    }
+    dragMacPan = {
+      startX: e.clientX, startY: e.clientY,
+      startCx: macView.cx, startCy: macView.cy,
+      moved: false, hitPatch
+    };
+    el.macCanvas.classList.add("panning");
+  });
+
+  el.macCanvas.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const r = el.macCanvas.getBoundingClientRect();
+    const px = e.clientX - r.left, py = e.clientY - r.top;
+    const delta = e.deltaMode === 1 ? e.deltaY * 18 : e.deltaY;
+    const factor = Math.exp(-delta * 0.0016);
+    zoomMacAt(px, py, factor);
+    render();
+  }, { passive: false });
+
+  el.macCanvas.addEventListener("dblclick", (e) => {
+    const r = el.macCanvas.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+    for (let i = lastMacCCScreen.length - 1; i >= 0; i--) {
+      const it = lastMacCCScreen[i];
+      if (it && Math.hypot(px - it.px, py - it.py) <= 9) return;
+    }
+    fitMacView(state.macRef === "filter" ? "cc24" : "bt709", latestFrame);
+    render();
+  });
+
   window.addEventListener("mousemove", (e) => {
     if (dragCIE) {
       const r = el.cieCanvas.getBoundingClientRect();
       const [cx, cy] = pxToCIE(e.clientX - r.left, e.clientY - r.top);
       steerFromCIE(cx, cy, e.shiftKey); render();
+    } else if (dragMacSteer) {
+      const r = el.macCanvas.getBoundingClientRect();
+      const [mx, my] = pxToMac(e.clientX - r.left, e.clientY - r.top);
+      const ref = latestFrame ? latestFrame.refPt : cache.whitePoint;
+      const xy = macToXY(mx, my, ref);
+      steerFromCIE(xy.x, xy.y, false);
+      render();
+    } else if (dragMacPan) {
+      const dx = e.clientX - dragMacPan.startX;
+      const dy = e.clientY - dragMacPan.startY;
+      if (Math.hypot(dx, dy) >= 4) dragMacPan.moved = true;
+      if (dragMacPan.moved) {
+        macView.cx = dragMacPan.startCx - dx / macView.pxPerUnit;
+        macView.cy = dragMacPan.startCy + dy / macView.pxPerUnit;
+        document.querySelectorAll("[data-fit]").forEach(b => b.classList.remove("active"));
+        render();
+      }
     } else if (dragSpec) {
       const r = el.specCanvas.getBoundingClientRect();
       state.lambda0 = Math.max(360, Math.min(830, specXToWl(e.clientX - r.left)));
       render();
     }
   });
-  window.addEventListener("mouseup", () => { dragCIE = false; dragSpec = false; });
+
+  const endAllDrags = () => {
+    if (dragMacPan && !dragMacPan.moved && dragMacPan.hitPatch >= 0) {
+      state.selectedPatch = dragMacPan.hitPatch;
+      render();
+    }
+    dragCIE = false;
+    dragSpec = false;
+    dragMacPan = null;
+    dragMacSteer = false;
+    el.macCanvas.classList.remove("panning", "steering");
+  };
+  window.addEventListener("mouseup", endAllDrags);
+  window.addEventListener("blur", endAllDrags);
 
   el.cieCanvas.addEventListener("mousemove", (e) => {
     if (dragCIE) { el.cieTooltip.style.display = "none"; return; }
@@ -2102,9 +2847,9 @@
     if (found !== state.hoveredPatch) { state.hoveredPatch = found; render(); }
     if (found >= 0) {
       const p = lastCCScreen[found].patch;
-      el.cieTooltip.textContent = "#" + p.id + " " + p.name + " · (" + p.x.toFixed(4) + ", " + p.y.toFixed(4) + ") Y=" + p.Ypct.toFixed(1) + "%";
-      el.cieTooltip.style.left = Math.min(r.width - 210, px + 12) + "px";
-      el.cieTooltip.style.top = Math.max(8, py - 28) + "px";
+      el.cieTooltip.textContent = "#" + p.id + " " + p.name + " · (" + p.x.toFixed(4) + ", " + p.y.toFixed(4) + ") m=" + p.moment.toFixed(3);
+      el.cieTooltip.style.left = Math.max(6, Math.min(r.width - 220, px + 11)) + "px";
+      el.cieTooltip.style.top = Math.max(6, py - 26) + "px";
       el.cieTooltip.style.display = "block";
     } else el.cieTooltip.style.display = "none";
   });
@@ -2113,22 +2858,74 @@
     if (state.hoveredPatch >= 0) { state.hoveredPatch = -1; render(); }
   });
 
+  el.macCanvas.addEventListener("mousemove", (e) => {
+    const r = el.macCanvas.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+    const [mx, my] = pxToMac(px, py);
+    macView.cursor = { mx, my, m: Math.hypot(mx, my) };
+
+    if (dragMacPan || dragMacSteer) {
+      el.macTooltip.style.display = "none";
+      return;
+    }
+
+    let found = -1;
+    for (let i = lastMacCCScreen.length - 1; i >= 0; i--) {
+      if (lastMacCCScreen[i] && Math.hypot(px - lastMacCCScreen[i].px, py - lastMacCCScreen[i].py) <= 9) { found = i; break; }
+    }
+    if (found !== state.hoveredPatch) {
+      state.hoveredPatch = found;
+      render();
+    } else if (latestFrame) {
+      updateUI(latestFrame);
+    }
+
+    if (found >= 0) {
+      const p = lastMacCCScreen[found].patch;
+      el.macTooltip.textContent = "#" + p.id + " " + p.name + " · m=d/y=" + p.moment.toFixed(3) + (p.comp ? " · Comp " + p.comp.label : "");
+      el.macTooltip.style.left = Math.max(6, Math.min(r.width - 245, px + 11)) + "px";
+      el.macTooltip.style.top = Math.max(6, py - 26) + "px";
+      el.macTooltip.style.display = "block";
+    } else el.macTooltip.style.display = "none";
+  });
+  el.macCanvas.addEventListener("mouseleave", () => {
+    macView.cursor = null;
+    el.macTooltip.style.display = "none";
+    if (state.hoveredPatch >= 0) { state.hoveredPatch = -1; render(); }
+    else if (latestFrame) updateUI(latestFrame);
+  });
+
   el.specCanvas.addEventListener("mousedown", (e) => {
+    if (e.button !== 0) return;
     clearPresets(); dragSpec = true;
     const r = el.specCanvas.getBoundingClientRect();
     state.lambda0 = Math.max(360, Math.min(830, specXToWl(e.clientX - r.left)));
     render();
   });
+  el.specCanvas.addEventListener("mousemove", (e) => {
+    if (dragSpec) { el.specTooltip.style.display = "none"; return; }
+    const r = el.specCanvas.getBoundingClientRect(), px = e.clientX - r.left;
+    if (px >= specGeo.pad.l && px <= specGeo.w - specGeo.pad.r) {
+      const wl = Math.max(360, Math.min(830, specXToWl(px)));
+      el.specTooltip.textContent = "λ = " + wl.toFixed(1) + " nm";
+      el.specTooltip.style.left = Math.max(6, Math.min(r.width - 95, px + 10)) + "px";
+      el.specTooltip.style.top = "8px";
+      el.specTooltip.style.display = "block";
+    } else {
+      el.specTooltip.style.display = "none";
+    }
+  });
+  el.specCanvas.addEventListener("mouseleave", () => { el.specTooltip.style.display = "none"; });
 
   el.ccPlotCanvas.addEventListener("mousemove", (e) => {
     const r = el.ccPlotCanvas.getBoundingClientRect(), px = e.clientX - r.left;
     let found = -1;
     for (const b of lastBarGeo) if (px >= b.xLeft - 2 && px <= b.xRight + 2) { found = b.idx; break; }
     if (found !== state.hoveredPatch) { state.hoveredPatch = found; render(); }
-    if (found >= 0) {
-      el.ccPlotTooltip.textContent = "#" + CC24[found].id + " " + CC24[found].name;
-      el.ccPlotTooltip.style.left = Math.min(r.width - 130, px + 8) + "px";
-      el.ccPlotTooltip.style.top = "8px";
+    if (found >= 0 && latestFrame) {
+      const p = latestFrame.ccLive[found];
+      el.ccPlotTooltip.textContent = "#" + p.id + " " + p.name + " · m=" + p.moment.toFixed(3) + " · Y=" + p.Ypct.toFixed(1) + "%";
+      el.ccPlotTooltip.style.left = Math.max(6, Math.min(r.width - 205, px + 8)) + "px";
+      el.ccPlotTooltip.style.top = "6px";
       el.ccPlotTooltip.style.display = "block";
     } else el.ccPlotTooltip.style.display = "none";
   });
@@ -2143,6 +2940,7 @@
 
   const ro = new ResizeObserver(() => render());
   ro.observe(el.cieContainer);
+  ro.observe(el.macContainer);
   ro.observe(el.specContainer);
   ro.observe(el.ccPlotContainer);
 
